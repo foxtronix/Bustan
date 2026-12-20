@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oman Garden Planner</title>
+<meta name="claude:search" content="Oman Garden Planner plans a home vegetable, herb and fruit garden for Oman's climate, with suggestions and answers from Claude. Pick a region (Muscat and Batinah coast, the interior, Jebel Akhdar highlands or Dhofar), choose a ground bed, raised bed, terrace or pots, and pick from over 90 plants, including ones from other hot countries such as the USA, Mexico and India. Each plant has a drawn picture of the plant and its fruit. It shows what to sow this month, a 12-month sowing and harvest calendar, a bed drawn to scale and a care guide for each plant, in English or Arabic.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d5a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oman Garden">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#12160f);--card:light-dark(#fff,#1b2118);--ink:light-dark(#1b231a,#ecefe6);--mute:light-dark(#5d6758,#a6b09f);--line:light-dark(#e3e0d6,#2d3529);--palm:light-dark(#1d5a3a,#2a7a52);--palm2:light-dark(#e6efe3,#1f3326);--sand:light-dark(#eadfc6,#3a3324);--sand2:light-dark(#f5efe1,#242019);--acc:light-dark(#c42f3e,#ff6b78);--gold:light-dark(#d9a21b,#e8b53a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}h2{font-size:clamp(24px,4vw,32px)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:40px 0}
+.lede{color:var(--mute);margin:6px 0 18px;max-width:68ch}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#peek{position:fixed;z-index:50;width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+#peek.on{opacity:1;transform:none}#peek svg{display:block;width:100%;height:150px}#peek div{padding:10px 14px 12px;font-size:13.5px;color:var(--mute);line-height:1.4}#peek b{display:block;font-size:16.5px;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--palm);color:#fff;padding:22px 0 30px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.01em}
+.brand small{display:block;font-size:15px;opacity:.85;font-weight:400;margin-top:6px}
+.lang{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;font-weight:500}
+.lang:hover{background:rgba(255,255,255,.24)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.zone{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;transition:background .2s}
+.zone:hover{background:rgba(255,255,255,.15)}
+.zone[aria-pressed=true]{background:#fff;color:#1b231a;border-color:#fff}
+.zone b{font-size:18px;font-weight:600}
+.zone span{font-size:13.5px;opacity:.85;line-height:1.35}
+.zone:focus-visible{outline:3px solid var(--gold)}
+.temps{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:58px;margin-top:6px}
+.temps i{display:block;border-radius:3px 3px 0 0;background:rgba(255,255,255,.35)}
+.zone[aria-pressed=true] .temps i{background:#d8cfb9}
+.temps i.g{background:#9fe0b4}.zone[aria-pressed=true] .temps i.g{background:var(--palm)}
+.tl{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
+.key{font-size:13px;opacity:.85;margin-top:12px;display:flex;gap:16px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+</style>
+<div id="peek" aria-hidden="true"></div>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <div class="brand">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff" opacity=".12"/><path d="M28 48V22" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/><path d="M28 22c-4-7-12-8-17-5 6 0 11 2 17 5zM28 22c4-7 12-8 17-5-6 0-11 2-17 5zM28 22c-7-2-13 2-15 8 4-4 9-6 15-8zM28 22c7-2 13 2 15 8-4-4-9-6-15-8zM28 22c-1-6 1-11 5-14-1 5-3 9-5 14z" fill="#9fe0b4"/><path d="M14 48h28" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><h1 data-t="title">Oman Garden Planner</h1><small data-t="sub">Sow at the right time for your part of Oman</small></div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="lang" href="#ask" style="display:inline-flex;align-items:center;text-decoration:none" data-t="askh">Ask Claude</a><button class="lang" id="lang" type="button">العربية</button></div>
+  </div>
+  <div class="zones" id="zones" role="group"></div>
+  <div class="key"><span><i style="background:#9fe0b4"></i><span data-t="kg">Main sowing months</span></span><span data-t="kh">Bar height: average daytime high, °C</span></div>
+ </div>
+</header>
+
+<style>
+.now{background:var(--sand2);border-bottom:1px solid var(--line)}
+.nowgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.nowgrid{grid-template-columns:1fr}}
+.month{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--palm);line-height:1;margin:10px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.chip:hover{border-color:var(--palm)}
+.chip[aria-pressed=true]{background:var(--palm);color:#fff;border-color:var(--palm)}
+.chip:focus-visible{outline:3px solid var(--gold)}
+.chip em{font-style:normal;font-size:12px;opacity:.7}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.warnbox{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:4px}
+</style>
+<section class="now">
+ <div class="wrap nowgrid">
+  <div>
+   <h2 data-t="nowh">Sow this month</h2>
+   <div class="month" id="mname"></div>
+   <p class="lede" id="nowtxt" style="margin-bottom:14px"></p>
+   <div class="chips" id="nowchips"></div>
+  </div>
+  <div>
+   <h2 data-t="nexth">Coming up next month</h2>
+   <div class="month" id="mname2" style="color:var(--mute)"></div>
+   <div class="chips" id="nextchips" style="margin-top:14px"></div>
+   <div class="warnbox" id="season" style="margin-top:20px"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px}
+@media(max-width:760px){.setup{grid-template-columns:1fr}}
+.lab{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 8px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.type{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.type svg{width:40px;height:30px}
+.type[aria-pressed=true]{border-color:var(--palm);background:var(--palm2);font-weight:600}
+.type:focus-visible{outline:3px solid var(--gold)}
+.size{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.size label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.size input{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.picker{margin-top:30px}
+.ptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--sand2);border:1px solid var(--line);padding:4px;border-radius:22px}
+.tab{all:unset;cursor:pointer;padding:0 16px;min-height:38px;display:flex;align-items:center;border-radius:999px;font-size:14.5px}
+.tab[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.tab:focus-visible{outline:3px solid var(--gold)}
+.search{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 16px;font-size:16px}
+.small{all:unset;cursor:pointer;color:var(--palm);font-size:14px;font-weight:500;padding:8px 4px}
+.small:focus-visible{outline:3px solid var(--gold)}
+.chip.off{opacity:.45}
+</style>
+<section>
+ <div class="wrap">
+  <h2 data-t="planh">Your garden</h2>
+  <p class="lede" data-t="planp">Choose where you are growing and pick your plants. The calendar, bed drawing and care guide below update as you go.</p>
+  <div class="setup">
+   <div><p class="lab" data-t="typel">Growing in</p><div class="types" id="types"></div></div>
+   <div id="sizebox"><p class="lab" data-t="sizel">Bed size</p>
+    <div class="size">
+     <label><span data-t="w">Width (m)</span><input id="bw" type="number" min="0.3" max="20" step="0.1" inputmode="decimal"></label>
+     <label><span data-t="l">Length (m)</span><input id="bl" type="number" min="0.3" max="50" step="0.1" inputmode="decimal"></label>
+    </div>
+   </div>
+  </div>
+  <div class="picker">
+   <div class="ptools">
+    <div class="tabs" id="cats"></div>
+    <input class="search" id="q" type="search" placeholder="Search plants" aria-label="Search plants">
+    <button class="small" id="clear" type="button" data-t="clear">Clear all</button>
+   </div>
+   <div class="chips" id="plants"></div>
+   <p class="note" data-t="faded">Faded plants are not a good fit for this region or this kind of garden.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}
+.cgrid{display:grid;grid-template-columns:minmax(120px,170px) repeat(12,minmax(30px,1fr));gap:3px;min-width:620px;align-items:center}
+.cgrid .mh{font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px}
+.cgrid .mh.cur{color:var(--acc);font-weight:700}
+.cgrid .pn{font-size:14.5px;font-weight:500;padding-inline-end:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:28px;border-radius:6px;background:var(--sand2)}
+.cell.sow{background:var(--palm)}.cell.grow{background:var(--palm2);background-image:repeating-linear-gradient(90deg,transparent 0 6px,color-mix(in srgb,var(--palm) 18%,transparent) 6px 7px)}.cell.pick{background:var(--gold)}.cell.plant{background:var(--acc)}
+.cell.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 2px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.empty{color:var(--mute);padding:26px;text-align:center;border:1.5px dashed var(--line);border-radius:18px}
+</style>
+<section style="background:var(--sand2);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2 data-t="calh">Year calendar</h2>
+  <p class="lede" id="calp"></p>
+  <div id="cal"></div>
+  <div class="legend"><span><i style="background:var(--palm)"></i><span data-t="lsow">Sow</span></span><span><i style="background:var(--palm2);border:1px solid var(--line)"></i><span data-t="lgrow">Growing</span></span><span><i style="background:var(--gold)"></i><span data-t="lpick">Harvest</span></span><span><i style="background:var(--acc)"></i><span data-t="ltree">Plant tree</span></span></div>
+ </div>
+</section>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.draw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.draw svg{display:block;width:100%;height:auto}
+.counts{list-style:none;margin:0;padding:0}
+.counts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.counts li b{font-weight:600}
+.counts .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.big{font-size:40px;font-weight:700;color:var(--palm);line-height:1}
+.warn{color:var(--acc);font-weight:500;margin-top:10px}
+</style>
+<section>
+ <div class="wrap">
+  <h2 id="layh" data-t="layh">Bed drawn to scale</h2>
+  <p class="lede" id="layp"></p>
+  <div class="layout"><div class="draw" id="draw"></div><div id="side"></div></div>
+ </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card .pic{margin:-18px -18px 14px;height:150px;overflow:hidden;border-radius:18px 18px 0 0}.card .pic svg{width:100%;height:100%;display:block}
+.card h3{font-size:21px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font-size:14px;font-weight:400;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
+.facts div{font-size:13px;color:var(--mute)}.facts b{display:block;font-size:15.5px;color:var(--ink);font-weight:500}
+.when{font-size:14.5px;background:var(--palm2);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.card p{margin:0;font-size:15px}
+.drops{color:#3a86c8;letter-spacing:1px}
+</style>
+<section style="background:var(--sand2);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2 data-t="careh">Care guide</h2>
+  <p class="lede" data-t="carep">How to sow, space and water each plant you picked.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.tips h3{font-size:18px;margin-bottom:6px;color:var(--palm)}
+.tips p{margin:0;color:var(--mute);font-size:15.5px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<style>
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rec h3{font-size:19px}
+.rec p{margin:0;color:var(--mute);font-size:14.5px}
+.rec.bad{border-inline-start:5px solid var(--acc)}
+.rec .chips{gap:6px}.rec .chip{min-height:36px;font-size:14px}
+.addall{all:unset;cursor:pointer;align-self:flex-start;color:var(--palm);font-weight:600;font-size:14.5px;padding:6px 0}
+.addall:focus-visible{outline:3px solid var(--gold)}
+.pair{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="recsec">
+ <div class="wrap">
+  <h2 data-t="rech">Recommended for you</h2>
+  <p class="lede" data-t="recp">Suggestions from your region, garden type, this month and the plants already in your plan. Tap a plant to add it.</p>
+  <div class="recs" id="recs"></div>
+ </div>
+</section>
+
+<style>
+.ask{background:var(--palm);color:#fff}
+.ask .lede{color:rgba(255,255,255,.82)}
+.askbox{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.qp{display:flex;gap:8px;flex-wrap:wrap}
+.qp button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--palm2);font-size:14.5px;line-height:1.3}
+.qp button:hover{outline:1.5px solid var(--palm)}
+.qp button:focus-visible{outline:3px solid var(--gold)}
+.log{display:flex;flex-direction:column;gap:12px;max-height:560px;overflow-y:auto}
+.log:empty{display:none}
+.msg{padding:12px 16px;border-radius:16px;max-width:92%;white-space:pre-wrap;font-size:15.5px;line-height:1.6}
+.msg.u{align-self:flex-end;background:var(--palm);color:#fff}
+.msg.a{align-self:flex-start;background:var(--sand2);border:1px solid var(--line)}
+.msg img{display:block;max-width:180px;border-radius:10px;margin-bottom:8px}
+.msg .did{display:block;margin-top:8px;font-size:13.5px;color:var(--palm);font-weight:500}
+.askform{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.askform textarea{flex:1 1 260px;min-height:52px;max-height:200px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:12px 14px;font-size:16px}
+.ibtn{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;padding:0 18px;border-radius:16px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.ibtn:focus-visible{outline:3px solid var(--gold)}
+.send{background:var(--palm);color:#fff}.send:disabled{opacity:.5;cursor:default}
+.photo{background:var(--palm2);color:var(--ink)}
+.stop{background:var(--acc);color:#fff}
+.pv{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.pv img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.pv button{all:unset;cursor:pointer;color:var(--acc);padding:4px}
+.small2{font-size:13px;color:var(--mute)}
+</style>
+<section class="ask" id="ask">
+ <div class="wrap">
+  <h2 data-t="askh">Ask Claude</h2>
+  <p class="lede" data-t="askp">Claude sees your region, garden type, bed size and plants. Ask for a full plan, help with a sick plant (add a photo), or what to grow next. It can add plants and set your bed for you.</p>
+  <div class="askbox">
+   <div class="qp" id="qp"></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="pv" id="pv" hidden></div>
+   <form class="askform" id="askf">
+    <textarea id="askq" rows="2" aria-label="Your question"></textarea>
+    <label class="ibtn photo" id="photob"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="photo">Photo</span><input id="askimg" type="file" accept="image/*" hidden></label>
+    <button class="ibtn send" id="asks" type="submit" data-t="send">Ask</button>
+    <button class="ibtn stop" id="askstop" type="button" data-t="stop" hidden>Stop</button>
+   </form>
+   <div class="small2" id="asknote"></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 data-t="tiph" style="margin-bottom:20px">Growing in Oman's heat</h2>
+  <div class="tips" id="tips"></div>
+ </div>
+</section>
+<footer><div class="wrap" data-t="foot">Dates are a general guide from typical Omani seasons. A warm or cool year, your altitude and your water can shift them by a few weeks; a local nursery or the Ministry of Agriculture extension office can confirm for your village.</div></footer>
+
+<script>
+{
+const MO={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+const MF={en:['January','February','March','April','May','June','July','August','September','October','November','December'],ar:MO.ar};
+const T={
+en:{title:'Oman Garden Planner',sub:'Sow at the right time for your part of Oman',kg:'Main sowing months',kh:'Bar height: average daytime high, °C',nowh:'Sow this month',nexth:'Coming up next month',planh:'Your garden',planp:'Choose where you are growing and pick your plants. The calendar, bed drawing and care guide below update as you go.',typel:'Growing in',sizel:'Bed size',w:'Width (m)',l:'Length (m)',clear:'Clear all',faded:'Faded plants are not a good fit for this region or this kind of garden.',calh:'Year calendar',lsow:'Sow',lgrow:'Growing',lpick:'Harvest',ltree:'Plant tree',layh:'Bed drawn to scale',careh:'Care guide',carep:'How to sow, space and water each plant you picked.',tiph:"Growing in Oman's heat",foot:'Dates are a general guide from typical Omani seasons. A warm or cool year, your altitude and your water can shift them by a few weeks; a local nursery or the Ministry of Agriculture extension office can confirm for your village.',search:'Search plants',lang:'العربية',
+rech:'Recommended for you',recp:'Suggestions from your region, garden type, this month and the plants already in your plan. Tap a plant to add it.',
+askh:'Ask Claude',askp:'Claude sees your region, garden type, bed size and plants. Ask for a full plan, help with a sick plant (add a photo), or what to grow next. It can add plants and set your bed for you.',photo:'Photo',send:'Ask',stop:'Stop',askph:'Ask anything about your garden…',
+qp:['Plan my bed for this season','Which trees suit my land?','What should I plant for summer?','Which plants from other countries suit my garden?','Why are my tomato leaves turning yellow?','Make me a watering schedule'],
+r:{world:['New to Oman, made for its heat','Plants from other hot, dry countries that do well here and you can start this month or next.'],easy:['Easy to start now','Quick, forgiving crops you can sow this month or next.'],nb:['Good neighbours','These grow well beside plants already in your plan.'],apart:['Keep these apart','Pairs in your plan that hold each other back. Give them separate rows or beds.'],sum:['Summer survivors','Crops that keep going through the Omani heat, so the bed is not empty from May.'],hsum:['Spring and summer on the terraces','Your main vegetable season in the mountains.'],tr:['Fruit trees for your land','Trees that fit your region. Plant them in their months on the calendar.'],sh:['Shade and windbreak','Tough trees that cool the garden and break the wind, mostly native or long grown in Oman.'],gap:['Fill the empty months','Your plan has nothing to harvest in some months. These would pick in those gaps:'],gapn:'Your plan has something to harvest every month.',none:'Nothing to add here yet.'},
+addall:'Add all',with:'with',shade:'Shade tree',about:'Ask Claude about this',thinking:'Thinking…',noask:'Ask Claude works when this page is open in Claude. It is not available in this view.',err:'Claude could not answer just now. Try again in a moment.',busy:'Too many questions at once. Wait a minute and try again.',added:'Added to your plan:',removed:'Removed:',bedset:'Bed set to',outside:'In the app, Ask opens Claude in a new tab with your question and garden details filled in (also copied, so you can paste them).',outside2:'Opened Claude in a new tab with your question and garden details.',outside3:'Your browser blocked the new tab. The question is copied: open claude.ai and paste it.',
+all:'All',world:'From around the world',from:'From',veg:'Vegetables',herb:'Herbs & flowers',fruit:'Fruit trees',
+nowtxt:(n,z)=>n?`${n} plants can go in now in ${z}. Tap to add them to your plan.`:`Little to sow now in ${z}: it is the hard season. Look after what is growing and get beds ready.`,
+none:'Nothing new this month.',
+calp:z=>`For ${z}. Each row starts from the sowing months; harvest follows by the plant's days to maturity.`,
+pick:'Pick some plants above to see your year.',
+layp:(w,l)=>`${w} m × ${l} m, one row per crop across the width, spaced as each plant needs. Trees are listed beside it.`,
+potp:'Each pot is drawn at its smallest good size. Plants marked as unsuitable for pots are left out.',
+fit:'plants',rows:'Rows used',of:'of',over:'The rows are longer than the bed by',cm:'cm. Shorten the list or make the bed longer.',
+trees:'Trees need their own place',space:'space',pots:'pots',potl:'L pot',nopot:'Too big for a pot',
+f:{m:'Start',d:'Sow depth',s:'Spacing',h:'Ready in',w:'Water',p:'Pot'},
+md:{d:'Seed in place',t:'Seed tray, then plant out',c:'Cutting or slip',o:'Offshoot or sapling'},
+days:'days',yr:'years to first fruit',bestin:'Best months here',notz:'Not suited to this region.',
+season:{c:['Coast: the cool season is the growing season','Sow most vegetables from late September to December. From May, heat and humidity stop most crops; use 50% shade net or rest the bed.'],i:['Interior: big swings between day and night','Winter nights are cool enough for carrots, onions and garlic. Summer passes 45°C, so finish crops by April and mulch heavily.'],h:['Highlands: the opposite of the plains','Frost is possible from December to February, so sow vegetables in spring and summer. Winter is the time to plant pomegranate, peach, apricot and roses.'],d:['Dhofar: the khareef changes everything','From June to September drizzle and mist cool Salalah. Sow vegetables after the khareef, September to January. Coconut, banana and papaya grow well all year.']},
+types:{bed:'Ground bed',raised:'Raised bed',terrace:'Terrace',pots:'Pots'},
+tips:[['Shade net','A 30–50% shade net over the bed from April to September keeps leaves from scorching and saves a lot of water.'],['Water at dawn','Drip lines on a timer at dawn (and late afternoon in summer) lose far less to evaporation than a hose at noon.'],['Feed the sand','Mix in well-rotted manure or compost every season. Sandy soil holds water and food much better once it has organic matter.'],['Watch the salt','Well water on the coast can be salty. White crust on the soil means flush it with a long deep watering, and choose tolerant crops like okra, beetroot and date palm.'],['Mulch everything','5 cm of straw, dried palm fronds or wood chips over the soil keeps roots cool and cuts watering by a third.'],['Use the falaj turn','If you share falaj water, plan beds so the thirstiest crops are nearest the channel and get water first.'],['Never plant mesquite','Mesquite (Prosopis juliflora, al-ghaf al-bahri) from the Americas has become an invasive pest in Oman, crowding out the native ghaf. Plant native ghaf or sidr instead.']]},
+ar:{title:'مخطط حديقة عُمان',sub:'ازرع في الوقت المناسب لمنطقتك في عُمان',kg:'أشهر الزراعة الرئيسية',kh:'ارتفاع العمود: متوسط الحرارة العظمى نهاراً °م',nowh:'ازرع هذا الشهر',nexth:'الشهر القادم',planh:'حديقتك',planp:'اختر مكان الزراعة والنباتات. يتحدث التقويم ورسم الحوض ودليل العناية تلقائياً.',typel:'الزراعة في',sizel:'مقاس الحوض',w:'العرض (م)',l:'الطول (م)',clear:'مسح الكل',faded:'النباتات الباهتة لا تناسب هذه المنطقة أو هذا النوع من الزراعة.',calh:'تقويم السنة',lsow:'زراعة البذور',lgrow:'نمو',lpick:'حصاد',ltree:'غرس الشجرة',layh:'رسم الحوض بالمقاس',careh:'دليل العناية',carep:'كيف تزرع كل نبات اخترته، والمسافات، والري.',tiph:'الزراعة في حرارة عُمان',foot:'التواريخ دليل عام حسب المواسم المعتادة في عُمان. قد تتغير بضعة أسابيع حسب السنة والارتفاع ومصدر الماء؛ يمكن لمشتل محلي أو مكتب الإرشاد في وزارة الزراعة التأكيد لقريتك.',search:'ابحث عن نبات',lang:'English',
+rech:'مقترحات لك',recp:'اقتراحات حسب منطقتك ونوع الزراعة وهذا الشهر والنباتات الموجودة في خطتك. اضغط على نبات لإضافته.',
+askh:'اسأل Claude',askp:'يرى Claude منطقتك ونوع الزراعة ومقاس الحوض ونباتاتك. اطلب خطة كاملة، أو مساعدة لنبتة مريضة (أضف صورة)، أو ماذا تزرع بعد ذلك. يمكنه إضافة النباتات وضبط الحوض لك.',photo:'صورة',send:'اسأل',stop:'إيقاف',askph:'اسأل أي شيء عن حديقتك…',
+qp:['خطط حوضي لهذا الموسم','أي الأشجار تناسب أرضي؟','ماذا أزرع للصيف؟','أي نباتات من بلدان أخرى تناسب حديقتي؟','لماذا تصفر أوراق الطماطم؟','اعمل لي جدول ري'],
+r:{world:['جديدة على عُمان وتناسب حرها','نباتات من بلدان حارة وجافة أخرى تنجح هنا ويمكن البدء بها هذا الشهر أو القادم.'],easy:['سهل البدء الآن','محاصيل سريعة ومتسامحة يمكن زراعتها هذا الشهر أو القادم.'],nb:['جيران جيدون','تنمو جيداً بجانب النباتات الموجودة في خطتك.'],apart:['أبعد هذه عن بعض','أزواج في خطتك يعيق بعضها بعضاً. ضعها في صفوف أو أحواض منفصلة.'],sum:['تصمد في الصيف','محاصيل تستمر في حر عُمان، فلا يبقى الحوض فارغاً من مايو.'],hsum:['الربيع والصيف في المدرجات','موسم الخضار الرئيسي في الجبل.'],tr:['أشجار فاكهة لأرضك','أشجار تناسب منطقتك. اغرسها في أشهرها في التقويم.'],sh:['ظل ومصدات رياح','أشجار قوية تبرد الحديقة وتصد الرياح، أغلبها محلية أو قديمة الزراعة في عُمان.'],gap:['املأ الأشهر الفارغة','لا يوجد حصاد في خطتك في بعض الأشهر. هذه تُحصد في تلك الأشهر:'],gapn:'خطتك فيها حصاد كل شهر.',none:'لا شيء لإضافته هنا الآن.'},
+addall:'أضف الكل',with:'مع',shade:'شجرة ظل',about:'اسأل Claude عن هذا',thinking:'يفكر…',noask:'ميزة اسأل Claude تعمل عندما تُفتح الصفحة داخل Claude. غير متاحة في هذا العرض.',err:'لم يستطع Claude الرد الآن. حاول بعد قليل.',busy:'أسئلة كثيرة في وقت واحد. انتظر دقيقة وحاول مجدداً.',added:'أُضيف إلى خطتك:',removed:'أُزيل:',bedset:'ضُبط الحوض على',outside:'في التطبيق، زر اسأل يفتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك (ومنسوخة أيضاً لتلصقها).',outside2:'فُتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك.',outside3:'منع المتصفح فتح التبويب. السؤال منسوخ: افتح claude.ai والصقه.',
+all:'الكل',world:'من حول العالم',from:'أصلها من',veg:'خضروات',herb:'أعشاب وزهور',fruit:'أشجار فاكهة',
+nowtxt:(n,z)=>n?`${n} نباتاً يمكن زراعتها الآن في ${z}. اضغط لإضافتها إلى خطتك.`:`القليل يُزرع الآن في ${z} لأنه الموسم الصعب. اعتنِ بما هو مزروع وجهّز الأحواض.`,
+none:'لا جديد هذا الشهر.',
+calp:z=>`لمنطقة ${z}. يبدأ كل صف من أشهر زراعة البذور، ويأتي الحصاد بعد مدة نضج النبات.`,
+pick:'اختر بعض النباتات في الأعلى لترى سنتك.',
+layp:(w,l)=>`${w} م × ${l} م، صف لكل محصول بعرض الحوض وبالمسافة التي يحتاجها. الأشجار مذكورة بجانبه.`,
+potp:'كل أصيص مرسوم بأصغر حجم مناسب. النباتات غير المناسبة للأصص غير مذكورة.',
+fit:'نبتة',rows:'الصفوف المستخدمة',of:'من',over:'الصفوف أطول من الحوض بـ',cm:'سم. قلّل النباتات أو أطل الحوض.',
+trees:'الأشجار تحتاج مكاناً خاصاً',space:'مسافة',pots:'أصص',potl:'لتر',nopot:'كبير على الأصيص',
+f:{m:'البداية',d:'عمق البذرة',s:'المسافة',h:'جاهز بعد',w:'الري',p:'الأصيص'},
+md:{d:'بذر مباشر',t:'صينية شتلات ثم نقل',c:'عُقلة أو شتلة',o:'فسيلة أو شتلة'},
+days:'يوماً',yr:'سنوات حتى أول ثمر',bestin:'أفضل الأشهر هنا',notz:'لا يناسب هذه المنطقة.',
+season:{c:['الساحل: الموسم البارد هو موسم الزراعة','ازرع أغلب الخضار من أواخر سبتمبر إلى ديسمبر. من مايو تمنع الحرارة والرطوبة أغلب المحاصيل؛ استخدم شبك تظليل ٥٠٪ أو أرح الحوض.'],i:['الداخلية: فرق كبير بين الليل والنهار','ليالي الشتاء باردة بما يكفي للجزر والبصل والثوم. الصيف يتجاوز ٤٥ درجة، فأنهِ المحاصيل قبل أبريل وغطِّ التربة جيداً.'],h:['الجبل: عكس السهول','الصقيع ممكن من ديسمبر إلى فبراير، فازرع الخضار في الربيع والصيف. الشتاء وقت غرس الرمان والخوخ والمشمش والورد.'],d:['ظفار: الخريف يغيّر كل شيء','من يونيو إلى سبتمبر يبرّد الرذاذ والضباب صلالة. ازرع الخضار بعد الخريف من سبتمبر إلى يناير. النارجيل والموز والفافاي تنمو جيداً طوال السنة.']},
+types:{bed:'حوض أرضي',raised:'حوض مرتفع',terrace:'مدرّجات',pots:'أصص'},
+tips:[['شبك التظليل','شبك تظليل ٣٠–٥٠٪ فوق الحوض من أبريل إلى سبتمبر يحمي الأوراق من الحرق ويوفر الكثير من الماء.'],['اسقِ عند الفجر','الري بالتنقيط بمؤقت عند الفجر (وآخر العصر صيفاً) يفقد أقل بكثير من الري بالخرطوم وقت الظهر.'],['غذِّ الرمل','اخلط سماداً متحللاً أو كمبوست كل موسم. التربة الرملية تحفظ الماء والغذاء أفضل بكثير مع المادة العضوية.'],['انتبه للملوحة','ماء الآبار على الساحل قد يكون مالحاً. القشرة البيضاء على التربة تعني اغسلها بري عميق طويل، واختر محاصيل تتحمل مثل البامية والشمندر والنخيل.'],['غطِّ التربة','٥ سم من القش أو سعف النخيل اليابس أو نشارة الخشب تبرد الجذور وتقلل الري بنحو الثلث.'],['استفد من دور الفلج','إن كنت تتشارك ماء الفلج، اجعل المحاصيل الأكثر عطشاً قرب الساقية لتشرب أولاً.'],['لا تزرع الغاف البحري','الغاف البحري (المسكيت) القادم من الأمريكتين صار نباتاً غازياً ضاراً في عُمان ويزاحم الغاف المحلي. ازرع الغاف المحلي أو السدر بدلاً منه.']]}
+};
+const Z=[
+ {id:'c',en:'Muscat & Batinah coast',ar:'مسقط والباطنة',den:'Hot, humid summer. Also fits Musandam and Sur.',dar:'صيف حار ورطب. يناسب مسندم وصور أيضاً.',t:[25,26,29,35,40,41,38,36,36,35,30,27]},
+ {id:'i',en:'Interior & desert',ar:'الداخلية والصحراء',den:'Nizwa, Ibri, Sharqiya sands. Dry, very hot summer.',dar:'نزوى وعبري ورمال الشرقية. صيف جاف وشديد الحرارة.',t:[24,26,30,36,41,43,42,41,39,35,29,25]},
+ {id:'h',en:'Jebel Akhdar & highlands',ar:'الجبل الأخضر والمرتفعات',den:'Above 1,500 m. Cold winters, mild summers, terraces.',dar:'فوق ١٥٠٠ م. شتاء بارد وصيف معتدل ومدرّجات.',t:[15,16,19,23,27,29,29,28,27,23,19,16]},
+ {id:'d',en:'Dhofar (Salalah)',ar:'ظفار (صلالة)',den:'Monsoon mist June to September. Tropical fruit.',dar:'رذاذ الخريف من يونيو إلى سبتمبر. فاكهة استوائية.',t:[28,29,31,33,34,32,28,27,29,31,31,29]}
+];
+// w: sowing/planting months per zone c,i,h,d. m: d seed, t tray, c cutting, o offshoot/sapling. days to first harvest. pl: months of picking. sp/row cm. dep cm. pot litres (0 = no). wa 1-3.
+const P=[
+ {id:'tomato',c:'veg',en:'Tomato',ar:'طماطم',w:{c:[9,10,11],i:[9,10,11],h:[3,4,5],d:[9,10,11,12,1]},m:'t',days:110,pl:3,sp:45,row:75,dep:.5,pot:20,wa:2,col:'#d6453a',ten:'Stake it early. Fruit stops setting above about 35°C, so on the plains aim to finish by April.',tar:'ادعمها بعصا مبكراً. يتوقف عقد الثمار فوق ٣٥ درجة تقريباً، فاحرص على الانتهاء قبل أبريل في السهول.'},
+ {id:'cucumber',c:'veg',en:'Cucumber',ar:'خيار',w:{c:[9,10,11,2],i:[9,10,2,3],h:[4,5,6],d:[9,10,11,12,1,2]},m:'d',days:55,pl:2,sp:30,row:90,dep:2,pot:15,wa:3,col:'#4f9a4a',ten:'Grow it up a net. Water every day in warm weather; bitter fruit means it went thirsty.',tar:'ربّه على شبك. اسقه يومياً في الجو الدافئ؛ المرارة علامة عطش.'},
+ {id:'okra',c:'veg',en:'Okra',ar:'بامية',w:{c:[2,3,4,5,7,8],i:[3,4,5,7],h:[4,5,6],d:[2,3,4,5,10]},m:'d',days:60,pl:3,sp:30,row:75,dep:2,pot:15,wa:2,col:'#7bb661',ten:'One of the few crops that loves an Omani summer. Soak seed overnight and pick pods at 6–8 cm every two days.',tar:'من القليل الذي يحب صيف عُمان. انقع البذور ليلة واقطف القرون بطول ٦–٨ سم كل يومين.'},
+ {id:'eggplant',c:'veg',en:'Eggplant',ar:'باذنجان',w:{c:[8,9,10,2],i:[9,10,2],h:[3,4,5],d:[9,10,11,1]},m:'t',days:120,pl:3,sp:50,row:75,dep:.5,pot:20,wa:2,col:'#6b3f8f',ten:'Takes heat. Under shade net it can live through summer and crop again in autumn.',tar:'يتحمل الحر. تحت شبك التظليل قد يعيش الصيف ويثمر مرة أخرى في الخريف.'},
+ {id:'pepper',c:'veg',en:'Sweet pepper',ar:'فلفل حلو',w:{c:[8,9,10],i:[9,10],h:[3,4,5],d:[9,10,11]},m:'t',days:120,pl:2,sp:40,row:60,dep:.5,pot:15,wa:2,col:'#e2b23a',ten:'Slow from seed, so start early in trays. Afternoon shade stops sunscald on the fruit.',tar:'بطيء من البذرة، فابدأ مبكراً في الصواني. ظل العصر يمنع حرق الثمار.'},
+ {id:'chili',c:'veg',en:'Chili',ar:'فلفل حار',w:{c:[8,9,10,2],i:[9,10,2],h:[3,4,5],d:[9,10,11,2]},m:'t',days:100,pl:4,sp:40,row:60,dep:.5,pot:10,wa:2,col:'#b8202a',ten:'Tougher than sweet pepper and often keeps going for two or three years in a pot.',tar:'أقوى من الفلفل الحلو وقد يستمر سنتين أو ثلاثاً في الأصيص.'},
+ {id:'onion',c:'veg',en:'Onion',ar:'بصل',w:{c:[10,11],i:[10,11],h:[9,10],d:[10,11,12]},m:'d',days:130,pl:1,sp:10,row:25,dep:1,pot:10,wa:2,col:'#c98b5a',ten:'Stop watering when the tops fall over, then dry the bulbs in shade for a week.',tar:'أوقف الري عندما تسقط الأوراق، ثم جفف البصل في الظل أسبوعاً.'},
+ {id:'garlic',c:'veg',en:'Garlic',ar:'ثوم',w:{c:[10,11],i:[10,11],h:[10,11],d:[10,11]},m:'d',days:150,pl:1,sp:10,row:25,dep:3,pot:10,wa:1,col:'#d9cdb8',ten:'Plant single cloves point up. Water little once the leaves start to yellow.',tar:'ازرع الفص منفرداً والرأس للأعلى. قلل الري عندما تبدأ الأوراق بالاصفرار.'},
+ {id:'carrot',c:'veg',en:'Carrot',ar:'جزر',w:{c:[10,11,12],i:[10,11,12,1],h:[3,4,8,9],d:[10,11,12,1]},m:'d',days:85,pl:2,sp:5,row:25,dep:1,pot:15,wa:2,col:'#ec8a2e',ten:'Loves loose sandy soil without stones. Keep the surface damp with a cloth until they come up.',tar:'يحب التربة الرملية الخالية من الحصى. أبقِ السطح رطباً بقطعة قماش حتى يطلع.'},
+ {id:'radish',c:'veg',en:'Radish',ar:'فجل',w:{c:[10,11,12,1,2],i:[10,11,12,1,2],h:[3,4,5,9,10],d:[9,10,11,12,1,2]},m:'d',days:30,pl:1,sp:5,row:20,dep:1,pot:5,wa:2,col:'#d84f7b',ten:'Ready in a month. Sow a short row every two weeks.',tar:'جاهز خلال شهر. ازرع صفاً قصيراً كل أسبوعين.'},
+ {id:'lettuce',c:'veg',en:'Lettuce',ar:'خس',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12,1]},m:'d',days:50,pl:2,sp:25,row:30,dep:.5,pot:5,wa:2,col:'#97c95c',ten:'Turns bitter and bolts once it is hot, so keep it to the coolest months.',tar:'يصبح مراً ويزهر مع الحر، فازرعه في أبرد الأشهر.'},
+ {id:'cabbage',c:'veg',en:'Cabbage',ar:'ملفوف',w:{c:[9,10,11],i:[9,10,11],h:[7,8],d:[10,11,12]},m:'t',days:100,pl:1,sp:45,row:60,dep:1,pot:20,wa:2,col:'#5f9e86',ten:'Needs steady water to form a firm head. Check under leaves for caterpillars.',tar:'يحتاج رياً منتظماً ليكوّن رأساً متماسكاً. افحص تحت الأوراق بحثاً عن اليرقات.'},
+ {id:'cauliflower',c:'veg',en:'Cauliflower',ar:'قرنبيط',w:{c:[9,10],i:[9,10,11],h:[7,8],d:[10,11]},m:'t',days:100,pl:1,sp:45,row:60,dep:1,pot:20,wa:2,col:'#e6e1cf',ten:'Tie the outer leaves over the head when it appears to keep it white.',tar:'اربط الأوراق الخارجية فوق الرأس عند ظهوره ليبقى أبيض.'},
+ {id:'spinach',c:'veg',en:'Spinach',ar:'سبانخ',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12,1]},m:'d',days:45,pl:2,sp:10,row:30,dep:1,pot:5,wa:2,col:'#2f7a3d',ten:'Pick outer leaves and it keeps growing. Cool weather only.',tar:'اقطف الأوراق الخارجية ويستمر بالنمو. للجو البارد فقط.'},
+ {id:'zucchini',c:'veg',en:'Zucchini',ar:'كوسة',w:{c:[9,10,1,2],i:[9,10,2,3],h:[4,5,6],d:[9,10,11,1,2]},m:'d',days:50,pl:2,sp:60,row:90,dep:2.5,pot:30,wa:3,col:'#3f8a3a',ten:'If small fruit shrivel, pollinate by hand in the early morning with a male flower.',tar:'إن ذبلت الثمار الصغيرة، لقّحها يدوياً صباحاً بزهرة ذكرية.'},
+ {id:'pumpkin',c:'veg',en:'Pumpkin',ar:'قرع / يقطين',w:{c:[9,1,2],i:[9,2],h:[4,5],d:[9,10,1]},m:'d',days:100,pl:1,sp:90,row:150,dep:2.5,pot:0,wa:2,col:'#e07b24',ten:'Gives the vine room to run over sand; it shades the ground for you.',tar:'اترك للنبتة مساحة لتمتد على الرمل؛ فهي تظلل الأرض.'},
+ {id:'watermelon',c:'veg',en:'Watermelon',ar:'بطيخ',w:{c:[1,2,3],i:[2,3],h:[4,5,6],d:[1,2,3,10]},m:'d',days:85,pl:1,sp:90,row:180,dep:2.5,pot:0,wa:2,col:'#2e8b57',ten:'Sow late winter so fruit ripens in the first heat. Cut water a week before picking for sweeter fruit.',tar:'ازرعه آخر الشتاء لينضج مع أول الحر. قلل الماء قبل القطف بأسبوع ليحلو.'},
+ {id:'melon',c:'veg',en:'Sweet melon',ar:'شمام',w:{c:[1,2,3],i:[2,3],h:[4,5,6],d:[1,2,3,10]},m:'d',days:80,pl:1,sp:60,row:150,dep:2.5,pot:0,wa:2,col:'#d9b04e',ten:'Ripe when it smells sweet and slips off the stem with a light push.',tar:'ينضج عندما تفوح رائحته وينفصل عن العنق بدفعة خفيفة.'},
+ {id:'cowpea',c:'veg',en:'Cowpea (lubia)',ar:'لوبيا',w:{c:[2,3,4,8,9],i:[3,4,8],h:[4,5,6],d:[2,3,4,9,10]},m:'d',days:60,pl:2,sp:15,row:60,dep:3,pot:10,wa:2,col:'#8fae4a',ten:'Handles heat well. Climbing kinds need a 1.5 m support.',tar:'تتحمل الحر جيداً. الأنواع المتسلقة تحتاج دعامة بطول ١٫٥ م.'},
+ {id:'corn',c:'veg',en:'Sweet corn',ar:'ذرة حلوة',w:{c:[2,3,9],i:[3,9],h:[4,5,6],d:[2,3,9,10]},m:'d',days:80,pl:1,sp:25,row:75,dep:4,pot:0,wa:3,col:'#e8c13a',ten:'Plant a block of at least four short rows, not one long line, so the wind can pollinate it.',tar:'ازرعها في مربع من أربعة صفوف قصيرة على الأقل لا صفاً طويلاً، ليلقّحها الهواء.'},
+ {id:'sweetpotato',c:'veg',en:'Sweet potato',ar:'بطاطا حلوة',w:{c:[3,4],i:[3,4],h:[4,5],d:[3,4,10]},m:'c',days:120,pl:1,sp:30,row:90,dep:5,pot:30,wa:2,col:'#a2553a',ten:'Plant rooted slips. The vines cover the sand and keep it cool through summer.',tar:'ازرع عُقلاً مجذّرة. تغطي النبتة الرمل وتبرده طوال الصيف.'},
+ {id:'potato',c:'veg',en:'Potato',ar:'بطاطس',w:{c:[10,11],i:[10,11],h:[2,3],d:[11,12]},m:'c',days:100,pl:1,sp:30,row:70,dep:10,pot:30,wa:2,col:'#b89668',ten:'Plant seed potatoes, not shop ones. Pile soil up around the stems as they grow.',tar:'ازرع تقاوي بطاطس لا بطاطس المحل. كوّم التراب حول السيقان أثناء النمو.'},
+ {id:'coriander',c:'herb',en:'Coriander',ar:'كزبرة',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12,1]},m:'d',days:40,pl:2,sp:10,row:20,dep:1,pot:5,wa:2,col:'#5aa35a',ten:'Crush seeds lightly before sowing. Sow a little every three weeks; it flowers fast in warmth.',tar:'اكسر البذور قليلاً قبل الزراعة. ازرع القليل كل ثلاثة أسابيع؛ يزهر بسرعة مع الدفء.'},
+ {id:'mint',c:'herb',en:'Mint',ar:'نعناع',w:{c:[10,11,12,1,2,3],i:[10,11,12,1,2,3],h:[3,4,5,9,10],d:[9,10,11,12,1,2,3]},m:'c',days:60,pl:6,sp:30,row:40,dep:2,pot:10,wa:3,col:'#3aa07a',ten:'Keep it in a pot or it takes over. With afternoon shade it survives the summer.',tar:'ازرعه في أصيص وإلا انتشر. مع ظل العصر يتحمل الصيف.'},
+ {id:'rocket',c:'herb',en:'Rocket (jarjeer)',ar:'جرجير',w:{c:[10,11,12,1,2],i:[10,11,12,1,2],h:[3,4,5,9,10],d:[9,10,11,12,1,2]},m:'d',days:30,pl:2,sp:10,row:20,dep:.5,pot:5,wa:2,col:'#4c8c3a',ten:'Fastest leaf crop there is. Cut at 10 cm and it grows back.',tar:'أسرع ورقيات. قصه عند ١٠ سم وينمو من جديد.'},
+ {id:'parsley',c:'herb',en:'Parsley',ar:'بقدونس',w:{c:[10,11,12],i:[10,11,12],h:[3,4,9],d:[10,11,12]},m:'d',days:75,pl:4,sp:15,row:30,dep:1,pot:5,wa:2,col:'#2f8a3f',ten:'Soak seed for a day; it is slow to come up. Then it gives leaves for months.',tar:'انقع البذور يوماً؛ بطيء الإنبات. بعدها يعطي أوراقاً لشهور.'},
+ {id:'basil',c:'herb',en:'Basil (rehan)',ar:'ريحان',w:{c:[2,3,4,9,10],i:[3,4,9],h:[4,5,6,7],d:[2,3,4,9,10,11]},m:'d',days:50,pl:4,sp:25,row:40,dep:.5,pot:5,wa:2,col:'#3d7a4a',ten:'Pinch off flower tips to keep leaves coming. Likes warmth more than most herbs.',tar:'اقرص رؤوس الأزهار لتستمر الأوراق. يحب الدفء أكثر من أغلب الأعشاب.'},
+ {id:'dill',c:'herb',en:'Dill',ar:'شبت',w:{c:[10,11,12],i:[10,11,12],h:[3,4,9],d:[10,11,12]},m:'d',days:45,pl:2,sp:15,row:30,dep:.5,pot:10,wa:2,col:'#89b04a',ten:'Sow where it will grow; it does not like being moved.',tar:'ازرعه في مكانه؛ لا يحب النقل.'},
+ {id:'fenugreek',c:'herb',en:'Fenugreek',ar:'حلبة',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12,1]},m:'d',days:30,pl:2,sp:5,row:20,dep:1,pot:5,wa:1,col:'#a8b84a',ten:'Easy and quick for leaves; leave some plants to set seed.',tar:'سهلة وسريعة للأوراق؛ اترك بعض النباتات لتعطي بذوراً.'},
+ {id:'marigold',c:'herb',en:'Marigold',ar:'قطيفة',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,5],d:[10,11,12,1]},m:'d',days:60,pl:4,sp:25,row:30,dep:1,pot:5,wa:1,col:'#f0a020',ten:'Edge vegetable beds with it to bring in pollinators.',tar:'ازرعها على أطراف أحواض الخضار لتجذب الملقّحات.'},
+ {id:'sunflower',c:'herb',en:'Sunflower',ar:'دوار الشمس',w:{c:[10,11,2,3],i:[10,2,3],h:[4,5,6],d:[10,11,2,3]},m:'d',days:80,pl:1,sp:40,row:60,dep:3,pot:20,wa:2,col:'#f2c31b',ten:'Put it on the north side of the bed so it does not shade smaller plants.',tar:'ضعها في الجهة الشمالية من الحوض كي لا تظلل النباتات الصغيرة.'},
+ {id:'lime',c:'fruit',en:'Omani lime',ar:'ليمون عُماني',w:{c:[2,3,10,11],i:[2,3,10],h:[],d:[2,3,10,11]},m:'o',days:900,sp:400,pot:60,wa:2,col:'#7fb03a',ten:'Plant in Feb–Mar or Oct–Nov, never in summer. Water deeply twice a week through its first summer.',tar:'اغرسه في فبراير–مارس أو أكتوبر–نوفمبر، لا في الصيف. اسقه رياً عميقاً مرتين أسبوعياً في صيفه الأول.'},
+ {id:'date',c:'fruit',en:'Date palm',ar:'نخلة',w:{c:[2,3,4,8,9],i:[2,3,4,8,9],h:[],d:[3,4]},m:'o',days:1600,sp:800,pot:0,wa:2,col:'#a87b3a',ten:'Plant a healthy offshoot of 15–30 kg. First fruit after four or five years.',tar:'اغرس فسيلة سليمة وزنها ١٥–٣٠ كغ. أول ثمر بعد أربع أو خمس سنوات.'},
+ {id:'mango',c:'fruit',en:'Mango',ar:'مانجو (أمبا)',w:{c:[2,3,9,10],i:[2,3],h:[],d:[2,3,10]},m:'o',days:1100,sp:800,pot:0,wa:2,col:'#f0a73a',ten:'Shelter a young tree from wind and its first summer sun with shade cloth.',tar:'احمِ الشجرة الصغيرة من الرياح وشمس صيفها الأول بقماش تظليل.'},
+ {id:'banana',c:'fruit',en:'Banana',ar:'موز',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,10,11]},m:'o',days:365,sp:300,pot:0,wa:3,col:'#e8d23a',ten:'Very thirsty. Best in Salalah or beside a falaj. Plant suckers.',tar:'عطش جداً. الأفضل في صلالة أو قرب الفلج. ازرع الخلفات.'},
+ {id:'papaya',c:'fruit',en:'Papaya',ar:'فافاي (بابايا)',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,9,10,11]},m:'o',days:300,sp:250,pot:60,wa:2,col:'#f08a3a',ten:'Fruits within a year. Plant three so at least one is female.',tar:'يثمر خلال سنة. ازرع ثلاثاً لتضمن أن تكون واحدة أنثى.'},
+ {id:'moringa',c:'fruit',en:'Moringa',ar:'مورينجا (شوع)',w:{c:[2,3,4,9],i:[3,4],h:[],d:[2,3,9]},m:'o',days:240,sp:300,pot:60,wa:1,col:'#8ab04a',ten:'Very drought-tolerant; a relative grows wild in Oman. Young leaves and pods are eaten.',tar:'يتحمل الجفاف كثيراً؛ قريبه ينمو برياً في عُمان. تؤكل الأوراق الصغيرة والقرون.'},
+ {id:'pomegranate',c:'fruit',en:'Pomegranate',ar:'رمان',w:{c:[1,2],i:[1,2],h:[1,2],d:[]},m:'o',days:900,sp:400,pot:60,wa:1,col:'#c42f3e',ten:"Jebel Akhdar's famous fruit, picked from late August to October. Plant in winter while it is leafless; water regularly in summer so the fruit does not crack.",tar:'ثمرة الجبل الأخضر المشهورة، تُقطف من أواخر أغسطس إلى أكتوبر. اغرسه في الشتاء وهو بلا أوراق؛ اسقه بانتظام صيفاً كي لا تتشقق الثمار.'},
+ {id:'fig',c:'fruit',en:'Fig',ar:'تين',w:{c:[1,2],i:[1,2],h:[1,2,3],d:[1,2]},m:'o',days:730,sp:400,pot:60,wa:1,col:'#7a4a6a',ten:'Grows easily from a cutting. Too much water splits the fruit.',tar:'ينمو بسهولة من عُقلة. كثرة الماء تشقق الثمار.'},
+ {id:'grape',c:'fruit',en:'Grape',ar:'عنب',w:{c:[1,2],i:[1,2],h:[1,2],d:[]},m:'o',days:730,sp:200,pot:60,wa:1,col:'#5a3a7a',ten:'Train it over a pergola for shade as well as fruit. Prune hard in winter.',tar:'ربّه على عريشة للظل والثمر. قلّمه بقوة في الشتاء.'},
+ {id:'peach',c:'fruit',en:'Peach & apricot',ar:'خوخ ومشمش',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:1100,sp:500,pot:0,wa:2,col:'#f0a07a',ten:'Needs winter cold to fruit, so only in the mountains. Plant bare-root in January.',tar:'يحتاج برد الشتاء ليثمر، فهو للجبل فقط. اغرسه بجذور عارية في يناير.'},
+ {id:'rose',c:'fruit',en:'Damask rose',ar:'الورد الجبلي',w:{c:[],i:[],h:[12,1,2],d:[]},m:'o',days:400,sp:150,pot:30,wa:1,col:'#e06a8a',ten:'The Jebel Akhdar rose used for rosewater. Blooms March to April.',tar:'ورد الجبل الأخضر لماء الورد. يزهر من مارس إلى أبريل.'},
+ {id:'beet',c:'veg',en:'Beetroot',ar:'شمندر',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9],d:[10,11,12,1]},m:'d',days:60,pl:2,sp:10,row:30,dep:2,pot:10,wa:2,col:'#8e1f4a',ten:'Handles salty water better than most vegetables. The young leaves are good to eat too.',tar:'يتحمل الماء المالح أكثر من أغلب الخضار. أوراقه الصغيرة تؤكل أيضاً.'},
+ {id:'turnip',c:'veg',en:'Turnip',ar:'لفت',w:{c:[10,11,12],i:[10,11,12],h:[3,4,9],d:[10,11,12]},m:'d',days:50,pl:2,sp:10,row:30,dep:1,pot:10,wa:2,col:'#c8a0c8',ten:'Pick while small and sweet, about the size of a hen egg.',tar:'اقطفه صغيراً وحلواً بحجم بيضة الدجاج تقريباً.'},
+ {id:'leek',c:'veg',en:'Leek',ar:'كراث',w:{c:[10,11],i:[10,11],h:[3,4],d:[10,11]},m:'t',days:120,pl:2,sp:15,row:30,dep:1,pot:10,wa:2,col:'#7aa86a',ten:'Plant deep or pile soil around the stems for a long white part.',tar:'ازرعه عميقاً أو كوّم التراب حول الساق ليطول الجزء الأبيض.'},
+ {id:'peas',c:'veg',en:'Peas',ar:'بازلاء',w:{c:[10,11,12],i:[10,11,12],h:[3,4,9],d:[11,12]},m:'d',days:65,pl:2,sp:8,row:60,dep:3,pot:15,wa:2,col:'#6fb04a',ten:'Cool season only. Give them a net to climb and pick often.',tar:'للموسم البارد فقط. أعطها شبكاً لتتسلق واقطف باستمرار.'},
+ {id:'broadbean',c:'veg',en:'Broad beans',ar:'فول',w:{c:[10,11],i:[10,11],h:[3,10,11],d:[11]},m:'d',days:100,pl:2,sp:15,row:60,dep:4,pot:15,wa:2,col:'#5c8a3a',ten:'Hardy through winter. Pinch the tops once the first pods form.',tar:'يتحمل الشتاء. اقرص القمم بعد تكوّن أول القرون.'},
+ {id:'greenbean',c:'veg',en:'Green beans',ar:'فاصوليا خضراء',w:{c:[9,10,2],i:[10,2,3],h:[4,5,6],d:[9,10,11,1]},m:'d',days:55,pl:2,sp:10,row:45,dep:3,pot:10,wa:2,col:'#4a9a3a',ten:'Bush kinds need no support. Pick young, before the seeds bulge.',tar:'الأنواع القصيرة لا تحتاج دعامة. اقطفها صغيرة قبل أن تنتفخ البذور.'},
+ {id:'chard',c:'veg',en:'Swiss chard',ar:'سلق',w:{c:[9,10,11,12,1,2],i:[9,10,11,12,1,2],h:[3,4,5,9],d:[9,10,11,12,1]},m:'d',days:55,pl:5,sp:25,row:40,dep:2,pot:10,wa:2,col:'#c23a5a',ten:'Takes heat better than spinach and keeps giving leaves for months.',tar:'يتحمل الحر أكثر من السبانخ ويعطي أوراقاً لشهور.'},
+ {id:'molokhia',c:'veg',en:'Molokhia',ar:'ملوخية',w:{c:[3,4,5,6,7],i:[3,4,5,6],h:[5,6],d:[3,4,5]},m:'d',days:45,pl:3,sp:20,row:40,dep:1,pot:10,wa:2,col:'#2f6a2f',ten:'A true summer leaf: it grows fastest in the hottest months. Cut the tops and it branches.',tar:'ورقيات صيفية حقيقية: تنمو أسرع في أشد الأشهر حراً. قص القمم فتتفرع.'},
+ {id:'bottlegourd',c:'veg',en:'Bottle gourd',ar:'قرع (دُبّاء)',w:{c:[2,3,4,7,8],i:[3,4,7],h:[5,6],d:[2,3,4]},m:'d',days:75,pl:3,sp:100,row:200,dep:3,pot:0,wa:3,col:'#9ac05a',ten:'Loves heat. Grow it over a pergola and it shades a sitting area all summer.',tar:'يحب الحر. ربّه على عريشة فيظلل الجلسة طوال الصيف.'},
+ {id:'lemongrass',c:'herb',en:'Lemongrass',ar:'حشيشة الليمون',w:{c:[2,3,4,9,10],i:[3,4,9],h:[5,6],d:[2,3,4,9,10]},m:'c',days:120,pl:6,sp:60,row:60,dep:3,pot:20,wa:2,col:'#a6c24a',ten:'Plant a rooted stalk. Thrives in heat with regular water.',tar:'ازرع ساقاً مجذّراً. ينمو بقوة في الحر مع ري منتظم.'},
+ {id:'rosemary',c:'herb',en:'Rosemary',ar:'إكليل الجبل',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12]},m:'c',days:120,pl:6,sp:60,row:60,dep:2,pot:15,wa:1,col:'#5a7a8a',ten:'Likes dry, sandy soil. Too much water kills it faster than heat does.',tar:'يحب التربة الجافة الرملية. كثرة الماء تقتله أسرع من الحر.'},
+ {id:'guava',c:'fruit',en:'Guava',ar:'جوافة',w:{c:[2,3,9,10],i:[2,3,9],h:[],d:[2,3,9,10,11]},m:'o',days:730,sp:500,pot:60,wa:2,col:'#b8c84a',ten:'Tough and productive on the plains, and fruits in winter.',tar:'قوية ومنتجة في السهول وتثمر في الشتاء.'},
+ {id:'coconut',c:'fruit',en:'Coconut',ar:'نارجيل',w:{c:[3,4],i:[],h:[],d:[2,3,4,9,10]},m:'o',days:2200,sp:800,pot:0,wa:3,col:'#8a6a3a',ten:"Dhofar's palm. Needs humid air and plenty of water, and struggles inland.",tar:'نخلة ظفار. تحتاج هواءً رطباً وماءً كثيراً، ويصعب نموها في الداخل.'},
+ {id:'orange',c:'fruit',en:'Orange & mandarin',ar:'برتقال ويوسفي',w:{c:[2,3,10],i:[2,3,10],h:[],d:[2,3,10]},m:'o',days:1100,sp:500,pot:60,wa:2,col:'#f08a1a',ten:"Colour and sweeten better with the interior's cool winter nights than on the humid coast.",tar:'يتلون ويحلو أكثر مع ليالي الداخلية الباردة شتاءً منه على الساحل الرطب.'},
+ {id:'mulberry',c:'fruit',en:'Mulberry',ar:'توت',w:{c:[1,2],i:[1,2],h:[2,3],d:[1,2]},m:'o',days:730,sp:500,pot:60,wa:2,col:'#4a2a4a',ten:'Grows fast from a cutting and fruits in spring.',tar:'ينمو بسرعة من عُقلة ويثمر في الربيع.'},
+ {id:'olive',c:'fruit',en:'Olive',ar:'زيتون',w:{c:[1,2],i:[1,2],h:[1,2,3],d:[]},m:'o',days:1460,sp:600,pot:60,wa:1,col:'#6a7a3a',ten:"Grown on Jebel Akhdar's terraces. Needs some winter cold to flower well.",tar:'يُزرع في مدرجات الجبل الأخضر. يحتاج بعض برد الشتاء ليزهر جيداً.'},
+ {id:'walnut',c:'fruit',en:'Walnut',ar:'جوز',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:2200,sp:1000,pot:0,wa:2,col:'#6a4a2a',ten:'The big shade trees of the Jebel Akhdar villages. Plant on a deep terrace with room to spread.',tar:'أشجار الظل الكبيرة في قرى الجبل الأخضر. اغرسه في مدرج عميق التربة بمساحة واسعة.'},
+ {id:'almond',c:'fruit',en:'Almond',ar:'لوز',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:1100,sp:600,pot:0,wa:1,col:'#e8c8b8',ten:'Flowers in late winter; plant where late frost pockets do not sit.',tar:'يزهر آخر الشتاء؛ اغرسه بعيداً عن المنخفضات التي يتجمع فيها الصقيع.'},
+ {id:'sidr',c:'fruit',en:'Sidr',ar:'سدر',w:{c:[2,3,9,10],i:[2,3,9,10],h:[3,4],d:[2,3,9,10]},m:'o',days:1100,sp:800,pot:0,wa:1,col:'#7a8a3a',ten:'Native shade tree with nabaq fruit. Once settled it needs very little water.',tar:'شجرة ظل محلية تثمر النبق. بعد أن تثبت تحتاج ماءً قليلاً جداً.'},
+ {id:'ghaf',c:'fruit',nf:1,en:'Ghaf',ar:'غاف',w:{c:[2,3,9,10],i:[2,3,9,10],h:[],d:[3,9]},m:'o',days:1500,sp:800,pot:0,wa:1,col:'#8a9a5a',ten:'Native desert tree: deep roots, wide shade and a good windbreak. Water young trees for their first two summers only.',tar:'شجرة صحراوية محلية: جذور عميقة وظل واسع ومصد جيد للرياح. اسقِ الصغيرة في أول صيفين فقط.'},
+ {id:'amaranth',o:'ca',c:'veg',en:'Amaranth greens',ar:'أمارانث (سبانخ صينية)',w:{c:[3,4,5,6,7,8],i:[3,4,5,6,7],h:[4,5,6],d:[3,4,5,10]},m:'d',days:35,pl:3,sp:20,row:40,dep:.5,pot:10,wa:2,col:'#b03a5a',ten:'A leaf crop for the hottest months, when lettuce and spinach give up. Cut the tops and it keeps branching.',tar:'ورقيات لأشد الأشهر حراً عندما يتوقف الخس والسبانخ. قص القمم فتستمر بالتفرع.'},
+ {id:'malabar',o:'in',c:'veg',en:'Malabar spinach',ar:'سبانخ مالابار',w:{c:[3,4,5,6],i:[3,4,5],h:[5,6],d:[3,4,5,10]},m:'d',days:70,pl:5,sp:30,row:60,dep:1,pot:15,wa:2,col:'#7a2a5a',ten:'A climbing vine with thick leaves that love heat. Grow it up a fence.',tar:'نبتة متسلقة أوراقها سميكة وتحب الحر. ربّها على سياج.'},
+ {id:'yardlong',o:'sea',c:'veg',en:'Yardlong bean',ar:'لوبيا طويلة',w:{c:[2,3,4,5,8],i:[3,4,5,8],h:[5,6],d:[2,3,4,10]},m:'d',days:60,pl:3,sp:20,row:60,dep:3,pot:15,wa:2,col:'#5a9a2a',ten:'Pods grow 40–50 cm long in summer heat. Needs a 2 m trellis.',tar:'قرونها تطول ٤٠–٥٠ سم في حر الصيف. تحتاج تعريشة بطول ٢ م.'},
+ {id:'bittergourd',o:'in',c:'veg',en:'Bitter gourd (karela)',ar:'قرع مرّ (كاريلا)',w:{c:[2,3,4,7,8],i:[3,4,7],h:[5,6],d:[2,3,4,9]},m:'d',days:60,pl:3,sp:45,row:120,dep:2,pot:20,wa:2,col:'#3a8a3a',ten:'Loves heat and humidity. Pick fruit young and green; it turns orange and soft when overripe.',tar:'يحب الحر والرطوبة. اقطف الثمار صغيرة خضراء؛ تصير برتقالية طرية إذا تأخرت.'},
+ {id:'luffa',o:'in',c:'veg',en:'Luffa (sponge gourd)',ar:'لوف (قرع الإسفنج)',w:{c:[2,3,4,7],i:[3,4],h:[5,6],d:[2,3,4]},m:'d',days:80,pl:3,sp:60,row:150,dep:2,pot:0,wa:2,col:'#8ab03a',ten:'Eat it young like zucchini, or leave it to dry on the vine for a natural bath sponge.',tar:'تؤكل صغيرة مثل الكوسة، أو اتركها تجف على النبتة لتصير ليفة استحمام طبيعية.'},
+ {id:'roselle',o:'af',c:'veg',en:'Roselle (karkade)',ar:'كركديه',w:{c:[3,4,5],i:[4,5],h:[5],d:[3,4,5]},m:'d',days:150,pl:2,sp:60,row:90,dep:1,pot:20,wa:1,col:'#a01a2a',ten:'The red calyces make karkade tea. Sow in spring; it flowers in autumn as the days get shorter.',tar:'كؤوس الزهرة الحمراء تصنع شاي الكركديه. ازرعه في الربيع؛ يزهر في الخريف مع قِصر النهار.'},
+ {id:'guar',o:'in',c:'veg',en:'Cluster bean (guar)',ar:'فاصوليا عنقودية (غوار)',w:{c:[3,4,5,7],i:[3,4,7],h:[5,6],d:[3,4,5]},m:'d',days:60,pl:2,sp:15,row:45,dep:2,pot:10,wa:1,col:'#6a8a3a',ten:'One of the most drought-tolerant beans. Pick pods young and tender.',tar:'من أكثر البقوليات تحملاً للجفاف. اقطف القرون صغيرة طرية.'},
+ {id:'kangkong',o:'sea',c:'veg',en:'Water spinach (kangkong)',ar:'سبانخ مائية (كانكونغ)',w:{c:[3,4,5,6,7,8],i:[4,5,6,7],h:[5,6],d:[3,4,5,6]},m:'c',days:30,pl:4,sp:15,row:30,dep:1,pot:10,wa:3,col:'#3aa05a',ten:'Grows fast in heat if kept wet. A stem from the shop roots in a glass of water.',tar:'تنمو بسرعة في الحر إذا بقيت رطبة. ساق من المحل يجذّر في كأس ماء.'},
+ {id:'nzspinach',o:'nz',c:'veg',en:'New Zealand spinach',ar:'سبانخ نيوزيلندية',w:{c:[9,10,11,2,3],i:[9,10,2,3],h:[4,5],d:[9,10,11,2,3]},m:'d',days:60,pl:5,sp:45,row:60,dep:1,pot:15,wa:1,col:'#4a8a4a',ten:'Handles heat and salty soil where true spinach fails. Soak seed overnight.',tar:'تتحمل الحر والتربة المالحة حيث تفشل السبانخ العادية. انقع البذور ليلة.'},
+ {id:'tomatillo',o:'mx',c:'veg',en:'Tomatillo',ar:'تومايتو (طماطم مكسيكية)',w:{c:[9,10,11],i:[9,10],h:[4,5],d:[9,10,11]},m:'t',days:90,pl:3,sp:60,row:90,dep:.5,pot:20,wa:2,col:'#9ac04a',ten:'Plant at least two; one plant alone rarely fruits. Makes green salsa.',tar:'ازرع نبتتين على الأقل؛ النبتة الوحيدة نادراً ما تثمر. تُصنع منها صلصة خضراء.'},
+ {id:'jicama',o:'mx',c:'veg',en:'Jicama',ar:'هيكاما (لفت مكسيكي)',w:{c:[3,4],i:[3,4],h:[],d:[3,4]},m:'d',days:150,pl:1,sp:25,row:90,dep:2,pot:20,wa:2,col:'#c8a878',ten:'Crisp, sweet root for long hot summers. Only the root is eaten: the seeds, pods and leaves are poisonous.',tar:'جذر مقرمش حلو للصيف الطويل الحار. يؤكل الجذر فقط؛ البذور والقرون والأوراق سامة.'},
+ {id:'cassava',o:'sa',c:'veg',en:'Cassava',ar:'كسافا (منيهوت)',w:{c:[3,4],i:[3,4],h:[],d:[3,4,10]},m:'c',days:270,pl:2,sp:90,row:100,dep:10,pot:0,wa:1,col:'#a8885a',ten:'Plant stem cuttings; very heat and drought tolerant. Always peel and cook the roots well; never eat them raw.',tar:'ازرع عُقل الساق؛ تتحمل الحر والجفاف كثيراً. قشّر الجذور واطبخها جيداً دائماً؛ لا تؤكل نيئة.'},
+ {id:'taro',o:'sea',c:'veg',en:'Taro',ar:'قلقاس',w:{c:[3,4],i:[],h:[],d:[3,4,5]},m:'c',days:240,pl:2,sp:45,row:90,dep:8,pot:30,wa:3,col:'#6a5a7a',ten:'Wants constant water: beside a falaj or in Salalah. Always cook leaves and roots.',tar:'يحتاج ماءً دائماً: بجانب الفلج أو في صلالة. اطبخ الأوراق والجذور دائماً.'},
+ {id:'pigeonpea',o:'in',c:'veg',en:'Pigeon pea (toor)',ar:'بازلاء الحمام (توور)',w:{c:[3,4,8,9],i:[3,4,8],h:[5],d:[3,4,9]},m:'d',days:150,pl:3,sp:60,row:120,dep:3,pot:30,wa:1,col:'#a8a03a',ten:'A drought-proof bush that feeds the soil with nitrogen and lives three to five years.',tar:'شجيرة تتحمل الجفاف وتغني التربة بالنيتروجين وتعيش ثلاث إلى خمس سنوات.'},
+ {id:'chaya',o:'mx',c:'veg',en:'Chaya (tree spinach)',ar:'تشايا (سبانخ الشجرة)',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,9,10]},m:'c',days:180,pl:6,sp:100,row:150,dep:5,pot:30,wa:1,col:'#2a7a4a',ten:'A shrub that gives leaves all year through heat and drought. Cook the leaves for 15–20 minutes; never eat them raw.',tar:'شجيرة تعطي أوراقاً طوال السنة رغم الحر والجفاف. اطبخ الأوراق ١٥–٢٠ دقيقة؛ لا تؤكل نيئة.'},
+ {id:'tulsi',o:'in',c:'herb',en:'Holy basil (tulsi)',ar:'ريحان مقدس (تولسي)',w:{c:[2,3,4,9,10],i:[3,4,9],h:[4,5,6],d:[2,3,4,9,10,11]},m:'d',days:60,pl:5,sp:30,row:40,dep:.5,pot:10,wa:2,col:'#6a3a6a',ten:'Tougher in heat than sweet basil and lives for years. Leaves make a calming tea.',tar:'أقوى في الحر من الريحان العادي ويعيش سنوات. أوراقه تصنع شاياً مهدئاً.'},
+ {id:'cubanoregano',o:'ea',c:'herb',en:'Cuban oregano',ar:'زعتر كوبي',w:{c:[2,3,9,10,11],i:[3,9,10],h:[5,6],d:[2,3,9,10,11]},m:'c',days:60,pl:6,sp:40,row:40,dep:2,pot:10,wa:1,col:'#7aa87a',ten:'Thick, fleshy leaves that shrug off heat. Roots easily from a cutting.',tar:'أوراق سميكة لحمية لا تتأثر بالحر. يجذّر بسهولة من عُقلة.'},
+ {id:'curryleaf',o:'in',c:'herb',en:'Curry leaf',ar:'ورق الكاري',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,9,10]},m:'o',days:365,pl:6,sp:150,row:150,dep:5,pot:30,wa:2,col:'#2a6a3a',ten:'A small tree for the leaves used in Indian cooking. Slow the first year, then strong.',tar:'شجرة صغيرة لأوراقها المستخدمة في الطبخ الهندي. بطيئة في السنة الأولى ثم قوية.'},
+ {id:'bougainvillea',o:'sa',c:'herb',en:'Bougainvillea',ar:'جهنمية',w:{c:[2,3,9,10,11],i:[2,3,9,10],h:[4,5],d:[2,3,9,10]},m:'c',days:180,pl:6,sp:150,row:150,dep:5,pot:30,wa:1,col:'#d02a8a',ten:'Flowers best when kept a little dry. Good on walls and as a living fence.',tar:'تزهر أكثر عندما تبقى جافة قليلاً. جيدة على الجدران وكسياج حي.'},
+ {id:'frangipani',o:'ca',c:'herb',en:'Frangipani',ar:'فل هندي (بلوميريا)',w:{c:[2,3,4],i:[3,4],h:[],d:[2,3,4]},m:'c',days:365,pl:6,sp:200,row:200,dep:5,pot:30,wa:1,col:'#f0d0a0',ten:'Scented flowers through summer. Let a cutting dry for a week before planting it in sandy soil.',tar:'أزهار عطرة طوال الصيف. اترك العُقلة تجف أسبوعاً قبل زراعتها في تربة رملية.'},
+ {id:'vinca',o:'mg',c:'herb',en:'Periwinkle (vinca)',ar:'ونكة',w:{c:[2,3,4,9,10],i:[3,4,9],h:[4,5,6],d:[2,3,4,9,10]},m:'t',days:70,pl:6,sp:25,row:30,dep:.5,pot:5,wa:1,col:'#e06aa0',ten:'Flowers nonstop through summer heat. Do not over-water. All parts are poisonous if eaten.',tar:'تزهر بلا توقف في حر الصيف. لا تكثر الري. كل أجزائها سامة إذا أُكلت.'},
+ {id:'portulaca',o:'sa',c:'herb',en:'Moss rose (portulaca)',ar:'رجلة الزينة',w:{c:[3,4,5,6],i:[3,4,5],h:[5,6],d:[3,4,5]},m:'d',days:45,pl:5,sp:20,row:20,dep:.2,pot:5,wa:1,col:'#f05a3a',ten:'Bright flowers that open in full sun and need very little water.',tar:'أزهار زاهية تتفتح في الشمس الكاملة وتحتاج ماءً قليلاً جداً.'},
+ {id:'zinnia',o:'mx',c:'herb',en:'Zinnia',ar:'زينيا',w:{c:[2,3,9,10],i:[3,9],h:[4,5,6],d:[2,3,9,10]},m:'d',days:60,pl:4,sp:30,row:40,dep:.5,pot:10,wa:1,col:'#e84a6a',ten:'Easy cut flowers that love heat and bring bees and butterflies.',tar:'أزهار قطف سهلة تحب الحر وتجذب النحل والفراشات.'},
+ {id:'dragonfruit',o:'ca',c:'fruit',en:'Dragon fruit',ar:'فاكهة التنين (بيتايا)',w:{c:[2,3,4,9,10],i:[3,4,9,10],h:[],d:[2,3,4,9,10]},m:'o',days:450,sp:200,pot:30,wa:1,col:'#e0307a',ten:'A climbing cactus: give it a strong post. Fruits summer to autumn with little water. Shade it at midday in its first summer.',tar:'صبار متسلق: أعطه عموداً قوياً. يثمر من الصيف إلى الخريف بماء قليل. ظلّله وقت الظهر في صيفه الأول.'},
+ {id:'sapodilla',o:'mx',c:'fruit',en:'Sapodilla (chikoo)',ar:'سابوتا (شيكو)',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,9,10]},m:'o',days:1460,sp:700,pot:0,wa:2,col:'#9a6a3a',ten:'Handles heat, wind and some salt. Sweet brown fruit, mostly in winter.',tar:'تتحمل الحر والرياح وبعض الملوحة. ثمار بنية حلوة غالباً في الشتاء.'},
+ {id:'sugarapple',o:'ca',c:'fruit',en:'Sugar apple',ar:'قشطة (الشريفة)',w:{c:[2,3,9],i:[3,9],h:[],d:[2,3,9,10]},m:'o',days:1100,sp:500,pot:60,wa:2,col:'#8ab06a',ten:'Fruits in two or three years. Hand-pollinating flowers with a small brush gives more fruit.',tar:'تثمر خلال سنتين أو ثلاث. التلقيح اليدوي بفرشاة صغيرة يزيد الثمار.'},
+ {id:'tamarind',o:'ea',c:'fruit',en:'Tamarind',ar:'تمر هندي',w:{c:[2,3,9],i:[3,9],h:[],d:[2,3,9,10]},m:'o',days:2200,sp:1000,pot:0,wa:1,col:'#7a5a3a',ten:'A huge, drought-tolerant shade tree. Slow to fruit but lives for generations.',tar:'شجرة ظل ضخمة تتحمل الجفاف. بطيئة الإثمار لكنها تعيش أجيالاً.'},
+ {id:'jujube',o:'cn',c:'fruit',en:'Chinese jujube',ar:'عُنّاب صيني',w:{c:[1,2],i:[1,2],h:[1,2,3],d:[1,2]},m:'o',days:730,sp:500,pot:60,wa:1,col:'#a03a2a',ten:'A larger-fruited cousin of the sidr. Takes heat, cold and drought.',tar:'قريب السدر بثمار أكبر. يتحمل الحر والبرد والجفاف.'},
+ {id:'passionfruit',o:'sa',c:'fruit',en:'Passion fruit',ar:'باشن فروت (زهرة الآلام)',w:{c:[2,3,9,10],i:[3,9],h:[4,5],d:[2,3,9,10,11]},m:'o',days:365,sp:300,pot:60,wa:2,col:'#6a3a8a',ten:'A vine for a fence or pergola. Give it afternoon shade in summer; does best in Dhofar and on the coast.',tar:'نبتة متسلقة لسياج أو عريشة. أعطها ظل العصر صيفاً؛ الأفضل في ظفار والساحل.'},
+ {id:'loquat',o:'cn',c:'fruit',en:'Loquat',ar:'أكي دنيا (بشملة)',w:{c:[1,2,10],i:[1,2,10],h:[2,3],d:[1,2]},m:'o',days:1100,sp:500,pot:60,wa:2,col:'#f0a03a',ten:'Flowers in winter and fruits in early spring, before the heat.',tar:'يزهر في الشتاء ويثمر أول الربيع قبل الحر.'},
+ {id:'jamun',o:'in',c:'fruit',en:'Jamun (Java plum)',ar:'جامون (التوت الهندي)',w:{c:[2,3,9],i:[3,9],h:[],d:[2,3,9]},m:'o',days:2200,sp:800,pot:0,wa:2,col:'#3a2a5a',ten:'A big evergreen shade tree with purple summer fruit. Stands heat and wind well.',tar:'شجرة ظل كبيرة دائمة الخضرة بثمار بنفسجية صيفاً. تتحمل الحر والرياح جيداً.'},
+ {id:'pricklypear',o:'mx',c:'fruit',en:'Prickly pear',ar:'تين شوكي',w:{c:[2,3,4,9,10],i:[2,3,4,9,10],h:[3,4,5],d:[2,3,4]},m:'o',days:730,sp:200,pot:30,wa:1,col:'#c84a6a',ten:'Plant a pad that has dried for a week. Needs almost no water. Wear gloves to pick.',tar:'ازرع لوحاً جف أسبوعاً. لا يحتاج ماءً تقريباً. البس قفازات عند القطف.'},
+ {id:'carob',o:'med',c:'fruit',en:'Carob',ar:'خرّوب',w:{c:[1,2,10],i:[1,2,10],h:[2,3],d:[1,2]},m:'o',days:2200,sp:800,pot:0,wa:1,col:'#5a3a2a',ten:'Very drought-tolerant evergreen with sweet pods. You need a male tree nearby for most kinds.',tar:'شجرة دائمة الخضرة تتحمل الجفاف كثيراً بقرون حلوة. أغلب الأنواع تحتاج شجرة ذكر قريبة.'},
+ {id:'pistachio',o:'ir',c:'fruit',en:'Pistachio',ar:'فستق حلبي',w:{c:[],i:[1,2],h:[1,2],d:[]},m:'o',days:2200,sp:600,pot:0,wa:1,col:'#9ab05a',ten:'Needs cold winters and hot dry summers: the mountains or high interior. Plant a male and a female tree.',tar:'يحتاج شتاءً بارداً وصيفاً حاراً جافاً: الجبل أو الداخلية المرتفعة. اغرس شجرة ذكر وأنثى.'},
+ {id:'tepary',o:'usmx',c:'veg',en:'Tepary bean',ar:'فاصوليا تيباري',w:{c:[2,3,7,8],i:[3,7,8],h:[5,6],d:[2,3,4,9]},m:'d',days:70,pl:2,sp:10,row:45,dep:3,pot:10,wa:1,col:'#c89a5a',ten:'From the Sonoran desert: one of the most heat- and drought-tolerant beans in the world. Too much water gives leaves, not beans.',tar:'من صحراء سونورا: من أكثر البقوليات تحملاً للحر والجفاف في العالم. كثرة الماء تعطي أوراقاً لا قروناً.'},
+ {id:'seminole',o:'us',c:'veg',en:'Seminole pumpkin',ar:'يقطين سيمينول',w:{c:[2,3,8,9],i:[3,8],h:[5],d:[2,3,9]},m:'d',days:110,pl:1,sp:120,row:200,dep:2.5,pot:0,wa:2,col:'#d88a3a',ten:'A Florida pumpkin used to heat and humidity, and tougher against insects than most squash. Let it climb a fence.',tar:'يقطين من فلوريدا معتاد على الحر والرطوبة، وأقوى ضد الحشرات من أغلب القرعيات. دعه يتسلق سياجاً.'},
+ {id:'sunchoke',o:'us',c:'veg',en:'Sunchoke',ar:'خرشوف القدس (طرطوفة)',w:{c:[2,3],i:[2,3],h:[3,4],d:[2,3]},m:'c',days:150,pl:2,sp:40,row:75,dep:10,pot:30,wa:2,col:'#e8c03a',ten:'Plant tubers; tall plants with sunflower-like flowers. It spreads, so give it its own corner.',tar:'ازرع الدرنات؛ نباتات طويلة بأزهار تشبه دوار الشمس. ينتشر، فأعطه زاوية خاصة.'},
+ {id:'jalapeno',o:'mx',c:'veg',en:'Jalapeño',ar:'فلفل هالابينو',w:{c:[8,9,10,2],i:[9,10,2],h:[3,4,5],d:[9,10,11,2]},m:'t',days:100,pl:4,sp:45,row:60,dep:.5,pot:15,wa:2,col:'#2a7a2a',ten:'Gets hotter as the weather dries. Pick green, or let it turn red.',tar:'يزداد حرارة كلما جف الجو. اقطفه أخضر أو اتركه يحمر.'},
+ {id:'chayote',o:'mx',c:'veg',en:'Chayote',ar:'شايوت',w:{c:[9,10,11],i:[10,2],h:[4,5],d:[9,10,11,1]},m:'c',days:150,pl:3,sp:300,row:300,dep:10,pot:0,wa:3,col:'#9ac87a',ten:'Plant the whole fruit, sprouted end down. A strong vine for a pergola; easiest in Dhofar.',tar:'ازرع الثمرة كاملة والطرف المنبت للأسفل. نبتة متسلقة قوية لعريشة؛ أسهل في ظفار.'},
+ {id:'cucamelon',o:'mx',c:'veg',en:'Cucamelon',ar:'خيار مكسيكي صغير',w:{c:[9,10,2,3],i:[9,2,3],h:[4,5,6],d:[9,10,2,3]},m:'d',days:70,pl:3,sp:30,row:60,dep:1,pot:10,wa:2,col:'#5a8a4a',ten:'Grape-sized fruit that tastes like cucumber with lime. A light vine for a net or balcony rail.',tar:'ثمار بحجم العنب طعمها خيار مع ليمون. نبتة خفيفة لشبك أو سور شرفة.'},
+ {id:'armcucumber',o:'arm',c:'veg',en:'Armenian cucumber (qitha)',ar:'قثاء (خيار أرمني)',w:{c:[2,3,4,9],i:[3,4],h:[5,6],d:[2,3,9,10]},m:'d',days:60,pl:2,sp:45,row:90,dep:2,pot:20,wa:2,col:'#8ab87a',ten:'Really a melon, so it takes heat that ordinary cucumber cannot. Pick at about 30 cm.',tar:'هو في الحقيقة من الشمام، فيتحمل حراً لا يتحمله الخيار العادي. اقطفه بطول ٣٠ سم تقريباً.'},
+ {id:'peanut',o:'sa',c:'veg',en:'Peanut',ar:'فول سوداني',w:{c:[2,3,4,7,8],i:[3,4,7],h:[5,6],d:[3,4,10]},m:'d',days:120,pl:1,sp:20,row:50,dep:4,pot:20,wa:2,col:'#c8a06a',ten:'Loves loose sandy soil. The flowers push down into the sand to make the nuts, so keep the ground soft.',tar:'يحب التربة الرملية الخفيفة. الأزهار تنزل في الرمل لتكوّن الحبوب، فأبقِ الأرض لينة.'},
+ {id:'sesame',o:'in',c:'veg',en:'Sesame',ar:'سمسم',w:{c:[3,4,5,7],i:[4,5,7],h:[5,6],d:[3,4,5]},m:'d',days:100,pl:1,sp:15,row:45,dep:1,pot:10,wa:1,col:'#e0d0a0',ten:'A very drought-tolerant summer crop. Cut the stems when lower pods yellow and dry them upside down over a cloth.',tar:'محصول صيفي يتحمل الجفاف كثيراً. اقطع السيقان عندما تصفر القرون السفلى وجففها مقلوبة فوق قماش.'},
+ {id:'sorghum',o:'af',c:'veg',en:'Sorghum',ar:'ذرة رفيعة',w:{c:[2,3,4,7,8],i:[3,4,7],h:[5,6],d:[2,3,4,7,8]},m:'d',days:100,pl:1,sp:20,row:60,dep:3,pot:0,wa:1,col:'#b0703a',ten:'Handles heat and drought better than maize. Grain for flour, stalks for animal fodder.',tar:'يتحمل الحر والجفاف أكثر من الذرة. الحب للطحين والسيقان علف للحيوانات.'},
+ {id:'sugarcane',o:'sea',c:'veg',en:'Sugarcane',ar:'قصب السكر',w:{c:[2,3,9],i:[3],h:[],d:[2,3,9,10]},m:'c',days:365,pl:3,sp:60,row:150,dep:8,pot:0,wa:3,col:'#8aa04a',ten:'Plant stem pieces with two or three buds. Very thirsty; grown on the Salalah plain.',tar:'ازرع قطع ساق فيها برعمان أو ثلاثة. عطش جداً؛ يُزرع في سهل صلالة.'},
+ {id:'epazote',o:'mx',c:'herb',en:'Epazote',ar:'إيبازوت',w:{c:[10,11,2,3],i:[10,2,3],h:[4,5],d:[10,11,2,3]},m:'d',days:50,pl:5,sp:30,row:40,dep:.2,pot:10,wa:1,col:'#6a9a4a',ten:'A Mexican herb cooked with beans. It is strong: use a few leaves, never large amounts.',tar:'عشبة مكسيكية تُطبخ مع الفاصوليا. قوية: استخدم أوراقاً قليلة ولا تكثر منها.'},
+ {id:'mextarragon',o:'mx',c:'herb',en:'Mexican tarragon',ar:'طرخون مكسيكي',w:{c:[2,3,10],i:[3,10],h:[4,5],d:[2,3,10]},m:'d',days:60,pl:6,sp:40,row:40,dep:.2,pot:10,wa:1,col:'#d8b03a',ten:'Anise-flavoured herb that handles heat where French tarragon dies. Golden flowers in autumn.',tar:'عشبة بنكهة اليانسون تتحمل الحر حيث يموت الطرخون الفرنسي. أزهار ذهبية في الخريف.'},
+ {id:'mexoregano',o:'mx',c:'herb',en:'Mexican oregano',ar:'أوريغانو مكسيكي',w:{c:[2,3,10,11],i:[3,10],h:[4,5],d:[2,3,10]},m:'c',days:90,pl:6,sp:60,row:60,dep:2,pot:15,wa:1,col:'#8a9a6a',ten:'A small desert shrub with stronger flavour than Mediterranean oregano. Hardly needs water.',tar:'شجيرة صحراوية صغيرة بنكهة أقوى من الأوريغانو العادي. لا تكاد تحتاج ماءً.'},
+ {id:'chia',o:'mx',c:'herb',en:'Chia',ar:'شيا',w:{c:[10,11],i:[10,11],h:[4,5],d:[10,11]},m:'d',days:120,pl:1,sp:30,row:45,dep:.2,pot:10,wa:1,col:'#7a6aa0',ten:'Sow in autumn: it flowers as days shorten and the seeds ripen in late winter.',tar:'ازرعها في الخريف: تزهر مع قِصر النهار وتنضج البذور آخر الشتاء.'},
+ {id:'stevia',o:'sa',c:'herb',en:'Stevia',ar:'ستيفيا',w:{c:[10,11,2,3],i:[10,2,3],h:[4,5],d:[10,11,2,3]},m:'c',days:90,pl:5,sp:30,row:40,dep:1,pot:10,wa:2,col:'#5aa05a',ten:'Leaves are sweeter than sugar. Give afternoon shade in summer and pinch off flowers.',tar:'أوراقها أحلى من السكر. أعطها ظل العصر صيفاً واقرص الأزهار.'},
+ {id:'aloe',o:'arb',c:'herb',en:'Aloe vera',ar:'صبر (ألوفيرا)',w:{c:[2,3,4,9,10],i:[2,3,4,9,10],h:[4,5],d:[2,3,4,9,10]},m:'c',days:365,pl:6,sp:45,row:45,dep:5,pot:10,wa:1,col:'#6aa08a',ten:'Thought to come from the Arabian Peninsula. Plant pups in sandy soil and water rarely. The gel soothes small burns; do not eat it.',tar:'يُعتقد أن أصله من الجزيرة العربية. ازرع الفسائل في تربة رملية واسقِ نادراً. الهلام يلطف الحروق الصغيرة؛ لا تأكله.'},
+ {id:'blanketflower',o:'us',c:'herb',en:'Blanket flower',ar:'غيلارديا (زهرة البطانية)',w:{c:[2,3,9,10,11],i:[3,9,10],h:[4,5],d:[2,3,9,10]},m:'d',days:70,pl:6,sp:30,row:40,dep:.2,pot:10,wa:1,col:'#e0502a',ten:'An American prairie flower that thrives on poor sandy soil, heat and little water.',tar:'زهرة من البراري الأمريكية تنجح في التربة الرملية الفقيرة والحر والماء القليل.'},
+ {id:'texassage',o:'usmx',c:'herb',en:'Texas sage',ar:'مريمية تكساس',w:{c:[2,3,10,11],i:[2,3,10],h:[3,4],d:[2,3,10]},m:'c',days:180,pl:6,sp:150,row:150,dep:5,pot:30,wa:1,col:'#9a7ab0',ten:'A silver shrub that bursts into purple flowers after humid days or rain. A good low hedge; do not over-water.',tar:'شجيرة فضية تمتلئ بأزهار بنفسجية بعد الرطوبة أو المطر. سياج منخفض جيد؛ لا تكثر الري.'},
+ {id:'tithonia',o:'mx',c:'herb',en:'Mexican sunflower',ar:'عباد شمس مكسيكي (تيثونيا)',w:{c:[2,3,9,10],i:[3,9],h:[4,5,6],d:[2,3,9,10]},m:'d',days:70,pl:5,sp:60,row:90,dep:.5,pot:20,wa:1,col:'#f0602a',ten:'Tall orange flowers that butterflies love. Thrives in heat and poor soil; the leaves make good compost.',tar:'أزهار برتقالية طويلة تحبها الفراشات. تنجح في الحر والتربة الفقيرة؛ أوراقها سماد جيد.'},
+ {id:'cosmos',o:'mx',c:'herb',en:'Cosmos',ar:'كوزموس',w:{c:[2,3,9,10,11],i:[3,9,10],h:[4,5,6],d:[2,3,9,10]},m:'d',days:60,pl:4,sp:30,row:40,dep:.5,pot:10,wa:1,col:'#e070b0',ten:'An easy flower: poor soil and little water give more flowers, not fewer.',tar:'زهرة سهلة: التربة الفقيرة والماء القليل يعطيان أزهاراً أكثر لا أقل.'},
+ {id:'avocado',o:'mx',c:'fruit',en:'Avocado',ar:'أفوكادو',w:{c:[3,10],i:[],h:[],d:[2,3,9,10]},m:'o',days:1460,sp:800,pot:0,wa:3,col:'#4a6a2a',ten:'Grown on the Salalah plain. Needs very good drainage, steady water and shelter from hot, dry wind; hard in the north.',tar:'يُزرع في سهل صلالة. يحتاج تصريفاً جيداً جداً وماءً منتظماً وحماية من الرياح الحارة الجافة؛ صعب في الشمال.'},
+ {id:'jojoba',o:'usmx',c:'fruit',en:'Jojoba',ar:'جوجوبا',w:{c:[2,3,10],i:[2,3,10],h:[],d:[2,3]},m:'o',days:1460,sp:300,pot:0,wa:1,col:'#7a8a5a',ten:'A Sonoran desert shrub whose seeds give jojoba oil. Needs male and female plants and almost no water.',tar:'شجيرة من صحراء سونورا تعطي بذورها زيت الجوجوبا. تحتاج نبتة ذكر وأنثى ولا تكاد تحتاج ماءً.'},
+ {id:'desertwillow',o:'usmx',c:'fruit',nf:1,en:'Desert willow',ar:'صفصاف الصحراء',w:{c:[2,3,10],i:[2,3,10],h:[3,4],d:[2,3]},m:'o',days:730,sp:500,pot:0,wa:1,col:'#c080b0',ten:'A small desert tree with orchid-like flowers all summer. Needs little water once settled.',tar:'شجرة صحراوية صغيرة بأزهار تشبه الأوركيد طوال الصيف. تحتاج ماءً قليلاً بعد أن تثبت.'},
+ {id:'pecan',o:'us',c:'fruit',en:'Pecan',ar:'جوز البيكان',w:{c:[],i:[1,2],h:[1,2],d:[]},m:'o',days:2200,sp:1200,pot:0,wa:3,col:'#7a5a3a',ten:'Needs a long hot summer, some winter cold and deep regular water. Worth trying in the interior or lower mountain villages.',tar:'يحتاج صيفاً حاراً طويلاً وبعض برد الشتاء وماءً عميقاً منتظماً. يستحق التجربة في الداخلية أو قرى الجبل المنخفضة.'},
+ {id:'coffee',o:'et',c:'fruit',en:'Arabica coffee',ar:'بن عربي',w:{c:[],i:[],h:[],d:[9,10]},m:'o',days:1100,sp:200,pot:30,wa:2,col:'#6a3a2a',ten:"Now being grown in Dhofar's mountains. Needs shade, mist and no frost.",tar:'يُزرع الآن في جبال ظفار. يحتاج ظلاً وضباباً ولا صقيع.'},
+ {id:'jackfruit',o:'in',c:'fruit',en:'Jackfruit',ar:'جاك فروت',w:{c:[],i:[],h:[],d:[3,9,10]},m:'o',days:1460,sp:1000,pot:0,wa:3,col:'#a8a03a',ten:'A Salalah farmer harvests tonnes of it. Needs warmth, humidity and plenty of water.',tar:'مزارع في صلالة يحصد منه أطناناً. يحتاج دفئاً ورطوبة وماءً كثيراً.'},
+ {id:'starfruit',o:'sea',c:'fruit',en:'Star fruit',ar:'فاكهة النجمة (كارامبولا)',w:{c:[3,9],i:[],h:[],d:[3,9,10]},m:'o',days:1100,sp:600,pot:60,wa:2,col:'#e0c03a',ten:"Best in Salalah's humidity, sheltered from wind. People with kidney disease should not eat it.",tar:'الأفضل في رطوبة صلالة بعيداً عن الرياح. لا يأكلها من لديه مرض في الكلى.'},
+ {id:'acerola',o:'car',c:'fruit',en:'Acerola cherry',ar:'كرز الأسيرولا',w:{c:[2,3,9,10],i:[3,9],h:[],d:[2,3,9,10]},m:'o',days:730,sp:300,pot:60,wa:2,col:'#d0302a',ten:'Small cherry-like fruit very rich in vitamin C. Fruits several times a year.',tar:'ثمار صغيرة تشبه الكرز وغنية جداً بفيتامين ج. تثمر عدة مرات في السنة.'},
+ {id:'saltbush',o:'au',c:'fruit',nf:1,en:'Old man saltbush',ar:'قطف (رغل) أسترالي',w:{c:[2,3,9,10],i:[2,3,9,10],h:[],d:[2,3,9]},m:'o',days:365,sp:200,pot:0,wa:1,col:'#a0b0a0',ten:'Grows with salty water where little else will. Use it as a hedge or windbreak; the leaves are good animal fodder.',tar:'ينمو بماء مالح حيث لا ينمو غيره. استخدمه سياجاً أو مصداً للرياح؛ أوراقه علف جيد.'},
+ {id:'apple',o:'cas',c:'fruit',en:'Apple',ar:'تفاح',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:1100,sp:500,pot:60,wa:2,col:'#c83a3a',ten:'Grown in the high Jebel Akhdar villages, where winters are cold enough. Choose low-chill kinds such as Anna.',tar:'يُزرع في قرى الجبل الأخضر المرتفعة حيث الشتاء بارد بما يكفي. اختر أصنافاً قليلة الاحتياج للبرد مثل آنا.'},
+ {id:'pear',o:'cas',c:'fruit',en:'Pear',ar:'كمثرى',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:1460,sp:500,pot:0,wa:2,col:'#b0b03a',ten:'A traditional Jebel Akhdar fruit. Plant bare-root in winter while it is leafless.',tar:'فاكهة تقليدية في الجبل الأخضر. اغرسها بجذور عارية في الشتاء وهي بلا أوراق.'},
+ {id:'plum',o:'cas',c:'fruit',en:'Plum',ar:'برقوق',w:{c:[],i:[],h:[1,2],d:[]},m:'o',days:1100,sp:500,pot:0,wa:2,col:'#6a2a5a',ten:'Grown on the higher terraces alongside apricot and peach. Needs winter cold to fruit.',tar:'يُزرع في المدرجات العالية مع المشمش والخوخ. يحتاج برد الشتاء ليثمر.'}
+];
+// companions: pairs that help each other, and pairs to keep apart
+const GOOD=[['tomato','basil'],['tomato','marigold'],['tomato','onion'],['tomato','garlic'],['tomato','carrot'],['tomato','parsley'],['tomato','mint'],['cucumber','corn'],['cucumber','sunflower'],['cucumber','dill'],['cucumber','radish'],['cucumber','cowpea'],['cucumber','marigold'],['okra','cowpea'],['okra','pepper'],['okra','eggplant'],['okra','basil'],['eggplant','cowpea'],['eggplant','greenbean'],['eggplant','marigold'],['pepper','basil'],['pepper','onion'],['pepper','carrot'],['chili','basil'],['onion','carrot'],['onion','lettuce'],['onion','beet'],['onion','chard'],['garlic','carrot'],['garlic','beet'],['leek','carrot'],['carrot','radish'],['carrot','lettuce'],['carrot','rosemary'],['carrot','peas'],['lettuce','radish'],['lettuce','cucumber'],['cabbage','dill'],['cabbage','onion'],['cabbage','beet'],['cabbage','rosemary'],['cabbage','mint'],['cauliflower','dill'],['cauliflower','marigold'],['corn','cowpea'],['corn','greenbean'],['corn','pumpkin'],['corn','melon'],['corn','watermelon'],['zucchini','corn'],['zucchini','marigold'],['pumpkin','sunflower'],['greenbean','carrot'],['potato','greenbean'],['potato','marigold'],['potato','broadbean'],['spinach','peas'],['spinach','radish'],['coriander','spinach'],['molokhia','okra'],['sweetpotato','corn'],['lemongrass','pepper']];
+const BAD=[['onion','peas'],['onion','broadbean'],['onion','greenbean'],['onion','cowpea'],['garlic','peas'],['garlic','greenbean'],['garlic','broadbean'],['leek','greenbean'],['leek','peas'],['tomato','potato'],['tomato','corn'],['tomato','cabbage'],['tomato','cauliflower'],['potato','pumpkin'],['potato','cucumber'],['potato','sunflower'],['potato','zucchini'],['carrot','dill'],['cucumber','sweetpotato']];
+const ORG={ca:['Central America','أمريكا الوسطى'],mx:['Mexico','المكسيك'],sa:['South America','أمريكا الجنوبية'],in:['India','الهند'],sea:['Southeast Asia','جنوب شرق آسيا'],cn:['China','الصين'],af:['West Africa','غرب أفريقيا'],ea:['East Africa','شرق أفريقيا'],mg:['Madagascar','مدغشقر'],nz:['New Zealand','نيوزيلندا'],med:['Mediterranean','البحر المتوسط'],ir:['Iran & Central Asia','إيران وآسيا الوسطى'],us:['USA','الولايات المتحدة'],usmx:['USA & Mexico','أمريكا والمكسيك'],et:['Ethiopia & Yemen','إثيوبيا واليمن'],cas:['Central Asia','آسيا الوسطى'],arm:['Armenia & Middle East','أرمينيا والشرق الأوسط'],arb:['Arabian Peninsula','الجزيرة العربية'],au:['Australia','أستراليا'],car:['Caribbean','الكاريبي']};
+const SUMMER=['okra','tepary','armcucumber','peanut','sesame','sorghum','amaranth','kangkong','yardlong','bittergourd','guar','roselle','molokhia','cowpea','sweetpotato','eggplant','bottlegourd','lemongrass','chili','basil','moringa'];
+const SHADE=['ghaf','sidr','date','moringa','mango','walnut','mulberry'];
+const TY=[
+ {id:'bed',svg:'<rect x="3" y="12" width="34" height="14" rx="2" fill="#c9a77a"/><circle cx="11" cy="10" r="4" fill="#4f9a4a"/><circle cx="20" cy="9" r="5" fill="#2f7a3d"/><circle cx="29" cy="10" r="4" fill="#4f9a4a"/>'},
+ {id:'raised',svg:'<rect x="3" y="10" width="34" height="18" rx="2" fill="#8a5a3a"/><rect x="5" y="8" width="30" height="5" fill="#c9a77a"/><circle cx="13" cy="7" r="4" fill="#4f9a4a"/><circle cx="26" cy="6" r="5" fill="#2f7a3d"/>'},
+ {id:'terrace',svg:'<path d="M2 28h36v-6H28v-6H17v-6H6v18z" fill="#c9a77a"/><circle cx="10" cy="7" r="3" fill="#4f9a4a"/><circle cx="22" cy="13" r="3" fill="#2f7a3d"/><circle cx="33" cy="19" r="3" fill="#4f9a4a"/>'},
+ {id:'pots',svg:'<path d="M6 16h11l-2 12H8z" fill="#c4683a"/><path d="M22 14h13l-2 14h-9z" fill="#c4683a"/><circle cx="11.5" cy="12" r="4" fill="#4f9a4a"/><circle cx="28.5" cy="9" r="5" fill="#2f7a3d"/>'}
+];
+let S={lang:'en',zone:'c',type:'bed',W:1.2,L:3,sel:['tomato','cucumber','lettuce','coriander','mint','okra'],cat:'all',q:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('omanGarden')||'{}'));S.q=''}catch(e){}
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tr=()=>T[S.lang],nm=p=>S.lang==='ar'?p.ar:p.en,zn=z=>S.lang==='ar'?z.ar:z.en;
+const zone=()=>Z.find(z=>z.id===S.zone);
+const win=p=>p.w[S.zone]||[];
+const fits=p=>win(p).length&&!(S.type==='pots'&&!p.pot);
+const tree=p=>p.c==='fruit';
+const m12=m=>((m-1)%12+12)%12+1;
+function save(){try{localStorage.setItem('omanGarden',JSON.stringify(S))}catch(e){}}
+function row(p){ // 12 states
+ const r=Array(12).fill(''),w=win(p);
+ if(tree(p)){w.forEach(m=>r[m-1]='plant');return r}
+ const g=Math.max(1,Math.round(p.days/30));
+ w.forEach(m=>{for(let k=1;k<g;k++){const x=m12(m+k)-1;if(!r[x])r[x]='grow'}
+  for(let k=0;k<(p.pl||1);k++){const x=m12(m+g+k)-1;if(r[x]!=='sow')r[x]='pick'}});
+ w.forEach(m=>r[m-1]='sow');return r;
+}
+function toggle(id){const i=S.sel.indexOf(id);i<0?S.sel.push(id):S.sel.splice(i,1);render()}
+// ---- plant pictures: each plant drawn from a shape kind and its own colour ----
+const KG={round:'tomato chili tomatillo cucamelon jalapeno',long:'cucumber eggplant pepper zucchini bittergourd luffa armcucumber',pod:'okra cowpea yardlong guar tepary peas broadbean greenbean pigeonpea sesame',melon:'pumpkin watermelon melon seminole bottlegourd chayote',taper:'carrot radish cassava',ball:'beet turnip jicama',tuber:'potato sweetpotato sunchoke taro peanut',bulb:'onion garlic leek',leafy:'lettuce cabbage cauliflower spinach chard amaranth molokhia malabar kangkong nzspinach rocket chaya',herb:'coriander mint parsley basil dill fenugreek tulsi cubanoregano stevia epazote mextarragon mexoregano rosemary curryleaf',grass:'lemongrass sugarcane',corn:'corn sorghum',flower:'marigold sunflower zinnia cosmos tithonia blanketflower vinca portulaca roselle bougainvillea frangipani texassage chia rose',palm:'date coconut',papaya:'papaya',banana:'banana',cactus:'dragonfruit pricklypear',succulent:'aloe',vine:'grape passionfruit',shrub:'saltbush jojoba'};
+const KIND={};for(const k in KG)KG[k].split(' ').forEach(i=>KIND[i]=k);
+const G1='#3f8a3a',G2='#2a6a2a',TR='#7a5a3a';
+const lf=(x,y,a,l,c=G1)=>`<ellipse cx="${x}" cy="${y}" rx="${l}" ry="${(l*.42).toFixed(1)}" transform="rotate(${a} ${x} ${y})" fill="${c}"/>`;
+const ci=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${(r*.28).toFixed(1)}" fill="#fff" opacity=".35"/>`;
+const st=(d,w=3,c='#3a7a3a')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function art(p){
+ const k=KIND[p.id]||({veg:'round',herb:'herb',fruit:'tree'}[p.c]),c=p.col;let s='',fr=true;
+ switch(k){
+ case'round':s=st('M60 92V34')+lf(48,62,-30,14)+lf(73,50,30,14)+lf(47,42,-40,11,G2)+lf(73,74,35,12)+ci(46,74,9,c)+ci(75,60,9,c)+ci(61,84,8,c);break;
+ case'long':s=st('M60 92V36')+lf(46,52,-30,15)+lf(75,46,30,15,G2)+lf(74,72,30,12)+`<ellipse cx="48" cy="74" rx="6" ry="16" transform="rotate(12 48 74)" fill="${c}" stroke="#1e4a1e" stroke-opacity=".5" stroke-width="1.5"/><ellipse cx="72" cy="66" rx="5.5" ry="15" transform="rotate(-14 72 66)" fill="${c}" stroke="#1e4a1e" stroke-opacity=".5" stroke-width="1.5"/>`+st('M48 58v-4',2)+st('M72 51v-4',2);break;
+ case'pod':s=st('M60 92V24')+lf(46,40,-30,12)+lf(74,34,30,12,G2)+lf(46,62,-25,12,G2)+lf(75,58,30,12)+[[52,46],[68,44],[54,68],[67,66]].map(([x,y],i)=>st(`M${x} ${y}q${i%2?6:-6} 10 ${i%2?2:-2} 20`,4.5,c)).join('');break;
+ case'melon':s=st('M8 92q20-10 40-2t40 0t34-4',3)+lf(22,84,-20,10)+lf(96,84,20,10,G2)+lf(40,80,-10,9,G2)+`<ellipse cx="62" cy="88" rx="28" ry="18" fill="${c}"/>`+st('M44 82q18-10 36 0M42 92q20-8 40 0',2,'#ffffff55')+`<ellipse cx="54" cy="81" rx="8" ry="4" fill="#fff" opacity=".25"/>`;break;
+ case'taper':case'ball':case'tuber':
+  s=[-50,-25,0,25,50].map((a,i)=>lf(60+a*.5,74-Math.abs(a)*.1,a-90+90*0,16,i%2?G2:G1).replace(`rotate(${a}`,`rotate(${a+90}`)).join('');
+  s+=`<rect y="92" width="120" height="28" fill="#c9a77a"/>`;
+  s+=k==='taper'?`<path d="M50 93h20l-8 26h-4z" fill="${c}"/>`:k==='ball'?ci(60,102,12,c):ci(42,104,8,c)+ci(62,108,9,c)+ci(80,102,7,c)+st('M60 92L42 100M60 92l2 8M60 92l18 6',1.5,'#8a6a4a');fr=false;break;
+ case'bulb':s=[-18,-8,4,14].map((a,i)=>st(`M60 90Q${60+a} 60 ${60+a*2} ${30+i*4}`,4,i%2?G2:G1)).join('')+(p.id==='leek'?`<rect x="54" y="72" width="12" height="22" rx="5" fill="#eef2e0"/>`:`<ellipse cx="60" cy="88" rx="15" ry="12" fill="${c}"/>`+st('M60 76v-4',2,'#8a6a4a'));break;
+ case'leafy':s=[0,45,90,135,180,225,270,315].map((a,i)=>{const r=a*Math.PI/180;return lf(60+Math.cos(r)*20,78+Math.sin(r)*10,a,18,i%2?G2:G1)}).join('')+(p.id==='cauliflower'?ci(60,76,14,'#f2eedc'):p.id==='cabbage'?ci(60,76,14,c):[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return lf(60+Math.cos(r)*8,72+Math.sin(r)*6,a,13,c)}).join(''));break;
+ case'herb':s=[[-18,40],[0,28],[18,40]].map(([dx,top])=>st(`M60 92Q${60+dx/2} 66 ${60+dx} ${top}`,2.5)+[0,1,2,3,4].map(j=>{const y=top+8+j*10,x=60+dx*(1-j*.18);return lf(x-5,y,-35,6.5,c)+lf(x+5,y-3,35,6.5,c)}).join('')).join('');break;
+ case'grass':s=[-30,-18,-6,6,18,30].map((a,i)=>st(`M60 92Q${60+a*.4} 50 ${60+a*1.4} ${14+i%3*6}`,4,i%2?c:G1)).join('')+(p.id==='sugarcane'?st('M54 92V30M66 92V34',6,'#a8b05a')+st('M51 70h6M51 50h6M63 72h6M63 52h6',1.5,'#6a7a3a'):'');break;
+ case'corn':s=st('M60 94V16',5,'#6a9a3a')+lf(44,40,-35,20)+lf(76,52,35,20,G2)+lf(44,70,-30,18,G2)+lf(78,30,40,16)+(p.id==='sorghum'?[0,1,2,3,4].map(i=>ci(56+(i%2)*8,14+i*5,4,c)).join(''):`<ellipse cx="67" cy="64" rx="6" ry="14" transform="rotate(20 67 64)" fill="${c}"/>`+lf(63,70,20,10,'#8ab04a'));break;
+ case'flower':s=[[42,44],[66,30],[80,56]].map(([x,y],i)=>st(`M60 92Q${(x+60)/2} ${(y+92)/2+8} ${x} ${y}`,2.5)+lf((x+60)/2-4,(y+92)/2+10,-30,8,G2)+[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<ellipse cx="${(x+Math.cos(r)*8).toFixed(1)}" cy="${(y+Math.sin(r)*8).toFixed(1)}" rx="7" ry="4.5" transform="rotate(${a} ${(x+Math.cos(r)*8).toFixed(1)} ${(y+Math.sin(r)*8).toFixed(1)})" fill="${c}"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="4.5" fill="${p.id==='sunflower'?'#5a3a1a':'#f4d04a'}"/>`).join('');fr=false;break;
+ case'palm':s=st('M60 94Q56 60 62 30',7,'#8a6a4a')+[-70,-40,-10,20,50,80].map(a=>st(`M62 30q${a*.5} ${-10+Math.abs(a)*.15} ${a*.9} ${10+Math.abs(a)*.2}`,4,G1)).join('')+[0,1,2,3,4].map(i=>ci(56+i*3,38+(i%2)*4,p.id==='coconut'?5.5:3,c)).join('');break;
+ case'papaya':s=st('M60 94V34',6,'#9a8a6a')+[-60,-30,0,30,60].map(a=>st(`M60 34q${a*.6} -12 ${a} 6`,3,G1)+lf(60+a,40,a>0?20:-20,9,G2)).join('')+ci(53,46,6,c)+ci(66,47,6,c)+ci(60,54,6,c);break;
+ case'banana':s=st('M60 94V44',9,'#7a9a4a')+lf(38,34,-40,26)+lf(84,30,40,26,G2)+lf(44,52,-15,22,G2)+lf(78,52,15,22)+[0,1,2,3].map(i=>st(`M66 ${56+i*5}q8 2 10 -6`,4,c)).join('');break;
+ case'cactus':s=p.id==='pricklypear'?`<ellipse cx="60" cy="78" rx="12" ry="16" fill="#5a8a4a"/><ellipse cx="46" cy="54" rx="10" ry="13" transform="rotate(-20 46 54)" fill="#6a9a5a"/><ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(20 74 52)" fill="#5a8a4a"/>`+ci(42,40,4.5,c)+ci(50,39,4.5,c)+ci(78,38,4.5,c):st('M60 94V30',6,'#8a6a4a')+st('M60 34q-20 2-28 22M60 34q20 2 28 22M60 40q-8 14-24 16',7,'#5a9a5a')+`<ellipse cx="30" cy="62" rx="8" ry="10" fill="${c}"/><ellipse cx="88" cy="60" rx="8" ry="10" fill="${c}"/>`;break;
+ case'succulent':s=[-60,-35,-12,12,35,60].map((a,i)=>`<path d="M${60+a*.15} 92Q${60+a*.6} 60 ${60+a} ${36+Math.abs(a)*.4}Q${60+a*.35} 66 ${64+a*.15} 92z" fill="${i%2?'#6aa08a':'#5a9078'}"/>`).join('');fr=false;break;
+ case'vine':s=st('M14 30H106',4,'#8a6a4a')+st('M30 94V30M90 94V30',4,'#8a6a4a')+st('M30 60Q50 40 60 32t30 2',3)+lf(44,38,-20,10)+lf(72,36,20,10,G2)+lf(56,44,10,9,G2)+(p.id==='grape'?[[60,48],[55,54],[65,54],[60,60],[55,66],[65,66],[60,72]].map(([x,y])=>ci(x,y,5,c)).join(''):ci(48,54,7,c)+ci(74,50,7,c));break;
+ case'shrub':s=[[44,76],[60,68],[76,76],[52,84],[68,84]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="16" fill="${i%2?'#8a9a7a':'#9aaa8a'}"/>`).join('')+(p.id==='jojoba'?ci(52,70,4,c)+ci(70,74,4,c):'');fr=false;break;
+ default: // tree
+  s=`<path d="M56 94V58h8v36z" fill="${TR}"/>`+[[60,44,26],[42,54,17],[78,54,17],[60,30,18]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?G2:G1}"/>`).join('')+(p.nf?[[44,40],[70,30],[80,54],[52,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`).join(''):[[46,48],[72,40],[60,58],[80,56],[54,32]].map(([x,y])=>ci(x,y,p.sp>=800?4:5.5,c)).join(''));
+ }
+ return `<svg viewBox="0 0 120 120" role="img" aria-label="${esc(nm(p))}"><rect width="120" height="120" fill="#e9f1e2"/><rect y="92" width="120" height="28" fill="#d9c49a"/>${s}</svg>`;
+}
+
+function chip(p,dim){return `<button class="chip${dim?' off':''}" type="button" data-id="${p.id}" aria-pressed="${S.sel.includes(p.id)}"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="${p.col}"/></svg>${esc(nm(p))}</button>`}
+
+function render(){
+ const t=tr(),z=zone(),ar=S.lang==='ar',now=new Date().getMonth()+1,nx=m12(now+1);
+ document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ document.title=t.title;$('lang').textContent=t.lang;$('q').placeholder=t.search;$('q').setAttribute('aria-label',t.search);
+ // zones
+ $('zones').innerHTML=Z.map(q=>{const gm=new Set(P.filter(p=>p.c==='veg').flatMap(p=>p.w[q.id]||[]).filter((m,i,a)=>a.filter(x=>x===m).length>=5));
+  return `<button class="zone" type="button" data-z="${q.id}" aria-pressed="${q.id===S.zone}"><b>${esc(zn(q))}</b><span>${esc(ar?q.dar:q.den)}</span><div class="temps" aria-hidden="true">${q.t.map((v,i)=>`<i class="${gm.has(i+1)?'g':''}" style="height:${Math.round((v-8)/37*100)}%" title="${v}°"></i>`).join('')}</div><div class="tl" aria-hidden="true"><span>${MO[S.lang][0]}</span><span>${MO[S.lang][5]}</span><span>${MO[S.lang][11]}</span></div></button>`}).join('');
+ // now
+ const nowP=P.filter(p=>win(p).includes(now)),nxP=P.filter(p=>win(p).includes(nx)&&!win(p).includes(now));
+ $('mname').textContent=MF[S.lang][now-1];$('mname2').textContent=MF[S.lang][nx-1];
+ $('nowtxt').textContent=t.nowtxt(nowP.length,zn(z));
+ $('nowchips').innerHTML=nowP.map(p=>chip(p)).join('');
+ $('nextchips').innerHTML=nxP.length?nxP.map(p=>chip(p)).join(''):`<span class="note">${t.none}</span>`;
+ const se=t.season[S.zone];$('season').innerHTML=`<b>${esc(se[0])}</b><div class="note" style="margin-top:4px">${esc(se[1])}</div>`;
+ // types & size
+ $('types').innerHTML=TY.map(y=>`<button class="type" type="button" data-y="${y.id}" aria-pressed="${y.id===S.type}"><svg viewBox="0 0 40 30" aria-hidden="true">${y.svg}</svg>${esc(t.types[y.id])}</button>`).join('');
+ $('sizebox').style.visibility=S.type==='pots'?'hidden':'visible';
+ if(document.activeElement!==$('bw'))$('bw').value=S.W;if(document.activeElement!==$('bl'))$('bl').value=S.L;
+ // cats & plants
+ $('cats').innerHTML=['all','veg','herb','fruit','world'].map(c=>`<button class="tab" type="button" data-c="${c}" aria-pressed="${c===S.cat}">${t[c]}</button>`).join('');
+ const q=S.q.trim().toLowerCase();
+ const list=P.filter(p=>(S.cat==='all'||p.c===S.cat||(S.cat==='world'&&p.o))&&(!q||p.en.toLowerCase().includes(q)||p.ar.includes(q)));
+ $('plants').innerHTML=list.map(p=>chip(p,!fits(p))).join('');
+ // calendar
+ const sel=P.filter(p=>S.sel.includes(p.id));
+ $('calp').textContent=t.calp(zn(z));
+ $('cal').innerHTML=sel.length?`<div class="cal"><div class="cgrid"><div></div>${MO[S.lang].map((m,i)=>`<div class="mh${i+1===now?' cur':''}">${m}</div>`).join('')}${sel.map(p=>{const r=row(p);return `<div class="pn" title="${esc(nm(p))}">${esc(nm(p))}</div>${r.map((c,i)=>`<div class="cell ${c}${i+1===now?' cur':''}" title="${MO[S.lang][i]}"></div>`).join('')}`}).join('')}</div></div>`:`<div class="empty">${t.pick}</div>`;
+ drawBed(sel,t);
+ // cards
+ $('cards').innerHTML=sel.length?sel.map(p=>{const w=win(p).slice().sort((a,b)=>a-b);
+  return `<article class="card"><div class="pic">${art(p)}</div><h3>${esc(nm(p))}<small>${esc(ar?p.en:p.ar)}</small></h3>${p.o?`<div class="note" style="margin-top:4px">${t.from} ${ORG[p.o][ar?1:0]}</div>`:''}
+  <div class="facts"><div>${t.f.m}<b>${t.md[p.m]}</b></div>${tree(p)?`<div>${t.f.h}<b>${p.nf?t.shade:'~'+Math.round(p.days/365*10)/10+' '+t.yr}</b></div>`:`<div>${t.f.h}<b>${p.days} ${t.days}</b></div>`}
+  ${tree(p)?'':`<div>${t.f.d}<b>${p.dep} cm</b></div>`}<div>${t.f.s}<b>${p.sp>=100?p.sp/100+' m':p.sp+' cm'}</b></div>
+  <div>${t.f.w}<b class="drops" aria-label="${p.wa}/3">${'●'.repeat(p.wa)}${'○'.repeat(3-p.wa)}</b></div><div>${t.f.p}<b>${p.pot?p.pot+' '+t.potl:t.nopot}</b></div></div>
+  <div class="when">${w.length?`<b>${t.bestin}:</b> ${esc(w.map(m=>MO[S.lang][m-1]).join(ar?'، ':', '))}`:t.notz}</div><p>${esc(ar?p.tar:p.ten)}</p><button class="addall" type="button" data-ask="${p.id}" style="margin-top:8px">${t.about} →</button></article>`}).join(''):`<div class="empty">${t.pick}</div>`;
+ renderRecs(sel,t,now,nx);
+ $('qp').innerHTML=t.qp.map(x=>`<button type="button" data-qp="${esc(x)}">${esc(x)}</button>`).join('');
+ $('askq').placeholder=t.askph;if(typeof askUI==='function')askUI();
+ $('tips').innerHTML=t.tips.map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+ save();
+}
+
+function drawBed(sel,t){
+ const ar=S.lang==='ar',crops=sel.filter(p=>!tree(p)),trees=sel.filter(tree);
+ if(!sel.length){$('draw').innerHTML=`<div class="empty">${t.pick}</div>`;$('side').innerHTML='';$('layp').textContent='';return}
+ const treeList=trees.length?`<h3 style="font-size:17px;margin:22px 0 6px">${t.trees}</h3><ul class="counts">${trees.map(p=>`<li><span><i class="dot" style="background:${p.col}"></i>${esc(nm(p))}</span><span>${t.space} ${p.sp/100} m</span></li>`).join('')}</ul>`:'';
+ if(S.type==='pots'){
+  $('layp').textContent=t.potp;
+  const ps=sel.filter(p=>p.pot);const W=640,pad=14;let x=pad,y=pad,rowH=0,items=[];
+  ps.forEach(p=>{const d=Math.round(Math.cbrt(p.pot)*22);if(x+d>W-pad){x=pad;y+=rowH+34;rowH=0}items.push({p,x,y,d});x+=d+18;rowH=Math.max(rowH,d)});
+  const H=y+rowH+34+pad;
+  $('draw').innerHTML=ps.length?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.pots}">${items.map(o=>`<path d="M${o.x} ${o.y+o.d*.2}h${o.d}l-${o.d*.12} ${o.d*.8}h-${o.d*.76}z" fill="#c4683a"/><rect x="${o.x-3}" y="${o.y+o.d*.14}" width="${o.d+6}" height="${o.d*.12}" rx="3" fill="#a8532c"/><circle cx="${o.x+o.d/2}" cy="${o.y+o.d*.12}" r="${o.d*.3}" fill="${o.p.col}" opacity=".9"/><text x="${o.x+o.d/2}" y="${o.y+o.d+18}" text-anchor="middle" font-size="13" fill="currentColor">${esc(nm(o.p))} · ${o.p.pot}L</text>`).join('')}</svg>`:`<div class="empty">${t.nopot}</div>`;
+  const tot=ps.reduce((a,p)=>a+p.pot,0);
+  $('side').innerHTML=`<div class="big">${ps.length}</div><div class="note" style="margin-top:4px">${t.pots} · ${tot} ${t.potl}</div><ul class="counts" style="margin-top:14px">${sel.filter(p=>!p.pot).map(p=>`<li><span><i class="dot" style="background:${p.col}"></i>${esc(nm(p))}</span><span class="warn" style="margin:0">${t.nopot}</span></li>`).join('')}</ul>`;
+  return;
+ }
+ const Wc=Math.max(30,S.W*100),Lc=Math.max(30,S.L*100);
+ $('layp').textContent=t.layp(S.W,S.L);
+ let used=0;const strips=crops.map(p=>{const d=Math.max(p.row,p.sp)*(p.row>=150?1:1);const s={p,y:used,d,n:Math.max(1,Math.floor(Wc/p.sp))};used+=d;return s});
+ const sc=Math.min(600/Wc,560/Math.max(Lc,used)),pad=24,w=Wc*sc,h=Math.max(Lc,used)*sc;
+ let g=`<rect x="${pad}" y="${pad}" width="${w}" height="${Lc*sc}" rx="6" fill="${S.type==='raised'?'#8a5a3a':'#c9a77a'}" opacity="${S.type==='raised'?.25:.35}" stroke="#8a6a4a" stroke-width="${S.type==='raised'?6:1.5}"/>`;
+ if(S.type==='terrace')g+=`<path d="M${pad} ${pad+Lc*sc+6}h${w}" stroke="#8a6a4a" stroke-width="3" stroke-dasharray="6 5"/>`;
+ strips.forEach(s=>{const y0=pad+s.y*sc,cy=y0+s.d*sc/2,r=Math.max(2,s.p.sp*sc*.42),step=Wc/s.n*sc,over=s.y+s.d>Lc;
+  g+=`<line x1="${pad}" x2="${pad+w}" y1="${y0}" y2="${y0}" stroke="#8a6a4a" stroke-opacity=".25"/>`;
+  for(let k=0;k<s.n;k++)g+=`<circle cx="${pad+step*(k+.5)}" cy="${cy}" r="${Math.min(r,s.d*sc*.45)}" fill="${s.p.col}" opacity="${over?.35:.9}"/>`;
+  if(s.d*sc>=16)g+=`<text x="${ar?pad+w-6:pad+6}" y="${y0+13}" font-size="12" fill="currentColor" text-anchor="${ar?'end':'start'}" opacity=".8">${esc(nm(s.p))}</text>`});
+ if(used>Lc)g+=`<line x1="${pad}" x2="${pad+w}" y1="${pad+Lc*sc}" y2="${pad+Lc*sc}" stroke="#c42f3e" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+ g+=`<text x="${pad+w/2}" y="${pad-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${S.W} m</text><text x="${pad-8}" y="${pad+Lc*sc/2}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7" transform="rotate(-90 ${pad-8} ${pad+Lc*sc/2})">${S.L} m</text>`;
+ $('draw').innerHTML=crops.length?`<svg viewBox="0 0 ${w+pad*2} ${h+pad*2}" role="img" aria-label="${t.layh}">${g}</svg>`:`<div class="empty">${t.trees}</div>`;
+ const total=strips.reduce((a,s)=>a+s.n,0);
+ $('side').innerHTML=(crops.length?`<div class="big">${total}</div><div class="note" style="margin-top:4px">${t.fit} · ${t.rows}: ${Math.round(used)} ${t.of} ${Math.round(Lc)} cm</div>${used>Lc?`<div class="warn">${t.over} ${Math.round(used-Lc)} ${t.cm}</div>`:''}<ul class="counts" style="margin-top:14px">${strips.map(s=>`<li><span><i class="dot" style="background:${s.p.col}"></i>${esc(nm(s.p))}</span><b>× ${s.n}</b></li>`).join('')}</ul>`:'')+treeList;
+}
+
+function renderRecs(sel,t,now,nx){
+ const byId=id=>P.find(p=>p.id===id),fitN=p=>p&&fits(p)&&!S.sel.includes(p.id),R=t.r,out=[];
+ const card=(h,list,extra='',cls='')=>{if(!list.length&&!extra)return;out.push(`<div class="rec ${cls}"><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p>${extra}${list.length?`<div class="chips">${list.map(p=>chip(p)).join('')}</div><button class="addall" type="button" data-add="${list.map(p=>p.id).join(',')}">+ ${t.addall}</button>`:''}</div>`)};
+ card(R.easy,P.filter(p=>!tree(p)&&fitN(p)&&p.days<=70&&(win(p).includes(now)||win(p).includes(nx))).slice(0,10));
+ const nb=new Set();GOOD.forEach(([a,b])=>{if(S.sel.includes(a))nb.add(b);if(S.sel.includes(b))nb.add(a)});
+ card(R.world,P.filter(p=>p.o&&fitN(p)&&(win(p).includes(now)||win(p).includes(nx))).slice(0,10));
+ card(R.nb,[...nb].map(byId).filter(fitN).slice(0,10));
+ const bad=BAD.filter(([a,b])=>S.sel.includes(a)&&S.sel.includes(b));
+ if(bad.length)card(R.apart,[],bad.map(([a,b])=>`<div class="pair"><span>${esc(nm(byId(a)))}</span><span style="color:var(--acc)">✕</span><span>${esc(nm(byId(b)))}</span></div>`).join(''),'bad');
+ if(S.zone==='h')card(R.hsum,P.filter(p=>!tree(p)&&fitN(p)&&win(p).some(m=>m>=4&&m<=6)).slice(0,10));
+ else card(R.sum,SUMMER.map(byId).filter(fitN));
+ const SH=['ghaf','sidr','moringa','walnut','mulberry','desertwillow','saltbush','tamarind'];
+ card(R.tr,P.filter(p=>tree(p)&&fitN(p)&&!SH.includes(p.id)));
+ card(R.sh,SH.map(byId).filter(fitN));
+ const crops=sel.filter(p=>!tree(p));
+ if(crops.length){const has=Array(12).fill(0);crops.forEach(p=>row(p).forEach((c,i)=>{if(c==='pick')has[i]=1}));
+  const gaps=has.map((v,i)=>v?0:i+1).filter(Boolean);
+  if(!gaps.length)card([R.gap[0],t.r.gapn],[],' ');
+  else{const sc=P.filter(p=>!tree(p)&&fitN(p)).map(p=>({p,n:row(p).filter((c,i)=>c==='pick'&&gaps.includes(i+1)).length})).filter(o=>o.n).sort((a,b)=>b.n-a.n).slice(0,8).map(o=>o.p);
+   card([R.gap[0],R.gap[1]+' '+gaps.map(m=>MO[S.lang][m-1]).join(S.lang==='ar'?'، ':', ')],sc)}}
+ $('recs').innerHTML=out.join('')||`<div class="empty">${R.none}</div>`;
+}
+
+// ---- Ask Claude ----
+let resolved=false,sample=null,imgOK=false,img=null,ctrl=null,busy=false;const H=[];
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>');
+function askUI(){const t=tr();if(STANDALONE){$('photob').hidden=true;$('asks').disabled=false;$('asknote').textContent=t.outside;return}if(!resolved)return;$('photob').hidden=!imgOK;if(!sample){$('asknote').textContent=t.noask;$('asks').disabled=true}else $('asknote').textContent=''}
+const STANDALONE=!(window.claude&&window.claude.use);
+if(!STANDALONE){try{window.claude.use('sample').then(async s=>{resolved=true;sample=s;if(s){try{imgOK=!!(await s.limits()).images}catch(e){}}askUI()})}catch(e){}}
+function askOutside(q){const t=tr();q=(q||'').trim();if(!q)return;
+ const z=zone(),sel=P.filter(p=>S.sel.includes(p.id));
+ const txt=`I garden in Oman. Region: ${z.en}. Growing in: ${T.en.types[S.type]}${S.type==='pots'?'':`, bed ${S.W} m × ${S.L} m`}. My plants: ${sel.map(p=>p.en).join(', ')||'none yet'}. Today is ${new Date().toDateString()}.${S.lang==='ar'?' Please answer in Arabic.':''}\n\n${q}`;
+ try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+ const w=window.open('https://claude.ai/new?q='+encodeURIComponent(txt),'_blank','noopener');
+ bubble('u',esc(q));bubble('a',esc(t.outside2));$('askq').value='';if(!w)$('asknote').textContent=t.outside3}
+$('photob').hidden=true;
+function ctx(){const z=zone(),sel=P.filter(p=>S.sel.includes(p.id)),d=new Date();
+ return `Today: ${d.getDate()} ${MF.en[d.getMonth()]} ${d.getFullYear()}.
+Region: ${z.en} (${z.den}). Average daytime highs by month, Jan to Dec, °C: ${z.t.join(', ')}.
+Growing in: ${T.en.types[S.type]}${S.type==='pots'?'':`, bed ${S.W} m wide × ${S.L} m long`}.
+Plants in the plan: ${sel.length?sel.map(p=>`${p.en} [${p.id}] (sow/plant months here: ${win(p).map(m=>MO.en[m-1]).join(' ')||'not suited'})`).join('; '):'none yet'}.
+Plants the page knows (id: name): ${P.map(p=>p.id+': '+p.en+(p.o?' ['+ORG[p.o][0]+']':'')).join(', ')}.`}
+const SYS=()=>`You are the garden adviser inside the Oman Garden Planner page. The person gardens in Oman. Give practical advice for Oman's climate, soils (often sandy or salty), water (wells, falaj, drip) and seasons. Use simple, clear words, short paragraphs and short lists; no tables. When they ask you to plan, add, remove or change things, use the tools to change their plan on the page, then say what you did. Only use plant ids from the list. If they send a photo of a plant, say what you can see and what is most likely wrong, with what to do first. Be honest when you are not sure. You may also suggest plants from other hot, dry parts of the world that are not in the list, but say they are not in the page and cannot be added.${S.lang==='ar'?' Reply in Arabic (Modern Standard, simple).':' Reply in English unless they write in another language.'}
+
+Their garden right now:
+${ctx()}`;
+const tools=did=>[
+ {name:'add_plants',description:'Add plants to the user\'s plan by id.',inputSchema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']},execute:({ids=[]})=>{const t=tr(),ok=ids.filter(i=>P.some(p=>p.id===i)&&!S.sel.includes(i));S.sel.push(...ok);render();if(ok.length)did.push(t.added+' '+ok.map(i=>nm(P.find(p=>p.id===i))).join(S.lang==='ar'?'، ':', '));return{added:ok,unknown:ids.filter(i=>!P.some(p=>p.id===i))}}},
+ {name:'remove_plants',description:'Remove plants from the user\'s plan by id.',inputSchema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']},execute:({ids=[]})=>{const t=tr(),ok=ids.filter(i=>S.sel.includes(i));S.sel=S.sel.filter(i=>!ok.includes(i));render();if(ok.length)did.push(t.removed+' '+ok.map(i=>nm(P.find(p=>p.id===i))).join(S.lang==='ar'?'، ':', '));return{removed:ok}}},
+ {name:'set_garden',description:'Change the region, garden type or bed size. region: c coast, i interior, h highlands, d Dhofar. type: bed, raised, terrace, pots. Sizes in metres.',inputSchema:{type:'object',properties:{region:{type:'string',enum:['c','i','h','d']},type:{type:'string',enum:['bed','raised','terrace','pots']},width_m:{type:'number'},length_m:{type:'number'}}},execute:a=>{if(a.region)S.zone=a.region;if(a.type)S.type=a.type;if(a.width_m)S.W=num(a.width_m,.3,20,S.W);if(a.length_m)S.L=num(a.length_m,.3,50,S.L);render();const t=tr();did.push(`${t.bedset} ${t.types[S.type]}${S.type==='pots'?'':` · ${S.W} × ${S.L} m`} · ${zn(zone())}`);return{ok:true,region:S.zone,type:S.type,width_m:S.W,length_m:S.L}}}
+];
+function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d}
+async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
+$('askimg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;img=await shrink(f);const u=URL.createObjectURL(img);$('pv').hidden=false;$('pv').innerHTML=`<img src="${u}" alt=""><span>${esc(f.name)}</span><button type="button" id="pvx" aria-label="Remove photo">✕</button>`});
+$('pv').addEventListener('click',e=>{if(e.target.id==='pvx'){img=null;$('pv').hidden=true;$('pv').innerHTML=''}});
+async function ask(q){
+ if(STANDALONE)return askOutside(q);
+ const t=tr();q=(q||'').trim();if(busy||(!q&&!img))return;
+ if(!sample){$('asknote').textContent=t.noask;return}
+ const pic=img;img=null;$('pv').hidden=true;$('pv').innerHTML='';$('askq').value='';
+ if(!q)q=S.lang==='ar'?'ما مشكلة هذه النبتة؟':'What is wrong with this plant?';
+ bubble('u',(pic?`<img src="${URL.createObjectURL(pic)}" alt="">`:'')+esc(q));
+ H.push({role:'user',content:q});
+ const a=bubble('a',esc(t.thinking)),did=[];
+ busy=true;ctrl=new AbortController();$('asks').disabled=true;$('askstop').hidden=false;$('asknote').textContent='';
+ const msgs=H.map((m,i)=>i===H.length-1?{role:'user',content:SYS()+'\n\nQuestion: '+m.content+(pic?'\n(A photo is attached.)':'')}:m);
+ const opts={signal:ctrl.signal,cache:false,modelTier:'default',tools:tools(did),onText:({text})=>{if(text){a.innerHTML=md(text);$('log').scrollTop=$('log').scrollHeight}}};
+ if(pic&&imgOK)opts.images=[pic];
+ let text='';
+ try{const r=await sample(msgs,opts);text=r.text||''}
+ catch(e){text=e?.text||'';if(e?.name!=='AbortError'&&!ctrl.signal.aborted){$('asknote').textContent=e?.code==='rate_limited'?t.busy:e?.code==='not_granted'?t.noask:t.err}}
+ if(text){a.innerHTML=md(text);H.push({role:'assistant',content:text})}else{H.pop();if(!did.length)a.remove()}
+ if(did.length)a.insertAdjacentHTML('beforeend',did.map(x=>`<span class="did">✓ ${esc(x)}</span>`).join(''));
+ busy=false;ctrl=null;$('asks').disabled=!sample;$('askstop').hidden=true;$('log').scrollTop=$('log').scrollHeight;
+}
+$('askf').addEventListener('submit',e=>{e.preventDefault();ask($('askq').value)});
+$('askq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('askq').value)}});
+$('askstop').addEventListener('click',()=>ctrl?.abort());
+
+// picture on hover (mouse) or keyboard focus over any plant chip
+{const pk=$('peek');let cur=null;
+ const show=b=>{const p=P.find(x=>x.id===b.dataset.id);if(!p)return;cur=b;const t=tr(),ar=S.lang==='ar',w=win(p).slice().sort((a,c)=>a-c);
+  pk.innerHTML=art(p)+`<div><b>${esc(nm(p))}</b>${esc(ar?p.en:p.ar)}${p.o?' · '+t.from+' '+ORG[p.o][ar?1:0]:''}<br>${w.length?t.bestin+': '+esc(w.map(m=>MO[S.lang][m-1]).join(ar?'، ':', ')):t.notz}</div>`;
+  const r=b.getBoundingClientRect(),W=220,H=pk.offsetHeight||240;let x=Math.min(innerWidth-W-8,Math.max(8,r.left+r.width/2-W/2)),y=r.top-H-10;if(y<8)y=r.bottom+10;
+  pk.style.left=x+'px';pk.style.top=y+'px';pk.classList.add('on')};
+ const hide=()=>{cur=null;pk.classList.remove('on')};
+ if(window.matchMedia&&matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const b=e.target.closest('.chip[data-id]');if(b&&b!==cur)show(b);else if(!b&&cur)hide()})}
+ document.addEventListener('focusin',e=>{const b=e.target.closest('.chip[data-id]');if(b&&e.target.matches(':focus-visible'))show(b);else hide()});
+ addEventListener('scroll',hide,{passive:true});document.addEventListener('click',hide)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.add){b.dataset.add.split(',').forEach(i=>{if(!S.sel.includes(i))S.sel.push(i)});render()}
+ else if(b.dataset.qp)ask(b.dataset.qp);
+ else if(b.dataset.ask){const p=P.find(x=>x.id===b.dataset.ask);$('askq').value=S.lang==='ar'?`كيف أزرع ${p.ar} في حديقتي، وما المشاكل التي يجب أن أنتبه لها؟`:`How should I grow ${p.en} in my garden, and what problems should I watch for?`;$('ask').scrollIntoView({behavior:'smooth'});$('askq').focus({preventScroll:true})}
+ else if(b.dataset.id)toggle(b.dataset.id);
+ else if(b.dataset.z){S.zone=b.dataset.z;render()}
+ else if(b.dataset.y){S.type=b.dataset.y;render()}
+ else if(b.dataset.c){S.cat=b.dataset.c;render()}
+ else if(b.id==='lang'){S.lang=S.lang==='en'?'ar':'en';render()}
+ else if(b.id==='clear'){S.sel=[];render()}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;render()});
+const num=(v,lo,hi,d)=>{v=parseFloat(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+$('bw').addEventListener('input',e=>{S.W=num(e.target.value,.3,20,1.2);render()});
+$('bl').addEventListener('input',e=>{S.L=num(e.target.value,.3,50,3);render()});
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.sel)Object.assign(S,d);render()};
+h?.ready?h.ready(start):start({});
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
