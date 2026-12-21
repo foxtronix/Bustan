@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION after you change index.html so phones get the new copy.
-const VERSION = 'oman-garden-v2';
+const VERSION = 'oman-garden-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {

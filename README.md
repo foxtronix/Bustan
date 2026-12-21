@@ -1,4 +1,4 @@
-# Oman Garden Planner — web app
+# Bustan Oman (بستان عُمان) — web app
 
 A garden planner for Oman that installs on a phone or computer like an app and works offline.
 
