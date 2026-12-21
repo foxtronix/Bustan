@@ -20,6 +20,7 @@ A garden planner for Oman that installs on a phone or computer like an app and w
 - **Computer (Chrome or Edge):** click the install icon at the right of the address bar.
 
 ## Notes
+- Pictures: 101 plants are shown with old public-domain botanical plates from Wikimedia Commons (Köhler, Thomé, Blanco, Vilmorin-Andrieux, Curtis's Botanical Magazine, Descourtilz and others). Each care card links to its source page. The rest keep a simple drawing.
 - Your plants and settings are saved on the device you use.
 - **Ask Claude:** inside Claude it answers on the page and can change your plan. In this app it opens Claude in a new tab with your question and garden details filled in (and copied, so you can paste them if needed).
 - After you change `index.html`, change `VERSION` in `sw.js` (e.g. `oman-garden-v2`) so installed copies update.
