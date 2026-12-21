@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bustan Oman</title>
-<meta name="claude:search" content="Bustan Oman (بستان عُمان) is a garden planner that plans a home vegetable, herb and fruit garden for Oman's climate, with suggestions and answers from Claude. Pick a region (Muscat and Batinah coast, the interior, Jebel Akhdar highlands or Dhofar), choose a ground bed, raised bed, terrace or pots, and pick from over 90 plants, including ones from other hot countries such as the USA, Mexico and India. Many plants are shown with real old botanical illustrations, such as Köhler's and Vilmorin's plates; the rest have a simple drawing. It shows what to sow this month, a 12-month sowing and harvest calendar, a bed drawn to scale and a care guide for each plant, in English or Arabic.">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Bustan Oman (بستان عُمان) is a garden planner for Oman, in English and Arabic. A short setup asks where the garden is on a map of Oman, what it grows in, and which plants to start with. Four tabs then show what to sow this month, 129 plants with botanical illustrations and simple growing steps, the person's own garden with a year calendar and a bed drawn to scale, and answers from Claude.">
 <meta name="theme-color" content="#1d5a3a">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bustan Oman">
@@ -15,295 +15,202 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#12160f);--card:light-dark(#fff,#1b2118);--ink:light-dark(#1b231a,#ecefe6);--mute:light-dark(#5d6758,#a6b09f);--line:light-dark(#e3e0d6,#2d3529);--palm:light-dark(#1d5a3a,#2a7a52);--palm2:light-dark(#e6efe3,#1f3326);--sand:light-dark(#eadfc6,#3a3324);--sand2:light-dark(#f5efe1,#242019);--acc:light-dark(#c42f3e,#ff6b78);--gold:light-dark(#d9a21b,#e8b53a)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#12160f);--card:light-dark(#fff,#1b2118);--ink:light-dark(#1b231a,#ecefe6);--mute:light-dark(#5a6455,#a9b3a2);--line:light-dark(#e3e0d6,#2f382b);--palm:#1d5a3a;--leaf:light-dark(#1d5a3a,#86d3a6);--palm2:light-dark(#e6efe3,#22382a);--sand2:light-dark(#f5efe1,#242019);--acc:light-dark(#b92b3a,#ff7f8a);--gold:light-dark(#d9a21b,#e8b53a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:600}h2{font-size:clamp(24px,4vw,32px)}
-button,input,select{font:inherit;color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-section{padding:40px 0}
-.lede{color:var(--mute);margin:6px 0 18px;max-width:68ch}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600}h2{font-size:clamp(23px,3.4vw,30px)}[dir=rtl] :is(h1,h2,h3){line-height:1.45}h3{font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(clamp(16px,3vw,28px),env(safe-area-inset-left))}
+.lede{color:var(--mute);margin:6px 0 16px;max-width:62ch}
+.note{font-size:14px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#peek{position:fixed;z-index:50;width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
-#peek.on{opacity:1;transform:none}#peek svg{display:block;width:100%;height:150px}#peek img{display:block;width:100%;height:210px;object-fit:contain;background:#fbf8ef}
-.card .pic img{width:100%;height:100%;object-fit:contain;display:block}.credit{font-size:12.5px;color:var(--mute);margin-top:10px}.credit a{color:inherit}#peek div{padding:10px 14px 12px;font-size:13.5px;color:var(--mute);line-height:1.4}#peek b{display:block;font-size:16.5px;color:var(--ink);font-weight:600}
+/* buttons */
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:46px;padding:0 20px;font-weight:600;font-size:15.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+.btn:hover{border-color:var(--leaf)}
+.btn.main{background:var(--palm);border-color:var(--palm);color:#fff}.btn.main:hover{background:#174a30}
+.btn.link{background:none;border:0;padding:0 6px;color:var(--leaf)}
+.block{padding-block:26px}
+.block+.block{border-top:1px solid var(--line)}
+/* header and tabs */
+.top{background:var(--palm);color:#fff;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}.brand svg{width:38px;height:38px;flex:none}
+.brand h1{font-size:22px;white-space:nowrap}
+.lang{appearance:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:500}
+.tabs{display:flex;gap:4px}
+.tabs a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.tabs a:hover{background:rgba(255,255,255,.12)}.tabs a[aria-current]{background:#fff;color:#1d5a3a}
+.tabs svg{width:21px;height:21px}
+.tabs em{font-style:normal;font-size:12.5px;font-weight:700;background:#e8b53a;color:#1b231a;border-radius:999px;min-width:21px;padding:0 6px;text-align:center;line-height:21px}
+@media (max-width:760px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}body.setup{padding-bottom:0}
+ .bar{min-height:58px}
+ .tabs{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:0;border-radius:14px;color:var(--mute);font-size:13px;line-height:1.2}
+ .tabs a[aria-current]{background:var(--palm2);color:var(--leaf);font-weight:600}
+ .tabs svg{width:23px;height:23px}
+ .tabs em{position:absolute;top:3px;inset-inline-start:calc(50% + 8px);line-height:18px;min-width:18px;font-size:11.5px;padding:0 5px}
+}
+/* plant tiles, used on every screen */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tile.in{border-color:var(--leaf)}
+.tile>button:first-child{appearance:none;border:0;background:none;padding:0;text-align:start;cursor:pointer;flex:1;display:flex;flex-direction:column}
+.ph{display:block;background:#fbf8ef;height:150px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply;display:block}.ph svg{width:100%;height:100%;display:block}
+.tt{display:block;padding:10px 12px 8px}.tt b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
+.st{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}.st.go{color:var(--leaf);font-weight:600}.st.no{color:var(--acc)}
+.add{appearance:none;margin:0 10px 10px;min-height:44px;border-radius:12px;border:1.5px solid var(--leaf);background:none;color:var(--leaf);font-weight:600;font-size:14.5px;cursor:pointer}
+.add:hover{background:var(--palm2)}.add[aria-pressed=true]{background:var(--palm);border-color:var(--palm);color:#fff}
+.empty{color:var(--mute);padding:28px 18px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;display:grid;gap:14px;justify-items:center}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ph{height:128px}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff" opacity=".12"/><path d="M28 48V22" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/><path d="M28 22c-4-7-12-8-17-5 6 0 11 2 17 5zM28 22c4-7 12-8 17-5-6 0-11 2-17 5zM28 22c-7-2-13 2-15 8 4-4 9-6 15-8zM28 22c7-2 13 2 15 8-4-4-9-6-15-8zM28 22c-1-6 1-11 5-14-1 5-3 9-5 14z" fill="#9fe0b4"/><path d="M14 48h28" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/></svg><h1 data-t="title">Bustan Oman</h1></div>
+ <nav class="tabs" id="tabs" aria-label="Bustan Oman">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-t="vHome">This month</span></a>
+  <a href="#plants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-6-7-6 0 4 2 6 7 6z"/></svg><span data-t="vPlants">Plants</span></a>
+  <a href="#garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/></svg><span data-t="vGarden">My garden</span><em id="cnt" hidden></em></a>
+  <a href="#ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM9 10h6"/></svg><span data-t="askh">Ask Claude</span></a>
+ </nav>
+ <button class="lang" id="lang" type="button">العربية</button>
+</div></header>
+<main>
 
 <style>
-.top{background:var(--palm);color:#fff;padding:22px 0 30px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.brand h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.01em}
-.brand small{display:block;font-size:15px;opacity:.85;font-weight:400;margin-top:6px}
-.lang{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;font-weight:500}
-.lang:hover{background:rgba(255,255,255,.24)}
-.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
-.zone{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;transition:background .2s}
-.zone:hover{background:rgba(255,255,255,.15)}
-.zone[aria-pressed=true]{background:#fff;color:#1b231a;border-color:#fff}
-.zone b{font-size:18px;font-weight:600}
-.zone span{font-size:13.5px;opacity:.85;line-height:1.35}
-.zone:focus-visible{outline:3px solid var(--gold)}
-.temps{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:58px;margin-top:6px}
-.temps i{display:block;border-radius:3px 3px 0 0;background:rgba(255,255,255,.35)}
-.zone[aria-pressed=true] .temps i{background:#d8cfb9}
-.temps i.g{background:#9fe0b4}.zone[aria-pressed=true] .temps i.g{background:var(--palm)}
-.tl{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
-.key{font-size:13px;opacity:.85;margin-top:12px;display:flex;gap:16px;flex-wrap:wrap}
-.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+.start{max-width:720px;padding-block:26px 40px}
+.prog{display:flex;gap:6px;margin-bottom:20px}.prog i{height:6px;flex:1;border-radius:3px;background:var(--line)}.prog i.on{background:var(--gold)}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{appearance:none;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;min-height:64px;text-align:start;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--leaf)}.opt b{display:block;font-weight:600;line-height:1.25}.opt small{display:block;font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:3px}
+.opt i{width:16px;height:16px;border-radius:5px;flex:none}.opt svg{width:54px;height:42px;flex:none}
+.smap{background:var(--palm);border-radius:22px;padding:14px;margin-bottom:12px}.smap svg{display:block;margin:auto;width:auto;max-width:100%;height:min(46vh,400px)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:20px;align-items:center}
+@media (max-width:520px){.big2.one{grid-template-columns:1fr}.opt{padding:12px}.smap svg{height:38vh}.foot.stick{position:sticky;bottom:0;background:var(--bg);padding-block:12px calc(12px + env(safe-area-inset-bottom));margin-top:8px;border-top:1px solid var(--line)}}
+.omap .zp{cursor:pointer}.omap .dim{opacity:.55}.omap .sel{stroke:#fff;stroke-width:5}
+.omap text{font:600 16px "Readex Pro",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#1d5a3a;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 </style>
-<div id="peek" aria-hidden="true"></div>
-<header class="top">
- <div class="wrap">
-  <div class="bar">
-   <div class="brand">
-    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff" opacity=".12"/><path d="M28 48V22" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/><path d="M28 22c-4-7-12-8-17-5 6 0 11 2 17 5zM28 22c4-7 12-8 17-5-6 0-11 2-17 5zM28 22c-7-2-13 2-15 8 4-4 9-6 15-8zM28 22c7-2 13 2 15 8-4-4-9-6-15-8zM28 22c-1-6 1-11 5-14-1 5-3 9-5 14z" fill="#9fe0b4"/><path d="M14 48h28" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/></svg>
-    <div><h1 data-t="title">Bustan Oman</h1><small data-t="sub">Sow at the right time for your part of Oman</small></div>
-   </div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="lang" href="#ask" style="display:inline-flex;align-items:center;text-decoration:none" data-t="askh">Ask Claude</a><button class="lang" id="lang" type="button">العربية</button></div>
-  </div>
-  <div class="zones" id="zones" role="group"></div>
-  <div class="key"><span><i style="background:#9fe0b4"></i><span data-t="kg">Main sowing months</span></span><span data-t="kh">Bar height: average daytime high, °C</span></div>
- </div>
-</header>
+<div class="wrap start" id="v-start" hidden></div>
 
 <style>
-.now{background:var(--sand2);border-bottom:1px solid var(--line)}
-.nowgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-@media(max-width:760px){.nowgrid{grid-template-columns:1fr}}
-.month{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--palm);line-height:1;margin:10px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.chip:hover{border-color:var(--palm)}
-.chip[aria-pressed=true]{background:var(--palm);color:#fff;border-color:var(--palm)}
-.chip:focus-visible{outline:3px solid var(--gold)}
-.chip em{font-style:normal;font-size:12px;opacity:.7}
-.note{font-size:14px;color:var(--mute);margin-top:12px}
-.warnbox{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:4px}
+.hero{background:var(--palm);color:#fff;padding-block:12px 24px}
+.hg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:center}
+.hg svg{display:block;width:100%;height:auto}
+.hg p{opacity:.9;margin:8px 0 16px;max-width:56ch}.hg h2{font-size:clamp(28px,4.4vw,42px)}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px}
+.reg{appearance:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;min-height:46px;padding:6px 12px;display:flex;align-items:center;gap:9px;text-align:start;font-size:14.5px;font-weight:500;line-height:1.25}
+.reg i{width:13px;height:13px;border-radius:4px;flex:none}.reg:hover{background:rgba(255,255,255,.16)}.reg[aria-pressed=true]{background:#fff;color:#1b231a;border-color:#fff}
+@media (max-width:760px){.hg{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px}.hg .txt{display:contents}.hg .say{grid-column:1/-1;grid-row:1}.hg p{margin:6px 0 0;font-size:15px}.hg .omap text{display:none}.regs{grid-template-columns:1fr}.reg{font-size:14px;min-height:44px}}
+.rows{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.row>button:first-child{appearance:none;border:0;background:none;padding:0;display:flex;align-items:center;gap:12px;flex:1;text-align:start;cursor:pointer;min-height:52px}
+.row .ph{width:52px;height:52px;border-radius:12px;flex:none}.row .ph img{padding:2px}
+.row b{display:block;font-weight:600;line-height:1.25}
+.x{appearance:none;border:0;background:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--mute);flex:none;display:grid;place-items:center}.x:hover{background:var(--sand2);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+details.more{border-top:1px solid var(--line)}details.more summary{cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:17px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"";width:10px;height:10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:6px;flex:none}details.more[open] summary::after{transform:rotate(-135deg)}
+details.more>div{padding-bottom:22px}
+.temps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;max-width:640px}
+.temps div{text-align:center;font-size:13px;color:var(--mute)}.temps i{display:block;border-radius:5px 5px 0 0;background:var(--gold);margin:2px 0 4px}.temps b{font-weight:600;color:var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px}.tips h3{margin-bottom:4px;font-size:16.5px}.tips p{color:var(--mute);font-size:15px}
+footer{padding:22px 0 34px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
 </style>
-<section class="now">
- <div class="wrap nowgrid">
-  <div>
-   <h2 data-t="nowh">Sow this month</h2>
-   <div class="month" id="mname"></div>
-   <p class="lede" id="nowtxt" style="margin-bottom:14px"></p>
-   <div class="chips" id="nowchips"></div>
-  </div>
-  <div>
-   <h2 data-t="nexth">Coming up next month</h2>
-   <div class="month" id="mname2" style="color:var(--mute)"></div>
-   <div class="chips" id="nextchips" style="margin-top:14px"></div>
-   <div class="warnbox" id="season" style="margin-top:20px"></div>
-  </div>
- </div>
-</section>
+<div id="v-home" hidden></div>
 
 <style>
-.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px}
-@media(max-width:760px){.setup{grid-template-columns:1fr}}
-.lab{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 8px}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media(max-width:480px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.type{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.type svg{width:40px;height:30px}
-.type[aria-pressed=true]{border-color:var(--palm);background:var(--palm2);font-weight:600}
-.type:focus-visible{outline:3px solid var(--gold)}
-.size{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.size label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
-.size input{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
-.picker{margin-top:30px}
-.ptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--sand2);border:1px solid var(--line);padding:4px;border-radius:22px}
-.tab{all:unset;cursor:pointer;padding:0 16px;min-height:38px;display:flex;align-items:center;border-radius:999px;font-size:14.5px}
-.tab[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
-.tab:focus-visible{outline:3px solid var(--gold)}
-.search{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 16px;font-size:16px}
-.small{all:unset;cursor:pointer;color:var(--palm);font-size:14px;font-weight:500;padding:8px 4px}
-.small:focus-visible{outline:3px solid var(--gold)}
-.chip.off{opacity:.45}
+.find{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+.search{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 20px;font-size:16px}
+.fil{display:flex;gap:6px;overflow-x:auto;padding:10px 3px 4px;scrollbar-width:none}.fil::-webkit-scrollbar{display:none}
+.fil button{appearance:none;flex:none;cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px;font-size:14.5px}
+.fil button[aria-pressed=true]{background:var(--palm);border-color:var(--palm);color:#fff;font-weight:600}
 </style>
-<section>
- <div class="wrap">
-  <h2 data-t="planh">Your garden</h2>
-  <p class="lede" data-t="planp">Choose where you are growing and pick your plants. The calendar, bed drawing and care guide below update as you go.</p>
-  <div class="setup">
-   <div><p class="lab" data-t="typel">Growing in</p><div class="types" id="types"></div></div>
-   <div id="sizebox"><p class="lab" data-t="sizel">Bed size</p>
-    <div class="size">
-     <label><span data-t="w">Width (m)</span><input id="bw" type="number" min="0.3" max="20" step="0.1" inputmode="decimal"></label>
-     <label><span data-t="l">Length (m)</span><input id="bl" type="number" min="0.3" max="50" step="0.1" inputmode="decimal"></label>
-    </div>
-   </div>
-  </div>
-  <div class="picker">
-   <div class="ptools">
-    <div class="tabs" id="cats"></div>
-    <input class="search" id="q" type="search" placeholder="Search plants" aria-label="Search plants">
-    <button class="small" id="clear" type="button" data-t="clear">Clear all</button>
-   </div>
-   <div class="chips" id="plants"></div>
-   <p class="note" data-t="faded">Faded plants are not a good fit for this region or this kind of garden.</p>
-  </div>
- </div>
-</section>
+<div class="wrap" id="v-plants" hidden>
+ <h2 class="pt" data-t="pH" style="padding-top:24px">Choose plants</h2>
+ <p class="lede" id="pP" style="margin-bottom:0"></p>
+ <div class="find"><input class="search" id="q" type="search" autocomplete="off"><div class="fil" id="fil"></div></div>
+ <div class="tiles" id="grid"></div>
+ <div style="text-align:center;padding:20px 0 30px"><button class="btn" id="more" type="button"></button></div>
+</div>
 
 <style>
-.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}
-.cgrid{display:grid;grid-template-columns:minmax(120px,170px) repeat(12,minmax(30px,1fr));gap:3px;min-width:620px;align-items:center}
-.cgrid .mh{font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px}
-.cgrid .mh.cur{color:var(--acc);font-weight:700}
-.cgrid .pn{font-size:14.5px;font-weight:500;padding-inline-end:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell{height:28px;border-radius:6px;background:var(--sand2)}
-.cell.sow{background:var(--palm)}.cell.grow{background:var(--palm2);background-image:repeating-linear-gradient(90deg,transparent 0 6px,color-mix(in srgb,var(--palm) 18%,transparent) 6px 7px)}.cell.pick{background:var(--gold)}.cell.plant{background:var(--acc)}
-.cell.cur{box-shadow:inset 0 0 0 2px var(--acc)}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 2px 0}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
-.empty{color:var(--mute);padding:26px;text-align:center;border:1.5px dashed var(--line);border-radius:18px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}
+.type{appearance:none;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 4px;font-size:14px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px}
+.type svg{width:40px;height:30px}.type[aria-pressed=true]{border-color:var(--leaf);background:var(--palm2);font-weight:600}
+.size{display:flex;gap:12px;margin-top:14px;max-width:340px}.size label{flex:1;font-size:14px;color:var(--mute);display:grid;gap:5px}
+.size input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:minmax(110px,170px) repeat(12,minmax(0,1fr));gap:4px 3px;align-items:center}
+.mh{font-size:13px;color:var(--mute);text-align:center}.mh.cur{color:var(--acc);font-weight:700}.mh .s{display:none}
+.pn{font-size:14.5px;font-weight:500;padding-inline-end:8px;line-height:1.2}
+.cell{height:26px;border-radius:6px;background:var(--sand2)}.cell.sow,.k.sow{background:light-dark(#1d5a3a,#4fb07c)}.cell.grow,.k.grow{background:light-dark(#bcd9bd,#2f5a3e)}.cell.pick,.k.pick{background:var(--gold)}.cell.cur{box-shadow:0 0 0 2px var(--acc)}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 14px}.k{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}.k.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+@media (max-width:700px){.cgrid{grid-template-columns:repeat(12,minmax(0,1fr))}.pn{grid-column:1/-1;margin-top:8px}.cgrid .c0{display:none}.mh .l{display:none}.mh .s{display:inline}}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}@media (max-width:760px){.layout{grid-template-columns:1fr}}
+.draw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.draw svg{display:block;margin:auto;max-width:100%;height:auto;max-height:520px}
+.counts{list-style:none;margin:0;padding:0}.counts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.warn{background:light-dark(#fbeaea,#3a2022);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:15px;display:grid;gap:10px;justify-items:start}
 </style>
-<section style="background:var(--sand2);border-block:1px solid var(--line)">
- <div class="wrap">
-  <h2 data-t="calh">Year calendar</h2>
-  <p class="lede" id="calp"></p>
-  <div id="cal"></div>
-  <div class="legend"><span><i style="background:var(--palm)"></i><span data-t="lsow">Sow</span></span><span><i style="background:var(--palm2);border:1px solid var(--line)"></i><span data-t="lgrow">Growing</span></span><span><i style="background:var(--gold)"></i><span data-t="lpick">Harvest</span></span><span><i style="background:var(--acc)"></i><span data-t="ltree">Plant tree</span></span></div>
- </div>
-</section>
+<div class="wrap" id="v-garden" hidden></div>
 
 <style>
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){.layout{grid-template-columns:1fr}}
-.draw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.draw svg{display:block;width:100%;height:auto}
-.counts{list-style:none;margin:0;padding:0}
-.counts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.counts li b{font-weight:600}
-.counts .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
-.big{font-size:40px;font-weight:700;color:var(--palm);line-height:1}
-.warn{color:var(--acc);font-weight:500;margin-top:10px}
+.qp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.qp button{appearance:none;border:1.5px solid var(--line);cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--card);font-size:15px;line-height:1.3;text-align:start}.qp button:hover{border-color:var(--leaf)}
+.log{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}.log:empty{display:none}
+.msg{padding:12px 16px;border-radius:16px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}.msg.u{align-self:flex-end;background:var(--palm);color:#fff}.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.msg img{display:block;max-width:180px;border-radius:10px;margin-bottom:8px}.msg .did{display:block;margin-top:8px;font-size:14px;color:var(--leaf);font-weight:500}
+.askform{display:flex;gap:8px;flex-wrap:wrap}.askform textarea{flex:1 1 100%;min-height:92px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;font-size:16px}
+.pv{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:8px}.pv img{width:44px;height:44px;object-fit:cover;border-radius:8px}
 </style>
-<section>
- <div class="wrap">
-  <h2 id="layh" data-t="layh">Bed drawn to scale</h2>
-  <p class="lede" id="layp"></p>
-  <div class="layout"><div class="draw" id="draw"></div><div id="side"></div></div>
- </div>
-</section>
+<div class="wrap" id="v-ask" hidden style="max-width:780px;padding-block:24px 34px">
+ <h2 data-t="askh">Ask Claude</h2>
+ <p class="lede" data-t="askp"></p>
+ <div class="qp" id="qp"></div>
+ <div class="log" id="log" aria-live="polite"></div>
+ <div class="pv" id="pv" hidden></div>
+ <form class="askform" id="askf">
+  <textarea id="askq" rows="3"></textarea>
+  <button class="btn main" id="asks" type="submit" data-t="send">Ask</button>
+  <button class="btn" id="askstop" type="button" data-t="stop" hidden>Stop</button>
+  <label class="btn" id="photob"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="photo">Photo</span><input id="askimg" type="file" accept="image/*" hidden></label>
+ </form>
+ <p class="note" id="asknote" style="margin-top:10px"></p>
+</div>
+</main>
+<footer><div class="wrap" data-t="foot"></div></footer>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card .pic{margin:-18px -18px 14px;height:190px;background:#fbf8ef;overflow:hidden;border-radius:18px 18px 0 0}.card .pic svg{width:100%;height:100%;display:block}
-.card h3{font-size:21px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card h3 small{font-size:14px;font-weight:400;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
-.facts div{font-size:13px;color:var(--mute)}.facts b{display:block;font-size:15.5px;color:var(--ink);font-weight:500}
-.when{font-size:14.5px;background:var(--palm2);border-radius:10px;padding:8px 12px;margin-bottom:10px}
-.card p{margin:0;font-size:15px}
-.drops{color:#3a86c8;letter-spacing:1px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:24px;width:min(560px,calc(100vw - 24px));max-height:min(88vh,900px);overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,18,12,.55)}
+@media (max-width:600px){dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh}}
+.shp{position:relative;background:#fbf8ef}.shp .ph{height:min(38vh,300px)}
+.shp .x{position:absolute;top:10px;inset-inline-end:10px;background:#fff;color:#1b231a;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.shb{padding:18px 20px 4px}.shb h2{font-size:26px}.steps{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.steps span{color:var(--mute);font-size:14.5px}.steps b{font-weight:500}
+.tip{background:var(--palm2);border-radius:14px;padding:12px 14px}.credit{font-size:13px;color:var(--mute);margin-top:12px}.credit a{color:inherit}
+.sha{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:12px 20px calc(14px + env(safe-area-inset-bottom))}.sha .btn{flex:1;padding:0 10px}
+#toast{position:fixed;z-index:60;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#1b231a;color:#fff;border-radius:14px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);min-height:48px}
+[dir=rtl] #toast{padding:4px 18px 4px 8px}#toast button{appearance:none;border:0;background:none;color:#f0c65a;font-weight:600;min-height:44px;padding:0 12px;cursor:pointer}
 </style>
-<section style="background:var(--sand2);border-block:1px solid var(--line)">
- <div class="wrap">
-  <h2 data-t="careh">Care guide</h2>
-  <p class="lede" data-t="carep">How to sow, space and water each plant you picked.</p>
-  <div class="cards" id="cards"></div>
- </div>
-</section>
-
-<style>
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.tips h3{font-size:18px;margin-bottom:6px;color:var(--palm)}
-.tips p{margin:0;color:var(--mute);font-size:15.5px}
-footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-</style>
-<style>
-.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.rec h3{font-size:19px}
-.rec p{margin:0;color:var(--mute);font-size:14.5px}
-.rec.bad{border-inline-start:5px solid var(--acc)}
-.rec .chips{gap:6px}.rec .chip{min-height:36px;font-size:14px}
-.addall{all:unset;cursor:pointer;align-self:flex-start;color:var(--palm);font-weight:600;font-size:14.5px;padding:6px 0}
-.addall:focus-visible{outline:3px solid var(--gold)}
-.pair{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
-</style>
-<section id="recsec">
- <div class="wrap">
-  <h2 data-t="rech">Recommended for you</h2>
-  <p class="lede" data-t="recp">Suggestions from your region, garden type, this month and the plants already in your plan. Tap a plant to add it.</p>
-  <div class="recs" id="recs"></div>
- </div>
-</section>
-
-<style>
-.ask{background:var(--palm);color:#fff}
-.ask .lede{color:rgba(255,255,255,.82)}
-.askbox{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.qp{display:flex;gap:8px;flex-wrap:wrap}
-.qp button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--palm2);font-size:14.5px;line-height:1.3}
-.qp button:hover{outline:1.5px solid var(--palm)}
-.qp button:focus-visible{outline:3px solid var(--gold)}
-.log{display:flex;flex-direction:column;gap:12px;max-height:560px;overflow-y:auto}
-.log:empty{display:none}
-.msg{padding:12px 16px;border-radius:16px;max-width:92%;white-space:pre-wrap;font-size:15.5px;line-height:1.6}
-.msg.u{align-self:flex-end;background:var(--palm);color:#fff}
-.msg.a{align-self:flex-start;background:var(--sand2);border:1px solid var(--line)}
-.msg img{display:block;max-width:180px;border-radius:10px;margin-bottom:8px}
-.msg .did{display:block;margin-top:8px;font-size:13.5px;color:var(--palm);font-weight:500}
-.askform{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-.askform textarea{flex:1 1 260px;min-height:52px;max-height:200px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:12px 14px;font-size:16px}
-.ibtn{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;padding:0 18px;border-radius:16px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
-.ibtn:focus-visible{outline:3px solid var(--gold)}
-.send{background:var(--palm);color:#fff}.send:disabled{opacity:.5;cursor:default}
-.photo{background:var(--palm2);color:var(--ink)}
-.stop{background:var(--acc);color:#fff}
-.pv{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.pv img{width:44px;height:44px;object-fit:cover;border-radius:8px}
-.pv button{all:unset;cursor:pointer;color:var(--acc);padding:4px}
-.small2{font-size:13px;color:var(--mute)}
-</style>
-<section class="ask" id="ask">
- <div class="wrap">
-  <h2 data-t="askh">Ask Claude</h2>
-  <p class="lede" data-t="askp">Claude sees your region, garden type, bed size and plants. Ask for a full plan, help with a sick plant (add a photo), or what to grow next. It can add plants and set your bed for you.</p>
-  <div class="askbox">
-   <div class="qp" id="qp"></div>
-   <div class="log" id="log" aria-live="polite"></div>
-   <div class="pv" id="pv" hidden></div>
-   <form class="askform" id="askf">
-    <textarea id="askq" rows="2" aria-label="Your question"></textarea>
-    <label class="ibtn photo" id="photob"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-t="photo">Photo</span><input id="askimg" type="file" accept="image/*" hidden></label>
-    <button class="ibtn send" id="asks" type="submit" data-t="send">Ask</button>
-    <button class="ibtn stop" id="askstop" type="button" data-t="stop" hidden>Stop</button>
-   </form>
-   <div class="small2" id="asknote"></div>
-  </div>
- </div>
-</section>
-
-<section>
- <div class="wrap">
-  <h2 data-t="tiph" style="margin-bottom:20px">Growing in Oman's heat</h2>
-  <div class="tips" id="tips"></div>
- </div>
-</section>
-<footer><div class="wrap" data-t="foot">Dates are a general guide from typical Omani seasons. A warm or cool year, your altitude and your water can shift them by a few weeks; a local nursery or the Ministry of Agriculture extension office can confirm for your village.</div></footer>
-
+<dialog id="sheet" aria-labelledby="sht"></dialog>
+<div id="toast" role="status" hidden></div>
 <script>
 {
 const MO={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
 const MF={en:['January','February','March','April','May','June','July','August','September','October','November','December'],ar:MO.ar};
 const T={
-en:{title:'Bustan Oman',sub:'Sow at the right time for your part of Oman',kg:'Main sowing months',kh:'Bar height: average daytime high, °C',nowh:'Sow this month',nexth:'Coming up next month',planh:'Your garden',planp:'Choose where you are growing and pick your plants. The calendar, bed drawing and care guide below update as you go.',typel:'Growing in',sizel:'Bed size',w:'Width (m)',l:'Length (m)',clear:'Clear all',faded:'Faded plants are not a good fit for this region or this kind of garden.',calh:'Year calendar',lsow:'Sow',lgrow:'Growing',lpick:'Harvest',ltree:'Plant tree',layh:'Bed drawn to scale',careh:'Care guide',carep:'How to sow, space and water each plant you picked.',tiph:"Growing in Oman's heat",foot:'Dates are a general guide from typical Omani seasons. A warm or cool year, your altitude and your water can shift them by a few weeks; a local nursery or the Ministry of Agriculture extension office can confirm for your village.',search:'Search plants',lang:'العربية',
+en:{title:'Bustan Oman',sub:'Sow at the right time for your part of Oman',kg:'Main sowing months',kh:'Bar height: average daytime high, °C',nowh:'Sow this month',nexth:'Coming up next month',planh:'Your garden',planp:'Choose where you are growing and pick your plants. The calendar, bed drawing and care guide below update as you go.',typel:'Growing in',sizel:'Bed size',w:'Width (m)',l:'Length (m)',clear:'Clear all',faded:'Faded plants are not a good fit for this region or this kind of garden.',calh:'Year calendar',lsow:'Sow',lgrow:'Growing',lpick:'Harvest',ltree:'Plant tree',layh:'Bed drawn to scale',careh:'Care guide',carep:'How to sow, space and water each plant you picked.',tiph:"Growing in Oman's heat",foot:'Dates are a general guide from typical Omani seasons. A warm or cool year, your altitude and your water can shift them by a few weeks; a local nursery or the Ministry of Agriculture extension office can confirm for your village. © 2026 Bustan Oman. All rights reserved. Plant illustrations: public domain, Wikimedia Commons.',search:'Search plants',lang:'العربية',
 rech:'Recommended for you',recp:'Suggestions from your region, garden type, this month and the plants already in your plan. Tap a plant to add it.',
 askh:'Ask Claude',askp:'Claude sees your region, garden type, bed size and plants. Ask for a full plan, help with a sick plant (add a photo), or what to grow next. It can add plants and set your bed for you.',photo:'Photo',send:'Ask',stop:'Stop',askph:'Ask anything about your garden…',
 qp:['Plan my bed for this season','Which trees suit my land?','What should I plant for summer?','Which plants from other countries suit my garden?','Why are my tomato leaves turning yellow?','Make me a watering schedule'],
 r:{world:['New to Oman, made for its heat','Plants from other hot, dry countries that do well here and you can start this month or next.'],easy:['Easy to start now','Quick, forgiving crops you can sow this month or next.'],nb:['Good neighbours','These grow well beside plants already in your plan.'],apart:['Keep these apart','Pairs in your plan that hold each other back. Give them separate rows or beds.'],sum:['Summer survivors','Crops that keep going through the Omani heat, so the bed is not empty from May.'],hsum:['Spring and summer on the terraces','Your main vegetable season in the mountains.'],tr:['Fruit trees for your land','Trees that fit your region. Plant them in their months on the calendar.'],sh:['Shade and windbreak','Tough trees that cool the garden and break the wind, mostly native or long grown in Oman.'],gap:['Fill the empty months','Your plan has nothing to harvest in some months. These would pick in those gaps:'],gapn:'Your plan has something to harvest every month.',none:'Nothing to add here yet.'},
-addall:'Add all',with:'with',shade:'Shade tree',about:'Ask Claude about this',thinking:'Thinking…',noask:'Ask Claude works when this page is open in Claude. It is not available in this view.',err:'Claude could not answer just now. Try again in a moment.',busy:'Too many questions at once. Wait a minute and try again.',added:'Added to your plan:',removed:'Removed:',bedset:'Bed set to',illus:'Illustration',outside:'In the app, Ask opens Claude in a new tab with your question and garden details filled in (also copied, so you can paste them).',outside2:'Opened Claude in a new tab with your question and garden details.',outside3:'Your browser blocked the new tab. The question is copied: open claude.ai and paste it.',
-all:'All',world:'From around the world',from:'From',veg:'Vegetables',herb:'Herbs & flowers',fruit:'Fruit trees',
+addall:'Add all',with:'with',shade:'Shade tree',about:'Ask Claude about this',thinking:'Thinking…',noask:'Ask Claude works when this page is open in Claude. It is not available in this view.',err:'Claude could not answer just now. Try again in a moment.',busy:'Too many questions at once. Wait a minute and try again.',added:'Added to your plan:',removed:'Removed:',bedset:'Bed set to',hold:'Press and hold a plant to see its picture.',nNow:'Now',nGarden:'Plants',nCal:'Calendar',nBed:'Bed',nCare:'Care',nAsk:'Ask',illus:'Illustration',outside:'In the app, Ask opens Claude in a new tab with your question and garden details filled in (also copied, so you can paste them).',outside2:'Opened Claude in a new tab with your question and garden details.',outside3:'Your browser blocked the new tab. The question is copied: open claude.ai and paste it.',
+all:'All',world:'From around the world',from0:'From',veg:'Vegetables',herb:'Herbs & flowers',fruit:'Fruit trees',
 nowtxt:(n,z)=>n?`${n} plants can go in now in ${z}. Tap to add them to your plan.`:`Little to sow now in ${z}: it is the hard season. Look after what is growing and get beds ready.`,
 none:'Nothing new this month.',
 calp:z=>`For ${z}. Each row starts from the sowing months; harvest follows by the plant's days to maturity.`,
@@ -317,14 +224,14 @@ md:{d:'Seed in place',t:'Seed tray, then plant out',c:'Cutting or slip',o:'Offsh
 days:'days',yr:'years to first fruit',bestin:'Best months here',notz:'Not suited to this region.',
 season:{c:['Coast: the cool season is the growing season','Sow most vegetables from late September to December. From May, heat and humidity stop most crops; use 50% shade net or rest the bed.'],i:['Interior: big swings between day and night','Winter nights are cool enough for carrots, onions and garlic. Summer passes 45°C, so finish crops by April and mulch heavily.'],h:['Highlands: the opposite of the plains','Frost is possible from December to February, so sow vegetables in spring and summer. Winter is the time to plant pomegranate, peach, apricot and roses.'],d:['Dhofar: the khareef changes everything','From June to September drizzle and mist cool Salalah. Sow vegetables after the khareef, September to January. Coconut, banana and papaya grow well all year.']},
 types:{bed:'Ground bed',raised:'Raised bed',terrace:'Terrace',pots:'Pots'},
-tips:[['Shade net','A 30–50% shade net over the bed from April to September keeps leaves from scorching and saves a lot of water.'],['Water at dawn','Drip lines on a timer at dawn (and late afternoon in summer) lose far less to evaporation than a hose at noon.'],['Feed the sand','Mix in well-rotted manure or compost every season. Sandy soil holds water and food much better once it has organic matter.'],['Watch the salt','Well water on the coast can be salty. White crust on the soil means flush it with a long deep watering, and choose tolerant crops like okra, beetroot and date palm.'],['Mulch everything','5 cm of straw, dried palm fronds or wood chips over the soil keeps roots cool and cuts watering by a third.'],['Use the falaj turn','If you share falaj water, plan beds so the thirstiest crops are nearest the channel and get water first.'],['Never plant mesquite','Mesquite (Prosopis juliflora, al-ghaf al-bahri) from the Americas has become an invasive pest in Oman, crowding out the native ghaf. Plant native ghaf or sidr instead.']]},
-ar:{title:'بستان عُمان',sub:'ازرع في الوقت المناسب لمنطقتك في عُمان',kg:'أشهر الزراعة الرئيسية',kh:'ارتفاع العمود: متوسط الحرارة العظمى نهاراً °م',nowh:'ازرع هذا الشهر',nexth:'الشهر القادم',planh:'حديقتك',planp:'اختر مكان الزراعة والنباتات. يتحدث التقويم ورسم الحوض ودليل العناية تلقائياً.',typel:'الزراعة في',sizel:'مقاس الحوض',w:'العرض (م)',l:'الطول (م)',clear:'مسح الكل',faded:'النباتات الباهتة لا تناسب هذه المنطقة أو هذا النوع من الزراعة.',calh:'تقويم السنة',lsow:'زراعة البذور',lgrow:'نمو',lpick:'حصاد',ltree:'غرس الشجرة',layh:'رسم الحوض بالمقاس',careh:'دليل العناية',carep:'كيف تزرع كل نبات اخترته، والمسافات، والري.',tiph:'الزراعة في حرارة عُمان',foot:'التواريخ دليل عام حسب المواسم المعتادة في عُمان. قد تتغير بضعة أسابيع حسب السنة والارتفاع ومصدر الماء؛ يمكن لمشتل محلي أو مكتب الإرشاد في وزارة الزراعة التأكيد لقريتك.',search:'ابحث عن نبات',lang:'English',
+tips:[['Shade net','A 30–50% shade net over the bed from April to September keeps leaves from scorching and saves a lot of water.'],['Water at dawn','Drip lines on a timer at dawn (and late afternoon in summer) lose far less to evaporation than a hose at noon.'],['Feed the sand','Mix in well-rotted manure or compost every season. Sandy soil holds water and food much better once it has organic matter.'],['Watch the salt','Well water on the coast can be salty. White crust on the soil means flush it with a long deep watering, and choose tolerant crops like okra, beetroot and date palm.'],['Mulch everything','5 cm of straw, dried palm fronds or wood chips over the soil keeps roots cool and saves water.'],['Use the falaj turn','If you share falaj water, plan beds so the thirstiest crops are nearest the channel and get water first.'],['Never plant mesquite','Mesquite (Prosopis juliflora, al-ghaf al-bahri) from the Americas has become an invasive pest in Oman, crowding out the native ghaf. Plant native ghaf or sidr instead.']]},
+ar:{title:'بستان عُمان',sub:'ازرع في الوقت المناسب لمنطقتك في عُمان',kg:'أشهر الزراعة الرئيسية',kh:'ارتفاع العمود: متوسط الحرارة العظمى نهاراً °م',nowh:'ازرع هذا الشهر',nexth:'الشهر القادم',planh:'حديقتك',planp:'اختر مكان الزراعة والنباتات. يتحدث التقويم ورسم الحوض ودليل العناية تلقائياً.',typel:'الزراعة في',sizel:'مقاس الحوض',w:'العرض (م)',l:'الطول (م)',clear:'مسح الكل',faded:'النباتات الباهتة لا تناسب هذه المنطقة أو هذا النوع من الزراعة.',calh:'تقويم السنة',lsow:'زراعة البذور',lgrow:'نمو',lpick:'حصاد',ltree:'غرس الشجرة',layh:'رسم الحوض بالمقاس',careh:'دليل العناية',carep:'كيف تزرع كل نبات اخترته، والمسافات، والري.',tiph:'الزراعة في حرارة عُمان',foot:'التواريخ دليل عام حسب المواسم المعتادة في عُمان. قد تتغير بضعة أسابيع حسب السنة والارتفاع ومصدر الماء؛ يمكن لمشتل محلي أو مكتب الإرشاد في وزارة الزراعة التأكيد لقريتك. © 2026 بستان عُمان. جميع الحقوق محفوظة. الرسوم النباتية: ملكية عامة من ويكيميديا كومنز.',search:'ابحث عن نبات',lang:'English',
 rech:'مقترحات لك',recp:'اقتراحات حسب منطقتك ونوع الزراعة وهذا الشهر والنباتات الموجودة في خطتك. اضغط على نبات لإضافته.',
 askh:'اسأل Claude',askp:'يرى Claude منطقتك ونوع الزراعة ومقاس الحوض ونباتاتك. اطلب خطة كاملة، أو مساعدة لنبتة مريضة (أضف صورة)، أو ماذا تزرع بعد ذلك. يمكنه إضافة النباتات وضبط الحوض لك.',photo:'صورة',send:'اسأل',stop:'إيقاف',askph:'اسأل أي شيء عن حديقتك…',
 qp:['خطط حوضي لهذا الموسم','أي الأشجار تناسب أرضي؟','ماذا أزرع للصيف؟','أي نباتات من بلدان أخرى تناسب حديقتي؟','لماذا تصفر أوراق الطماطم؟','اعمل لي جدول ري'],
 r:{world:['جديدة على عُمان وتناسب حرها','نباتات من بلدان حارة وجافة أخرى تنجح هنا ويمكن البدء بها هذا الشهر أو القادم.'],easy:['سهل البدء الآن','محاصيل سريعة ومتسامحة يمكن زراعتها هذا الشهر أو القادم.'],nb:['جيران جيدون','تنمو جيداً بجانب النباتات الموجودة في خطتك.'],apart:['أبعد هذه عن بعض','أزواج في خطتك يعيق بعضها بعضاً. ضعها في صفوف أو أحواض منفصلة.'],sum:['تصمد في الصيف','محاصيل تستمر في حر عُمان، فلا يبقى الحوض فارغاً من مايو.'],hsum:['الربيع والصيف في المدرجات','موسم الخضار الرئيسي في الجبل.'],tr:['أشجار فاكهة لأرضك','أشجار تناسب منطقتك. اغرسها في أشهرها في التقويم.'],sh:['ظل ومصدات رياح','أشجار قوية تبرد الحديقة وتصد الرياح، أغلبها محلية أو قديمة الزراعة في عُمان.'],gap:['املأ الأشهر الفارغة','لا يوجد حصاد في خطتك في بعض الأشهر. هذه تُحصد في تلك الأشهر:'],gapn:'خطتك فيها حصاد كل شهر.',none:'لا شيء لإضافته هنا الآن.'},
-addall:'أضف الكل',with:'مع',shade:'شجرة ظل',about:'اسأل Claude عن هذا',thinking:'يفكر…',noask:'ميزة اسأل Claude تعمل عندما تُفتح الصفحة داخل Claude. غير متاحة في هذا العرض.',err:'لم يستطع Claude الرد الآن. حاول بعد قليل.',busy:'أسئلة كثيرة في وقت واحد. انتظر دقيقة وحاول مجدداً.',added:'أُضيف إلى خطتك:',removed:'أُزيل:',bedset:'ضُبط الحوض على',illus:'الرسم',outside:'في التطبيق، زر اسأل يفتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك (ومنسوخة أيضاً لتلصقها).',outside2:'فُتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك.',outside3:'منع المتصفح فتح التبويب. السؤال منسوخ: افتح claude.ai والصقه.',
-all:'الكل',world:'من حول العالم',from:'أصلها من',veg:'خضروات',herb:'أعشاب وزهور',fruit:'أشجار فاكهة',
+addall:'أضف الكل',with:'مع',shade:'شجرة ظل',about:'اسأل Claude عن هذا',thinking:'يفكر…',noask:'ميزة اسأل Claude تعمل عندما تُفتح الصفحة داخل Claude. غير متاحة في هذا العرض.',err:'لم يستطع Claude الرد الآن. حاول بعد قليل.',busy:'أسئلة كثيرة في وقت واحد. انتظر دقيقة وحاول مجدداً.',added:'أُضيف إلى خطتك:',removed:'أُزيل:',bedset:'ضُبط الحوض على',hold:'اضغط مطولاً على أي نبات لترى صورته.',nNow:'الآن',nGarden:'النباتات',nCal:'التقويم',nBed:'الحوض',nCare:'العناية',nAsk:'اسأل',illus:'الرسم',outside:'في التطبيق، زر اسأل يفتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك (ومنسوخة أيضاً لتلصقها).',outside2:'فُتح Claude في تبويب جديد مع سؤالك وتفاصيل حديقتك.',outside3:'منع المتصفح فتح التبويب. السؤال منسوخ: افتح claude.ai والصقه.',
+all:'الكل',world:'من حول العالم',from0:'أصله من',veg:'خضروات',herb:'أعشاب وزهور',fruit:'أشجار فاكهة',
 nowtxt:(n,z)=>n?`${n} نباتاً يمكن زراعتها الآن في ${z}. اضغط لإضافتها إلى خطتك.`:`القليل يُزرع الآن في ${z} لأنه الموسم الصعب. اعتنِ بما هو مزروع وجهّز الأحواض.`,
 none:'لا جديد هذا الشهر.',
 calp:z=>`لمنطقة ${z}. يبدأ كل صف من أشهر زراعة البذور، ويأتي الحصاد بعد مدة نضج النبات.`,
@@ -338,7 +245,7 @@ md:{d:'بذر مباشر',t:'صينية شتلات ثم نقل',c:'عُقلة أ
 days:'يوماً',yr:'سنوات حتى أول ثمر',bestin:'أفضل الأشهر هنا',notz:'لا يناسب هذه المنطقة.',
 season:{c:['الساحل: الموسم البارد هو موسم الزراعة','ازرع أغلب الخضار من أواخر سبتمبر إلى ديسمبر. من مايو تمنع الحرارة والرطوبة أغلب المحاصيل؛ استخدم شبك تظليل ٥٠٪ أو أرح الحوض.'],i:['الداخلية: فرق كبير بين الليل والنهار','ليالي الشتاء باردة بما يكفي للجزر والبصل والثوم. الصيف يتجاوز ٤٥ درجة، فأنهِ المحاصيل قبل أبريل وغطِّ التربة جيداً.'],h:['الجبل: عكس السهول','الصقيع ممكن من ديسمبر إلى فبراير، فازرع الخضار في الربيع والصيف. الشتاء وقت غرس الرمان والخوخ والمشمش والورد.'],d:['ظفار: الخريف يغيّر كل شيء','من يونيو إلى سبتمبر يبرّد الرذاذ والضباب صلالة. ازرع الخضار بعد الخريف من سبتمبر إلى يناير. النارجيل والموز والفافاي تنمو جيداً طوال السنة.']},
 types:{bed:'حوض أرضي',raised:'حوض مرتفع',terrace:'مدرّجات',pots:'أصص'},
-tips:[['شبك التظليل','شبك تظليل ٣٠–٥٠٪ فوق الحوض من أبريل إلى سبتمبر يحمي الأوراق من الحرق ويوفر الكثير من الماء.'],['اسقِ عند الفجر','الري بالتنقيط بمؤقت عند الفجر (وآخر العصر صيفاً) يفقد أقل بكثير من الري بالخرطوم وقت الظهر.'],['غذِّ الرمل','اخلط سماداً متحللاً أو كمبوست كل موسم. التربة الرملية تحفظ الماء والغذاء أفضل بكثير مع المادة العضوية.'],['انتبه للملوحة','ماء الآبار على الساحل قد يكون مالحاً. القشرة البيضاء على التربة تعني اغسلها بري عميق طويل، واختر محاصيل تتحمل مثل البامية والشمندر والنخيل.'],['غطِّ التربة','٥ سم من القش أو سعف النخيل اليابس أو نشارة الخشب تبرد الجذور وتقلل الري بنحو الثلث.'],['استفد من دور الفلج','إن كنت تتشارك ماء الفلج، اجعل المحاصيل الأكثر عطشاً قرب الساقية لتشرب أولاً.'],['لا تزرع الغاف البحري','الغاف البحري (المسكيت) القادم من الأمريكتين صار نباتاً غازياً ضاراً في عُمان ويزاحم الغاف المحلي. ازرع الغاف المحلي أو السدر بدلاً منه.']]}
+tips:[['شبك التظليل','شبك تظليل ٣٠–٥٠٪ فوق الحوض من أبريل إلى سبتمبر يحمي الأوراق من الحرق ويوفر الكثير من الماء.'],['اسقِ عند الفجر','الري بالتنقيط بمؤقت عند الفجر (وآخر العصر صيفاً) يفقد أقل بكثير من الري بالخرطوم وقت الظهر.'],['غذِّ الرمل','اخلط سماداً متحللاً أو كمبوست كل موسم. التربة الرملية تحفظ الماء والغذاء أفضل بكثير مع المادة العضوية.'],['انتبه للملوحة','ماء الآبار على الساحل قد يكون مالحاً. القشرة البيضاء على التربة تعني اغسلها بري عميق طويل، واختر محاصيل تتحمل مثل البامية والشمندر والنخيل.'],['غطِّ التربة','٥ سم من القش أو سعف النخيل اليابس أو نشارة الخشب تبرد الجذور وتوفر الماء.'],['استفد من دور الفلج','إن كنت تتشارك ماء الفلج، اجعل المحاصيل الأكثر عطشاً قرب الساقية لتشرب أولاً.'],['لا تزرع الغاف البحري','الغاف البحري (المسكيت) القادم من الأمريكتين صار نباتاً غازياً ضاراً في عُمان ويزاحم الغاف المحلي. ازرع الغاف المحلي أو السدر بدلاً منه.']]}
 };
 const Z=[
  {id:'c',en:'Muscat & Batinah coast',ar:'مسقط والباطنة',den:'Hot, humid summer. Also fits Musandam and Sur.',dar:'صيف حار ورطب. يناسب مسندم وصور أيضاً.',t:[25,26,29,35,40,41,38,36,36,35,30,27]},
@@ -363,7 +270,7 @@ const P=[
  {id:'cauliflower',c:'veg',en:'Cauliflower',ar:'قرنبيط',w:{c:[9,10],i:[9,10,11],h:[7,8],d:[10,11]},m:'t',days:100,pl:1,sp:45,row:60,dep:1,pot:20,wa:2,col:'#e6e1cf',ten:'Tie the outer leaves over the head when it appears to keep it white.',tar:'اربط الأوراق الخارجية فوق الرأس عند ظهوره ليبقى أبيض.'},
  {id:'spinach',c:'veg',en:'Spinach',ar:'سبانخ',w:{c:[10,11,12,1],i:[10,11,12,1],h:[3,4,9,10],d:[10,11,12,1]},m:'d',days:45,pl:2,sp:10,row:30,dep:1,pot:5,wa:2,col:'#2f7a3d',ten:'Pick outer leaves and it keeps growing. Cool weather only.',tar:'اقطف الأوراق الخارجية ويستمر بالنمو. للجو البارد فقط.'},
  {id:'zucchini',c:'veg',en:'Zucchini',ar:'كوسة',w:{c:[9,10,1,2],i:[9,10,2,3],h:[4,5,6],d:[9,10,11,1,2]},m:'d',days:50,pl:2,sp:60,row:90,dep:2.5,pot:30,wa:3,col:'#3f8a3a',ten:'If small fruit shrivel, pollinate by hand in the early morning with a male flower.',tar:'إن ذبلت الثمار الصغيرة، لقّحها يدوياً صباحاً بزهرة ذكرية.'},
- {id:'pumpkin',c:'veg',en:'Pumpkin',ar:'قرع / يقطين',w:{c:[9,1,2],i:[9,2],h:[4,5],d:[9,10,1]},m:'d',days:100,pl:1,sp:90,row:150,dep:2.5,pot:0,wa:2,col:'#e07b24',ten:'Gives the vine room to run over sand; it shades the ground for you.',tar:'اترك للنبتة مساحة لتمتد على الرمل؛ فهي تظلل الأرض.'},
+ {id:'pumpkin',c:'veg',en:'Pumpkin',ar:'قرع / يقطين',w:{c:[9,1,2],i:[9,2],h:[4,5],d:[9,10,1]},m:'d',days:100,pl:1,sp:90,row:150,dep:2.5,pot:0,wa:2,col:'#e07b24',ten:'Give the vine room to run over sand; it shades the ground for you.',tar:'اترك للنبتة مساحة لتمتد على الرمل؛ فهي تظلل الأرض.'},
  {id:'watermelon',c:'veg',en:'Watermelon',ar:'بطيخ',w:{c:[1,2,3],i:[2,3],h:[4,5,6],d:[1,2,3,10]},m:'d',days:85,pl:1,sp:90,row:180,dep:2.5,pot:0,wa:2,col:'#2e8b57',ten:'Sow late winter so fruit ripens in the first heat. Cut water a week before picking for sweeter fruit.',tar:'ازرعه آخر الشتاء لينضج مع أول الحر. قلل الماء قبل القطف بأسبوع ليحلو.'},
  {id:'melon',c:'veg',en:'Sweet melon',ar:'شمام',w:{c:[1,2,3],i:[2,3],h:[4,5,6],d:[1,2,3,10]},m:'d',days:80,pl:1,sp:60,row:150,dep:2.5,pot:0,wa:2,col:'#d9b04e',ten:'Ripe when it smells sweet and slips off the stem with a light push.',tar:'ينضج عندما تفوح رائحته وينفصل عن العنق بدفعة خفيفة.'},
  {id:'cowpea',c:'veg',en:'Cowpea (lubia)',ar:'لوبيا',w:{c:[2,3,4,8,9],i:[3,4,8],h:[4,5,6],d:[2,3,4,9,10]},m:'d',days:60,pl:2,sp:15,row:60,dep:3,pot:10,wa:2,col:'#8fae4a',ten:'Handles heat well. Climbing kinds need a 1.5 m support.',tar:'تتحمل الحر جيداً. الأنواع المتسلقة تحتاج دعامة بطول ١٫٥ م.'},
@@ -482,7 +389,8 @@ const P=[
 const GOOD=[['tomato','basil'],['tomato','marigold'],['tomato','onion'],['tomato','garlic'],['tomato','carrot'],['tomato','parsley'],['tomato','mint'],['cucumber','corn'],['cucumber','sunflower'],['cucumber','dill'],['cucumber','radish'],['cucumber','cowpea'],['cucumber','marigold'],['okra','cowpea'],['okra','pepper'],['okra','eggplant'],['okra','basil'],['eggplant','cowpea'],['eggplant','greenbean'],['eggplant','marigold'],['pepper','basil'],['pepper','onion'],['pepper','carrot'],['chili','basil'],['onion','carrot'],['onion','lettuce'],['onion','beet'],['onion','chard'],['garlic','carrot'],['garlic','beet'],['leek','carrot'],['carrot','radish'],['carrot','lettuce'],['carrot','rosemary'],['carrot','peas'],['lettuce','radish'],['lettuce','cucumber'],['cabbage','dill'],['cabbage','onion'],['cabbage','beet'],['cabbage','rosemary'],['cabbage','mint'],['cauliflower','dill'],['cauliflower','marigold'],['corn','cowpea'],['corn','greenbean'],['corn','pumpkin'],['corn','melon'],['corn','watermelon'],['zucchini','corn'],['zucchini','marigold'],['pumpkin','sunflower'],['greenbean','carrot'],['potato','greenbean'],['potato','marigold'],['potato','broadbean'],['spinach','peas'],['spinach','radish'],['coriander','spinach'],['molokhia','okra'],['sweetpotato','corn'],['lemongrass','pepper']];
 const BAD=[['onion','peas'],['onion','broadbean'],['onion','greenbean'],['onion','cowpea'],['garlic','peas'],['garlic','greenbean'],['garlic','broadbean'],['leek','greenbean'],['leek','peas'],['tomato','potato'],['tomato','corn'],['tomato','cabbage'],['tomato','cauliflower'],['potato','pumpkin'],['potato','cucumber'],['potato','sunflower'],['potato','zucchini'],['carrot','dill'],['cucumber','sweetpotato']];
 const ORG={ca:['Central America','أمريكا الوسطى'],mx:['Mexico','المكسيك'],sa:['South America','أمريكا الجنوبية'],in:['India','الهند'],sea:['Southeast Asia','جنوب شرق آسيا'],cn:['China','الصين'],af:['West Africa','غرب أفريقيا'],ea:['East Africa','شرق أفريقيا'],mg:['Madagascar','مدغشقر'],nz:['New Zealand','نيوزيلندا'],med:['Mediterranean','البحر المتوسط'],ir:['Iran & Central Asia','إيران وآسيا الوسطى'],us:['USA','الولايات المتحدة'],usmx:['USA & Mexico','أمريكا والمكسيك'],et:['Ethiopia & Yemen','إثيوبيا واليمن'],cas:['Central Asia','آسيا الوسطى'],arm:['Armenia & Middle East','أرمينيا والشرق الأوسط'],arb:['Arabian Peninsula','الجزيرة العربية'],au:['Australia','أستراليا'],car:['Caribbean','الكاريبي']};
-const PIC=/*PIC*/{"tomato": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ALycopersicum_philippinarum_Blanco1.43b-cropped.jpg"}, "cucumber": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACucumis_sativus_Blanco2.299-cropped.jpg"}, "okra": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AGombo_%C3%A0_fruit_long_Vilmorin-Andrieux_1883.png"}, "eggplant": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ASolanum_melongena_Blanco2.265-original.png"}, "pepper": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3AIllustration_Capsicum_annuum0.jpg"}, "chili": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACapsicum_minimum_Blanco1.47-cropped.jpg"}, "onion": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%28Plate_1469%29_%288246945071%29.jpg"}, "garlic": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AAil_blanc_Vilmorin-Andrieux_1904.png"}, "carrot": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ACarotte_jaune_longue_Vilmorin-Andrieux_1904.png"}, "radish": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ARadis_demi-long_rose_Vilmorin-Andrieux_1883.png"}, "lettuce": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ALaitue_batavia_fris%C3%A9e_allemande_Vilmorin-Andrieux_1904.png"}, "cabbage": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AChou_Express_Vilmorin-Andrieux_1904.png"}, "cauliflower": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AChou-fleur_Lenormand_Vilmorin-Andrieux_1883.png"}, "spinach": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3A%C3%89pinard_d%27Angleterre_Vilmorin-Andrieux_1883.png"}, "zucchini": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AColoquinte_plate_ray%C3%A9e_Vilmorin-Andrieux_1883.png"}, "pumpkin": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APotiron_gris_de_Boulogne_Vilmorin-Andrieux_1883.png"}, "watermelon": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APast%C3%A8que_%C3%A0_graine_rouge_Vilmorin-Andrieux_1883.png"}, "melon": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AMelon_cantaloup_sucrin_Vilmorin-Andrieux_1883.png"}, "cowpea": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AVigna_unguiculata_Blanco2.285.png"}, "corn": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AZea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg"}, "sweetpotato": {"en": "Seikei Zusetsu, 1804", "ar": "سيكي زوسيتسو، 1804", "u": "https://commons.wikimedia.org/wiki/File%3ALeiden_University_Library_-_Seikei_Zusetsu_vol._20%2C_page_013_-_%E6%9C%A8%E8%8F%AB%E8%97%B7_-_Ipomoea_batatas_%28L.%29%2C_Lam._-_Coix_lacryma-jobi_L.%2C_1804.jpg"}, "potato": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3A234_Solanum_tuberosum_L.jpg"}, "coriander": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACoriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"}, "mint": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AMentha_viridis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-096.jpg"}, "rocket": {"en": "Sturm, Deutschlands Flora", "ar": "شتورم، نباتات ألمانيا", "u": "https://commons.wikimedia.org/wiki/File%3AErucastrumsp_and_Eruca_sp_Sturm06035.jpg"}, "parsley": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3APetroselinum_crispum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-103.jpg"}, "basil": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_Blanco2.407-cropped.jpg"}, "dill": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._378%29_%287982399001%29.jpg"}, "fenugreek": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_155%29_%288231742921%29.jpg"}, "marigold": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3AThe_Botanical_magazine%2C_or%2C_Flower-garden_displayed_%28Plate_150%29_%288559476527%29.jpg"}, "lime": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Citrus_x_limon_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-041.jpg"}, "date": {"en": "Pomona Italiana (Gallesio)", "ar": "بومونا الإيطالية (غاليسيو)", "u": "https://commons.wikimedia.org/wiki/File%3AIllustration_from_Pomona_Italiana_Giorgio_Gallesio_by_rawpixel00042.jpg"}, "mango": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine._Mango.jpg"}, "banana": {"en": "Pierre-Joseph Redouté", "ar": "بيير جوزيف ريدوتيه", "u": "https://commons.wikimedia.org/wiki/File%3ABanana_Pierre-Joseph_Redout%C3%A9.jpg"}, "papaya": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACarica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg"}, "moringa": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Moringa_oleifera_Blanco1.125-cropped.jpg"}, "pomegranate": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Punica_granatum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-116.jpg"}, "fig": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Ficus_carica0_clean.jpg"}, "grape": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Vitis_vinifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-145.jpg"}, "peach": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Prunus_persica_clean_no_descr.jpg"}, "rose": {"en": "Pierre-Joseph Redouté", "ar": "بيير جوزيف ريدوتيه", "u": "https://commons.wikimedia.org/wiki/File%3AHenry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Damascena%2C_subalba_-_1965.291_-_Cleveland_Museum_of_Art.jpg"}, "beet": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Betterave_rouge_plate_de_Bassano_Vilmorin-Andrieux_1904.png"}, "leek": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APoireau_perp%C3%A9tuel_Vilmorin.jpg"}, "peas": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APois_L%C3%A9opold_II_Vilmorin-Andrieux_1883.png"}, "broadbean": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Vicia_faba0.jpg"}, "greenbean": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Haricot_Princesse_%C3%A0_rames_Vilmorin-Andrieux_1904.png"}, "chard": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APoir%C3%A9e_blonde_%C3%A0_carde_blanche_Vilmorin-Andrieux_1883.png"}, "molokhia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Corchorus_olitorius.jpg"}, "bottlegourd": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Courge_massue_Vilmorin-Andrieux_1883.png"}, "rosemary": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-258.jpg"}, "guava": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3APsidium_guajava_Blanco1.48-cropped.jpg"}, "coconut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg"}, "orange": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-042.jpg"}, "mulberry": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Morus_alba_Blanco1.206-cropped.jpg"}, "olive": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_109%29_%288232783218%29.jpg"}, "walnut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-081.jpg"}, "almond": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_94%29_%288231713901%29.jpg"}, "sidr": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Palestine_Thorn_%28Ziziphus_spina-christi%29_%E2%80%94_Illustration_from_the_book_%E2%80%9CA_Pictorial_Commentary_on_the_Gospel_According_to_Mark%E2%80%9D_%281881%29_by_Edwin_W._Rice..jpg"}, "ghaf": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Prosopis_cineraria_Bra25.png"}, "malabar": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ABasella_rubra_Blanco1.74.png"}, "yardlong": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AVigna_unguiculata_Blanco2.285.png"}, "bittergourd": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_Blanco2.357-cropped.jpg"}, "luffa": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ALuffa_aegyptiaca_Blanco2.334-cropped.jpg"}, "roselle": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_%28Pl._31%29_%286005394928%29.jpg"}, "kangkong": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Ipomoea_aquatica_Blanco1.149-cropped.jpg"}, "nzspinach": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:T%C3%A9tragone_cornue_Vilmorin-Andrieux_1883.png"}, "jicama": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3APachyrhizus_erosus_Blanco2.249.png"}, "cassava": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Manihot_esculenta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-090.jpg"}, "taro": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3ABasilius_Besler002.jpg"}, "pigeonpea": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACajanus_cajan_Blanco1.167-cropped.jpg"}, "tulsi": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AOcimum_sp_Blanco2.257-cropped.jpg"}, "curryleaf": {"en": "Roxburgh, Plants of the Coast of Coromandel", "ar": "روكسبرغ، نباتات ساحل كوروماندل", "u": "https://commons.wikimedia.org/wiki/File:Murraya_koenigii_Roxburgh_1798_2-112.jpg"}, "frangipani": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine%2C_Plate_279_%28Volume_8%2C_1794%29.png"}, "vinca": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File%3AMadagascar_periwinkle_%28Curtis%29.jpg"}, "zinnia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine%2C_Plate_149_%28Volume_5%2C_1792%29.png"}, "dragonfruit": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Cactaceae_Vol_II%2C_plate_XXXII_filtered.jpg"}, "sapodilla": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Manilkara_zapota_Blanco1.85-cropped.jpg"}, "sugarapple": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Annona_squamosa_Blanco1.192-cropped.jpg"}, "tamarind": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_131%29_%288232794358%29.jpg"}, "jujube": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AZizyphus_jujuba_Blanco1.59-cropped.jpg"}, "jamun": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Syzygium_cumini_Blanco1.174-cropped.jpg"}, "pricklypear": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._355%29_%287982391636%29.jpg"}, "carob": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._455%29_%287982436064%29.jpg"}, "sunchoke": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ATopinambour_Vilmorin-Andrieux_1883.png"}, "jalapeno": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACapsicum_annuum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-027.jpg"}, "chayote": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%28Pl._328%29_%287795694446%29.jpg"}, "peanut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg"}, "sesame": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Sesamum_indicum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-129.jpg"}, "sorghum": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Holcus_saccharatus_Blanco2.436-cropped.jpg"}, "sugarcane": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_169%29_%288232812838%29.jpg"}, "epazote": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Dysphania_ambrosioides_Blanco1.69-cropped.jpg"}, "aloe": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Plantarum_historia_succulentarum_%3D_%28Plate_15%29_BHL280708.jpg"}, "blanketflower": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%28Plate_3368%29_%288203289490%29.jpg"}, "tithonia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Tithonia_diversifolia_%28Hemsley%29.jpg"}, "avocado": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%2810559083164%29.jpg"}, "pecan": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:NAS-032_Carya_illinoinensis.png"}, "coffee": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_106%29_%288231719251%29.jpg"}, "starfruit": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Averrhoa_carambola_Blanco1.139-cropped.jpg"}, "acerola": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_%28No._813%29_%288470988008%29.jpg"}, "apple": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_35%29_BHL303632.jpg"}, "pear": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Pyrus_communis0.jpg"}}/*END*/;
+const PIC=/*PIC*/{"tomato": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ALycopersicum_philippinarum_Blanco1.43b-cropped.jpg"}, "cucumber": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACucumis_sativus_Blanco2.299-cropped.jpg"}, "okra": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AGombo_%C3%A0_fruit_long_Vilmorin-Andrieux_1883.png"}, "eggplant": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ASolanum_melongena_Blanco2.265-original.png"}, "pepper": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3AIllustration_Capsicum_annuum0.jpg"}, "chili": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACapsicum_minimum_Blanco1.47-cropped.jpg"}, "onion": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Allium_schoenoprasum_and_Allium_cepa0_clean.jpg"}, "garlic": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AAil_blanc_Vilmorin-Andrieux_1904.png"}, "carrot": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ACarotte_jaune_longue_Vilmorin-Andrieux_1904.png"}, "radish": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ARadis_demi-long_rose_Vilmorin-Andrieux_1883.png"}, "lettuce": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ALaitue_batavia_fris%C3%A9e_allemande_Vilmorin-Andrieux_1904.png"}, "cabbage": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AChou_Express_Vilmorin-Andrieux_1904.png"}, "cauliflower": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AChou-fleur_Lenormand_Vilmorin-Andrieux_1883.png"}, "spinach": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3A%C3%89pinard_d%27Angleterre_Vilmorin-Andrieux_1883.png"}, "pumpkin": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APotiron_gris_de_Boulogne_Vilmorin-Andrieux_1883.png"}, "watermelon": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APast%C3%A8que_%C3%A0_graine_rouge_Vilmorin-Andrieux_1883.png"}, "melon": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3AMelon_cantaloup_sucrin_Vilmorin-Andrieux_1883.png"}, "cowpea": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AVigna_unguiculata_Blanco2.285.png"}, "corn": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AZea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg"}, "sweetpotato": {"en": "Seikei Zusetsu, 1804", "ar": "سيكي زوسيتسو، 1804", "u": "https://commons.wikimedia.org/wiki/File%3ALeiden_University_Library_-_Seikei_Zusetsu_vol._20%2C_page_013_-_%E6%9C%A8%E8%8F%AB%E8%97%B7_-_Ipomoea_batatas_%28L.%29%2C_Lam._-_Coix_lacryma-jobi_L.%2C_1804.jpg"}, "potato": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3A234_Solanum_tuberosum_L.jpg"}, "coriander": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACoriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"}, "mint": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AMentha_viridis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-096.jpg"}, "rocket": {"en": "Sturm, Deutschlands Flora", "ar": "شتورم، نباتات ألمانيا", "u": "https://commons.wikimedia.org/wiki/File%3AErucastrumsp_and_Eruca_sp_Sturm06035.jpg"}, "parsley": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3APetroselinum_crispum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-103.jpg"}, "basil": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_Blanco2.407-cropped.jpg"}, "dill": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._378%29_%287982399001%29.jpg"}, "fenugreek": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_155%29_%288231742921%29.jpg"}, "marigold": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3AThe_Botanical_magazine%2C_or%2C_Flower-garden_displayed_%28Plate_150%29_%288559476527%29.jpg"}, "lime": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Citrus_x_limon_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-041.jpg"}, "date": {"en": "Pomona Italiana (Gallesio)", "ar": "بومونا الإيطالية (غاليسيو)", "u": "https://commons.wikimedia.org/wiki/File%3AIllustration_from_Pomona_Italiana_Giorgio_Gallesio_by_rawpixel00042.jpg"}, "mango": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine._Mango.jpg"}, "banana": {"en": "Pierre-Joseph Redouté", "ar": "بيير جوزيف ريدوتيه", "u": "https://commons.wikimedia.org/wiki/File%3ABanana_Pierre-Joseph_Redout%C3%A9.jpg"}, "papaya": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACarica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg"}, "moringa": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Moringa_oleifera_Blanco1.125-cropped.jpg"}, "pomegranate": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Punica_granatum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-116.jpg"}, "fig": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Ficus_carica0_clean.jpg"}, "grape": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Vitis_vinifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-145.jpg"}, "peach": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Prunus_persica_clean_no_descr.jpg"}, "rose": {"en": "Pierre-Joseph Redouté", "ar": "بيير جوزيف ريدوتيه", "u": "https://commons.wikimedia.org/wiki/File%3AHenry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Damascena%2C_subalba_-_1965.291_-_Cleveland_Museum_of_Art.jpg"}, "beet": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Betterave_rouge_plate_de_Bassano_Vilmorin-Andrieux_1904.png"}, "leek": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APoireau_perp%C3%A9tuel_Vilmorin.jpg"}, "peas": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APois_L%C3%A9opold_II_Vilmorin-Andrieux_1883.png"}, "broadbean": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Vicia_faba0.jpg"}, "greenbean": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Haricot_Princesse_%C3%A0_rames_Vilmorin-Andrieux_1904.png"}, "chard": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3APoir%C3%A9e_blonde_%C3%A0_carde_blanche_Vilmorin-Andrieux_1883.png"}, "molokhia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Corchorus_olitorius.jpg"}, "bottlegourd": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:Courge_massue_Vilmorin-Andrieux_1883.png"}, "rosemary": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-258.jpg"}, "guava": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3APsidium_guajava_Blanco1.48-cropped.jpg"}, "coconut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg"}, "orange": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-042.jpg"}, "mulberry": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Morus_alba_Blanco1.206-cropped.jpg"}, "olive": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_109%29_%288232783218%29.jpg"}, "walnut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-081.jpg"}, "almond": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_94%29_%288231713901%29.jpg"}, "sidr": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Palestine_Thorn_%28Ziziphus_spina-christi%29_%E2%80%94_Illustration_from_the_book_%E2%80%9CA_Pictorial_Commentary_on_the_Gospel_According_to_Mark%E2%80%9D_%281881%29_by_Edwin_W._Rice..jpg"}, "ghaf": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Prosopis_cineraria_Bra25.png"}, "malabar": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ABasella_rubra_Blanco1.74.png"}, "yardlong": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AVigna_unguiculata_Blanco2.285.png"}, "bittergourd": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_Blanco2.357-cropped.jpg"}, "luffa": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ALuffa_aegyptiaca_Blanco2.334-cropped.jpg"}, "roselle": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_%28Pl._31%29_%286005394928%29.jpg"}, "kangkong": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Ipomoea_aquatica_Blanco1.149-cropped.jpg"}, "nzspinach": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File:T%C3%A9tragone_cornue_Vilmorin-Andrieux_1883.png"}, "jicama": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3APachyrhizus_erosus_Blanco2.249.png"}, "cassava": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Manihot_esculenta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-090.jpg"}, "taro": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File%3ABasilius_Besler002.jpg"}, "pigeonpea": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3ACajanus_cajan_Blanco1.167-cropped.jpg"}, "tulsi": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AOcimum_sp_Blanco2.257-cropped.jpg"}, "curryleaf": {"en": "Roxburgh, Plants of the Coast of Coromandel", "ar": "روكسبرغ، نباتات ساحل كوروماندل", "u": "https://commons.wikimedia.org/wiki/File:Murraya_koenigii_Roxburgh_1798_2-112.jpg"}, "frangipani": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine%2C_Plate_279_%28Volume_8%2C_1794%29.png"}, "vinca": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File%3AMadagascar_periwinkle_%28Curtis%29.jpg"}, "zinnia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine%2C_Plate_149_%28Volume_5%2C_1792%29.png"}, "dragonfruit": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:The_Cactaceae_Vol_II%2C_plate_XXXII_filtered.jpg"}, "sapodilla": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Manilkara_zapota_Blanco1.85-cropped.jpg"}, "sugarapple": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Annona_squamosa_Blanco1.192-cropped.jpg"}, "tamarind": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_131%29_%288232794358%29.jpg"}, "jujube": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File%3AZizyphus_jujuba_Blanco1.59-cropped.jpg"}, "jamun": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Syzygium_cumini_Blanco1.174-cropped.jpg"}, "pricklypear": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._355%29_%287982391636%29.jpg"}, "carob": {"en": "Thomé, Flora von Deutschland, 1885", "ar": "توميه، نباتات ألمانيا، 1885", "u": "https://commons.wikimedia.org/wiki/File%3AProf._Dr._Thom%C3%A9%27s_Flora_von_Deutschland%2C_%C3%96sterreich_und_der_Schweiz%2C_in_Wort_und_Bild%2C_f%C3%BCr_Schule_und_Haus%3B_mit_..._Tafeln_..._von_Walter_M%C3%BCller_%28Pl._455%29_%287982436064%29.jpg"}, "sunchoke": {"en": "Vilmorin-Andrieux, Les plantes potagères", "ar": "فيلموران، نباتات الخضار", "u": "https://commons.wikimedia.org/wiki/File%3ATopinambour_Vilmorin-Andrieux_1883.png"}, "jalapeno": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3ACapsicum_annuum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-027.jpg"}, "chayote": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%28Pl._328%29_%287795694446%29.jpg"}, "peanut": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg"}, "sesame": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File:Sesamum_indicum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-129.jpg"}, "sorghum": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Holcus_saccharatus_Blanco2.436-cropped.jpg"}, "sugarcane": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_169%29_%288232812838%29.jpg"}, "epazote": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Dysphania_ambrosioides_Blanco1.69-cropped.jpg"}, "aloe": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Plantarum_historia_succulentarum_%3D_%28Plate_15%29_BHL280708.jpg"}, "blanketflower": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File%3ACurtis%27s_botanical_magazine_%28Plate_3368%29_%288203289490%29.jpg"}, "tithonia": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Tithonia_diversifolia_%28Hemsley%29.jpg"}, "avocado": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Flore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%2810559083164%29.jpg"}, "pecan": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:NAS-032_Carya_illinoinensis.png"}, "coffee": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_106%29_%288231719251%29.jpg"}, "starfruit": {"en": "Blanco, Flora de Filipinas, 1880s", "ar": "بلانكو، نباتات الفلبين، ثمانينيات القرن 19", "u": "https://commons.wikimedia.org/wiki/File:Averrhoa_carambola_Blanco1.139-cropped.jpg"}, "acerola": {"en": "Curtis's Botanical Magazine", "ar": "مجلة كيرتس النباتية", "u": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_%28No._813%29_%288470988008%29.jpg"}, "apple": {"en": "Köhler's Medizinal-Pflanzen, 1887", "ar": "كتاب كولر للنباتات الطبية، 1887", "u": "https://commons.wikimedia.org/wiki/File%3AK%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_35%29_BHL303632.jpg"}, "pear": {"en": "Old botanical illustration", "ar": "رسم نباتي قديم", "u": "https://commons.wikimedia.org/wiki/File:Illustration_Pyrus_communis0.jpg"}}/*END*/;
+const MAP={"ja":[338.9,217.8],"W":468,"H":609,"om":"M261 82.1L262.8 82.3L263.8 84L266 84.4L265.8 86L264.2 86.8L262.8 87.2L262.2 87.8L260.6 88.9L259.6 89.3L258.8 89L258.2 88.7L258 88.1L258.2 86.7L259.6 86L260.2 85.3L259.6 84.3L259.6 83.3L261 82.1ZM261.2 87L262.4 86.7L262.6 85.7L261.8 85.1L261 85.5L261.2 87ZM250.7 38.4L251.1 37.8L251.5 35.6L255.4 30L256.6 27.2L258.2 26.2L258.2 27.3L258.8 28.3L258.4 29.6L259.4 29L260.8 29L261.4 28.3L262.2 28.7L262.8 29.3L263 30.4L263.4 29.7L264.2 30L264.8 30L266.4 28.9L267.1 28.8L268.7 29.2L269.3 28.7L269.1 28L268.5 27.6L267.1 27.3L266.4 27.4L265.6 28L265 28.6L264.4 29L263.8 28L264.2 25.5L264.2 24.6L265.8 25.8L266.9 25.2L266 24.2L265.2 23.6L264.4 23.4L265 22.8L265.6 22.6L266.4 21.8L266.7 21.1L266.7 19.7L266.9 18.8L267.9 20.4L268.9 19.9L269.5 20.1L269.3 20.9L270.1 20.9L270.7 21.5L272.3 22.1L273.1 22.2L273.5 21.2L274.5 20.4L275.1 22L274.9 22.6L274.1 22.7L272.7 22.6L271.9 22.9L270.1 24.3L269.3 24.9L268.9 25.9L270.1 27.1L271.5 27.8L272.5 27.1L273.1 27L273.7 27.8L272.7 29.7L271.9 28.8L270.7 28.8L270.9 29.7L270.7 30.4L271.3 31.1L272.3 31.6L272.9 32.2L273.3 33.2L272.7 33.2L271.5 32.8L270.3 32.8L269.5 32.5L269.1 31.8L269.1 30.8L267.9 31.4L267.7 30.5L268.5 30L267.1 29.8L265.6 30.5L264.8 31.6L265.2 32.4L265 33L264.8 33.8L265 34.5L265.2 35.3L265.8 34.1L266.2 33.4L266.9 33.2L267.3 34.3L267.1 35.1L266.9 35.7L267.9 36.1L272.9 36L272.5 36.9L271.7 37.6L269.9 38.6L268.3 39.2L267.7 39.7L267.9 40.7L269.3 39.9L270.1 40.6L270.1 41.7L268.9 42.5L269.1 43.1L269.9 44.2L270.7 44.9L271.9 45.2L271.1 46.5L270.3 46L269.3 45.8L268.5 45.9L267.9 46.5L268.9 47.9L268.5 49.2L267.5 50.4L266.9 51.8L266.9 53.6L265.6 54.6L264.8 56.2L264.2 57L263.4 57.5L263.4 56.2L262.6 57.5L261.8 59.5L261.4 61.7L261.8 63.6L262 64.3L259.8 65L258.8 65.1L258 64.9L257 63.3L255.2 62.7L254.6 61.8L254.3 59L254.3 58L255 57.4L255.8 56.9L256.2 56.1L255.8 55.3L254.6 53.7L254.3 52.7L254.6 51.8L255.6 50.2L256 49.4L256.2 44.1L256.6 42.2L256.8 41.1L256.4 39.9L255.6 37.6L252.1 38.3L250.7 38.4ZM267.9 103.3L269.3 108.2L272.7 115.5L273.3 116.1L273.7 117.5L274.1 120L280.8 132.2L282 133.7L285.2 136.5L291.5 143.8L292.7 145.8L293.1 146.9L293.7 148.6L299.1 155.1L305.8 160.7L311 164.8L312.8 165.9L320.7 169L331 171.6L335.4 173.5L338.6 174.5L340.9 174.9L342.3 175.1L346.1 174.8L347.1 175.1L348.7 177.2L349.3 177.6L350.5 178L352.2 178.7L353.6 178.9L360.8 178.5L363.4 178.7L365.9 179.2L369.3 180.6L370.3 180.8L371.3 181.2L373.3 183.4L374.3 184.1L376.4 184.8L378.8 185.1L381.6 185L383.8 184.6L385 184.1L385.6 183.7L386 182.6L387.4 182.9L389.9 183L391.3 183.2L392.3 183.8L392.9 184.5L393.9 186.9L394.5 187.4L395.3 188L396.3 188.1L397.3 188.9L398.1 189.8L398.9 189L399.1 189.8L399.9 189.4L400.6 189.8L402.6 191.3L403 192.3L402.8 193.2L403.2 194L403.8 196.7L404.4 197.8L407.8 200.9L409.8 201.8L410.6 202.9L411.4 205.4L412 206.5L413.7 208.1L414.7 209.3L415.1 212.8L418.7 216.4L419.1 218.7L419.7 219.4L421.3 220.6L424.1 222.4L426.2 223.8L427.6 225.4L428.6 227.3L430.6 232.4L430.8 233.3L431.2 234.4L432.2 235.2L434.2 236.3L436.4 239.9L436.8 240.8L437.5 241.7L439.9 243.9L441.7 244.9L442.9 246L444.1 246.7L444.5 247.7L443.7 247.7L443.5 248.3L444.5 248.8L445.3 248.7L449.6 247.2L451.2 247.8L453.4 249.5L454.6 249.4L455.2 250.4L455.2 251.1L455.6 251.9L456.6 252.4L456.8 251.4L456 250.5L456.2 249.7L456.8 249.7L458 249.5L459.4 249.9L460.6 251.4L461.5 253.5L461.9 255.3L460.6 265.1L460 267.8L458.8 270.1L455.6 274.6L454 276.1L453 277.1L452.6 278.1L452.6 279.5L451.4 282.3L451.2 285.3L450.6 286.5L448.3 287.4L447.7 288.4L446.9 290.7L442.5 296.6L440.7 302L439.7 304.5L434.4 312.8L434 314.8L433.4 315.8L425.4 319.2L423.7 320.2L417.5 325.4L410 333.4L407.6 337L407.2 337.6L406.4 338.1L405.4 339.3L403.8 342.5L403.6 343.1L403.4 345.3L403 346.4L399.7 349L399.9 350.2L398.9 351.1L396.5 352.3L396.3 353.5L395.7 353.9L395.5 354.6L395.9 355.7L396.9 356.4L397.7 356L398.7 355.2L399.3 354.8L399.3 356L398.7 356.8L397.7 357.5L396.7 357.8L396.1 357.2L395.5 358L395.1 359.6L394.7 360.6L392.9 361.7L391.7 363.4L391.1 364.9L390.7 366.5L390.5 368.2L389.1 371L388.2 373.1L388.2 374L387.6 376.6L387 377.1L386.4 377.4L385.6 377.8L385 378.2L384.6 379.8L383.4 380.5L381.8 380.4L380.4 379.9L379.4 379.4L378.6 379.1L376.8 379L376.1 379.2L374.7 379.7L373.9 379.9L374.3 379.1L372.1 378.4L371.1 378.2L369.9 377.7L369.7 376.6L370.5 374L370.5 374.8L370.7 375.6L371.7 376.6L371.9 375.4L371.3 372.7L371.9 371.4L372.5 370.3L373.1 368.6L373.3 366.7L372.7 365.4L371.7 365L370.1 365.2L368.3 365.7L366.7 366.8L364.3 367.4L363.6 368L363.2 368.6L362.2 371.3L362.2 372L362.6 372.6L362.2 373.6L360.2 374.2L359.2 374.8L358.2 375.5L356.8 376.8L356 378L356 378.8L356.8 380.3L356.6 382.1L355.6 382.9L353.2 384L352.2 384.6L351.1 385.4L350.3 386.4L350.1 387.4L349.7 388.1L349.1 388.9L348.5 389.9L348.5 391.4L349.7 393.8L349.9 395.3L349.1 397.4L348.1 400.8L348.1 401.6L348.1 403.4L346.7 406.6L345.9 409.9L345.1 411.4L341.7 416.7L341.1 418.3L341.3 420.1L341.7 420.8L342.3 421.3L342.7 422L342.9 422.9L342.9 424.7L342.7 425.5L342.5 426.3L342.1 427.8L341.9 429L342.3 430.3L345.1 434.7L345.5 435.7L345.9 437.5L345.9 439.1L345.5 440.5L344.7 443.3L344.5 444.5L344.5 446L345.7 449L346.1 449.9L347.5 451.6L347.9 452.6L347.5 455.1L347.3 456.3L349.5 460.3L349.5 461.1L348.1 462.5L347.3 463.2L344.7 463.6L344.1 464.3L343.5 464.8L342.9 465.2L330.6 464.8L327.3 465.3L314 467.4L307.2 469.4L297.7 473.4L294.1 476.1L291.7 477.3L290.4 478.3L289.8 479.6L283.4 486.3L282.4 488.4L282.2 491.3L282.6 493.3L282.6 494L282.4 494.7L281.6 495.8L281.2 496.8L280.8 498L280.6 498.7L280.6 501.2L280.2 503.7L277.1 510.6L277.9 511.8L277.9 513L277.1 514.3L275.9 515.2L273.5 516.2L272.3 516.9L270.7 520L269.5 520.6L266.4 523.8L266.4 525.6L257 524.6L256 524.8L254.1 525.6L252.9 525.8L248.3 525.4L247.1 525.6L243.5 527.1L241.4 527.6L227.1 528.2L221.5 529.8L220.1 529.9L219.3 530.6L217.9 530.8L215.8 531.3L214.6 532.5L213.8 534.9L213.2 535.8L212.4 536.8L212.2 537.4L211.4 539.8L210.4 541.1L205.1 545.6L203.5 548.5L203.3 549.7L203.1 551L203.3 552.7L203.9 553.5L205.8 554.6L207 555.7L207.4 557L207.4 559.7L207 560.9L204.7 564.1L204.3 565.4L204.5 566.2L205.3 566.7L204.9 567.9L203.3 569.1L202.7 569.4L202.1 570.4L201.9 571.4L201.3 572.3L201.1 573.3L199.3 573.8L198.5 574.3L197.9 575.6L197.5 576.5L196.7 576.8L194.5 579.5L192 581.3L191 580.4L189.8 581.7L189 582.1L188.2 582.3L187.4 582.6L186.6 582.7L185.8 582.5L185 583.6L184 583.9L181.6 584.2L179.7 584.9L178.7 584.9L178.1 584.2L176.5 584.4L173.9 583.3L173.1 582.6L172.9 581.6L172.3 580.8L169.9 580.4L168.2 579.8L167 579.8L165.8 580L165 580.1L163.2 579.7L162.4 579.7L160.6 580.4L157.8 579.7L156.3 579.6L155.1 580.5L154.1 580.1L143.6 581.3L139.2 581.3L138.2 581.6L135.8 582.8L135.2 583.3L135 583.9L135.2 584.8L135 585.8L134.2 586.5L133.4 587.5L131.9 587.8L129.3 587.9L126.1 588.6L124.9 588.7L123.9 589.1L122.9 589.7L121.7 590.2L120.7 589.9L119.6 590.6L118.2 591.9L116.8 593.2L116.4 594.3L115.8 595L114.8 595.6L113 596.5L111 597L102.1 597.2L97.5 597.9L88.2 601L83.5 603.4L79.9 595.3L76.5 587.2L73.1 579.1L69.4 571L67.2 565.9L66.8 565.1L65.8 564.8L63.6 564.6L62.8 564.1L63.4 564L61.6 559.7L59.1 554L56.7 548.1L54.3 542.3L51.9 536.5L49.5 530.8L47.2 525L44.8 519.1L42.4 513.3L40 507.6L37.6 501.8L35.2 496L32.7 490.2L30.3 484.4L27.9 478.6L25.7 472.8L23.3 467L21.6 463.2L21.2 462.3L27.5 460L37 456.6L46.6 453.2L56.1 449.8L65.8 446.4L75.3 442.9L85 439.5L94.6 436L104.1 432.7L113.8 429.2L123.3 425.8L133 422.4L142.4 419L152.1 415.6L161.6 412.1L171.3 408.7L180.7 405.2L189.2 402.3L191 396.5L191.4 395.3L192.4 392L194.1 386.7L196.1 380L198.7 372L201.3 363.1L204.3 353.6L207.4 343.7L209.8 336.1L210.4 333.9L213.4 324.3L216.2 315.4L218.7 307.5L220.7 300.7L222.3 295.5L223.5 292.2L223.7 291L224.1 290L226.1 283.3L226.1 281.8L225.5 280.6L222.5 275.7L218.1 268.2L213.6 260.7L209 253.2L204.5 245.7L200.9 239.8L201.5 231.1L201.1 222.3L201.3 220.5L203.1 214.8L208.4 205.4L209.6 201.8L210.8 195.8L211.4 193.8L212.6 192.3L214.6 190L215.4 188.8L217.2 181.4L217.9 180.4L220.3 176.6L220.7 175.8L220.5 171.2L220.3 169.5L219.3 168.2L217.2 167L216.2 166.1L215.8 165.1L216 164.2L218.5 163.8L220.9 162.9L221.9 162.3L223.5 161.4L225.1 160.8L226.7 160.5L228.5 160.6L230.4 160.9L231.2 160.9L232.2 160.5L233.2 160.4L234.6 161.5L235.6 161.6L242.3 158.9L245.7 158L246.3 157.1L244.3 153.5L243.7 150.9L242.7 148.7L241 148.1L237.8 149.3L237 149.2L233.4 148.5L232.8 147.3L233.2 146.2L235.4 142.4L235.6 141.5L235.8 138.7L235.4 137.6L234.2 136.9L233.6 135.5L233.8 132.3L233.2 129.8L233 128.4L233.6 127.6L234.4 126.8L234.8 124.8L236.2 123.4L236 122.3L235.2 120.4L235 119.7L234.8 118.6L235.2 116.4L235.2 115.3L234.6 110.7L235.2 108.8L237 106.8L238.4 105.3L240.6 103.9L242.9 103.3L245.1 103.6L246.7 104.6L247.5 106.4L247.9 109.1L248.1 110.3L246.7 109.4L245.3 108.8L244.3 109.1L244.1 109.9L244.5 110.8L246.5 112.6L248.3 116.8L249.9 118.1L250.7 118.2L251.9 118.2L253.1 117.9L253.5 117.3L253.9 116.2L255.2 114.8L256 112.5L257 112.1L259 111.9L260 111.4L261.8 109.7L263.8 108.3L264 107.3L264.2 106.2L264.4 104.2L264.8 103.6L267.9 103.3ZM237.2 552.5L237 551.9L238 551.1L238.8 550.8L239.8 551.5L239.4 552.2L237.8 552.2L237.2 552.5ZM249.5 548.4L249.7 549.2L250.3 550L250.9 550.6L251.7 550.8L250.1 552L249.1 552.4L248.3 552.5L245.7 552.4L244.9 552.1L244.5 550.8L245.9 549.9L248.1 549.1L249.5 548.4ZM409.2 364.4L409.4 365.7L409.6 366.7L411.4 369.9L411.8 370.8L411.6 371.5L409 373.5L406.8 374.8L405.8 375.8L404.4 377.8L403.8 379.2L403.2 382.1L402.6 383.2L402.6 383.8L402.8 384.8L400.6 387.1L399.5 388.5L399.1 389.1L398.5 389.2L397.9 389.3L397.1 389.5L396.7 390.5L396.3 391.3L395.7 391.8L394.7 391.3L394.3 388.9L394.1 387L394.3 386L394.1 385.4L394.5 380.6L394.9 379.9L395.5 379L396.7 378L397.3 377.7L397.5 376.5L398.7 375.8L399.5 375.8L400.6 375.6L401.6 374.9L402 374.2L402.4 373.2L402.8 370.8L403 369.7L403.6 368.8L406.2 365.2L407.2 363L408 361.1L408.4 360.4L409.2 360.2L410 361.1L409.8 362.2L409.4 363.3L409.2 364.4Z","nb":"M83 603L55 614L48 619L41 624L36 632L32 645L35 656L35 663L27 667L20 670L13 674L8 676L5 679L0 682L-15 688L-33 694L-60 700L-70 475L-50 472L-36 471L-19 468L-5 466L8 464L21 462L24 468L26 474L29 480L31 486L34 492L36 498L39 504L41 510L43 516L46 522L49 528L51 534L53 540L56 546L58 552L61 558L63 564L67 566L70 572L73 579L77 587L80 595L83 603ZM263 63L267 68L267 101L266 104L264 106L261 110L258 112L255 114L252 117L247 114L245 111L248 108L247 105L242 104L239 105L237 107L235 110L235 115L236 121L235 124L234 127L234 133L235 137L236 141L233 148L243 149L245 153L246 156L240 160L234 161L230 161L221 163L217 166L220 169L220 173L219 179L217 184L214 191L210 199L206 211L202 220L201 227L201 231L201 240L197 245L192 244L186 243L180 243L171 241L161 240L150 239L138 237L125 235L113 234L101 232L89 231L79 229L70 228L64 227L60 227L54 226L51 223L48 219L45 215L42 211L39 207L36 203L33 199L29 195L26 191L23 187L20 184L17 180L14 176L11 172L8 168L5 164L2 160L0 157L-2 154L-2 147L0 142L4 147L8 146L11 158L14 161L17 163L29 164L36 162L51 155L59 153L80 153L97 156L123 158L129 157L143 152L152 147L157 145L160 141L162 134L164 130L167 128L170 125L171 119L176 113L196 100L207 88L208 84L215 78L220 72L243 54L248 47L251 39L256 39L256 45L255 51L255 57L255 61L257 63L260 65L263 63ZM262 88L263 85L260 84L258 89L262 88ZM97 147L93 147L89 145L97 142L102 137L101 144L97 147ZM57 145L55 142L58 139L59 142L57 145ZM130 151L125 153L118 153L114 152L117 149L125 146L129 149ZM161 135L155 135L156 132L158 134ZM21 462L8 464L-5 466L-19 468L-36 471L-50 472L-70 475L-79 18L-78 24L-79 57L-76 65L-74 68L-64 77L-61 84L-58 97L-52 104L-49 110L-44 115L-42 121L-38 126L-32 128L-28 128L-24 127L-19 126L-15 128L-11 128L-13 133L-16 142L-11 143L-7 144L-4 145L-2 154L0 157L2 160L5 164L8 168L11 172L14 176L17 180L20 184L23 187L26 191L29 195L33 199L36 203L39 207L42 211L45 215L48 219L51 223L54 226L58 227L64 227L70 228L79 229L89 231L101 232L113 234L125 235L138 237L150 239L161 240L171 241L180 243L186 243L190 244L196 245L201 240L205 247L208 252L213 260L218 268L223 276L226 282L225 288L223 295L221 301L218 308L216 315L214 321L212 328L210 334L208 341L206 348L204 354L202 361L200 368L198 374L196 381L194 388L192 394L189 402L183 404L174 408L164 411L154 415L145 418L135 422L126 425L116 429L106 432L97 435L87 439L77 442L68 446L58 449L48 453L39 456L29 459L21 462ZM257 -13L252 -6L244 0L240 -2L232 1L228 1L221 5L214 7L210 7L207 4L210 3L220 -1L233 -7L234 -9L232 -14L241 -13L251 -17L258 -18L262 -15L257 -13ZM560 90L556 90L554 93L550 96L540 94L533 91L508 85L505 82L503 77L499 76L493 83L472 79L465 80L460 78L449 78L440 73L427 76L417 77L403 69L388 66L376 67L370 67L360 64L355 61L347 63L344 59L321 55L317 47L314 40L314 33L308 20L307 1L305 -6L302 -12L298 -18L292 -23L287 -26L266 -30L262 -29L253 -27L243 -20L227 -17L224 -14L220 -8L214 -4L207 -5L199 -1L185 9L177 12L171 11L164 7L148 0L138 -2L125 0L118 -2L107 -9L104 -15L98 -18L78 -26L61 -37L58 -41L56 -48L49 -55L33 -61L24 -67L14 -69L4 -69L0 -70L-5 -73Z","Z":{"c":"M240.9 102L266.1 81L313.7 129L369.7 159L411.7 177L450.9 219L481.7 246L470.5 273L431.3 267L406.1 204L375.3 195L336.1 175.2L291.3 151.2L254.9 133.8ZM229.7 76.8L313.7 76.8L313.7 0L229.7 0Z","h":"M260.5 136.8L302.5 165L347.3 186L378.1 199.2L411.7 225L406.1 244.8L369.7 226.8L330.5 223.2L294.1 195L257.7 162Z","d":"M-61.6 447L232.5 525L302.5 528L302.5 654L-61.6 654Z"},"cities":[{"en":"Muscat","ar":"مسقط","x":388.7,"y":185.4},{"en":"Sohar","ar":"صحار","x":288.5,"y":141},{"en":"Nizwa","ar":"نزوى","x":332.2,"y":226.2},{"en":"Sur","ar":"صور","x":444.2,"y":247.8},{"en":"Khasab","ar":"خصب","x":260.5,"y":31.2},{"en":"Duqm","ar":"الدقم","x":341.7,"y":422.4},{"en":"Salalah","ar":"صلالة","x":139.5,"y":580.8}]};
 const SUMMER=['okra','tepary','armcucumber','peanut','sesame','sorghum','amaranth','kangkong','yardlong','bittergourd','guar','roselle','molokhia','cowpea','sweetpotato','eggplant','bottlegourd','lemongrass','chili','basil','moringa'];
 const SHADE=['ghaf','sidr','date','moringa','mango','walnut','mulberry'];
 const TY=[
@@ -491,25 +399,6 @@ const TY=[
  {id:'terrace',svg:'<path d="M2 28h36v-6H28v-6H17v-6H6v18z" fill="#c9a77a"/><circle cx="10" cy="7" r="3" fill="#4f9a4a"/><circle cx="22" cy="13" r="3" fill="#2f7a3d"/><circle cx="33" cy="19" r="3" fill="#4f9a4a"/>'},
  {id:'pots',svg:'<path d="M6 16h11l-2 12H8z" fill="#c4683a"/><path d="M22 14h13l-2 14h-9z" fill="#c4683a"/><circle cx="11.5" cy="12" r="4" fill="#4f9a4a"/><circle cx="28.5" cy="9" r="5" fill="#2f7a3d"/>'}
 ];
-let S={lang:'en',zone:'c',type:'bed',W:1.2,L:3,sel:['tomato','cucumber','lettuce','coriander','mint','okra'],cat:'all',q:''};
-try{Object.assign(S,JSON.parse(localStorage.getItem('omanGarden')||'{}'));S.q=''}catch(e){}
-const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const tr=()=>T[S.lang],nm=p=>S.lang==='ar'?p.ar:p.en,zn=z=>S.lang==='ar'?z.ar:z.en;
-const zone=()=>Z.find(z=>z.id===S.zone);
-const win=p=>p.w[S.zone]||[];
-const fits=p=>win(p).length&&!(S.type==='pots'&&!p.pot);
-const tree=p=>p.c==='fruit';
-const m12=m=>((m-1)%12+12)%12+1;
-function save(){try{localStorage.setItem('omanGarden',JSON.stringify(S))}catch(e){}}
-function row(p){ // 12 states
- const r=Array(12).fill(''),w=win(p);
- if(tree(p)){w.forEach(m=>r[m-1]='plant');return r}
- const g=Math.max(1,Math.round(p.days/30));
- w.forEach(m=>{for(let k=1;k<g;k++){const x=m12(m+k)-1;if(!r[x])r[x]='grow'}
-  for(let k=0;k<(p.pl||1);k++){const x=m12(m+g+k)-1;if(r[x]!=='sow')r[x]='pick'}});
- w.forEach(m=>r[m-1]='sow');return r;
-}
-function toggle(id){const i=S.sel.indexOf(id);i<0?S.sel.push(id):S.sel.splice(i,1);render()}
 // ---- plant pictures: each plant drawn from a shape kind and its own colour ----
 const KG={round:'tomato chili tomatillo cucamelon jalapeno',long:'cucumber eggplant pepper zucchini bittergourd luffa armcucumber',pod:'okra cowpea yardlong guar tepary peas broadbean greenbean pigeonpea sesame',melon:'pumpkin watermelon melon seminole bottlegourd chayote',taper:'carrot radish cassava',ball:'beet turnip jicama',tuber:'potato sweetpotato sunchoke taro peanut',bulb:'onion garlic leek',leafy:'lettuce cabbage cauliflower spinach chard amaranth molokhia malabar kangkong nzspinach rocket chaya',herb:'coriander mint parsley basil dill fenugreek tulsi cubanoregano stevia epazote mextarragon mexoregano rosemary curryleaf',grass:'lemongrass sugarcane',corn:'corn sorghum',flower:'marigold sunflower zinnia cosmos tithonia blanketflower vinca portulaca roselle bougainvillea frangipani texassage chia rose',palm:'date coconut',papaya:'papaya',banana:'banana',cactus:'dragonfruit pricklypear',succulent:'aloe',vine:'grape passionfruit',shrub:'saltbush jojoba'};
 const KIND={};for(const k in KG)KG[k].split(' ').forEach(i=>KIND[i]=k);
@@ -547,110 +436,166 @@ function art(p){
  return `<svg viewBox="0 0 120 120" role="img" aria-label="${esc(nm(p))}"><rect width="120" height="120" fill="#e9f1e2"/><rect y="92" width="120" height="28" fill="#d9c49a"/>${s}</svg>`;
 }
 
-function pic(p){return PIC[p.id]?`<img class="bot" src="pics/${p.id}.webp" alt="${esc(nm(p))}" loading="lazy" decoding="async" data-pid="${p.id}">`:art(p)}
-document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.pid){const p=P.find(x=>x.id===t.dataset.pid);if(p)t.outerHTML=art(p)}},true);
-function chip(p,dim){return `<button class="chip${dim?' off':''}" type="button" data-id="${p.id}" aria-pressed="${S.sel.includes(p.id)}"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="${p.col}"/></svg>${esc(nm(p))}</button>`}
+// ===== screens =====
+// Words for the simple screens; the longer texts (seasons, tips, plants) are in T, Z and P above.
+const N={en:{vHome:'This month',vPlants:'Plants',vGarden:'My garden',
+s1:'Where is your garden?',s1p:'Tap your area on the map or in the list. It decides when to plant.',s2:'What will you plant in?',s2p:'You can change this later.',s3:'Pick a few plants to start',s3p:'These are easy and in season soon where you live. Three or four is plenty for a first garden.',
+ty:{bed:'Straight into the soil',raised:'A box filled with good soil',terrace:'Steps on a slope',pots:'Balcony, roof or yard'},
+back:'Back',skip:'Skip setup',done:'See my garden',step:(a,b)=>`Step ${a} of ${b}`,
+hMonth:(m)=>`Your garden in ${m}`,yNow:'Ready to plant now',yWait:'Wait a little',yNone:'You have no plants yet.',yNoneNow:'Nothing in your garden needs planting this month.',pick1:'Choose plants',
+good:'Good to plant this month',goodNext:'Coming up soon',seeAll:n=>`See all ${n}`,clim:'Weather through the year',climp:'Average daytime high, °C',redo:'Do the setup again',
+pH:'Choose plants',pP:z=>`Dates are for ${z}. Tap a picture to see how to grow it.`,f:{now:'Plant now',all:'All',veg:'Vegetables',herb:'Herbs & flowers',fruit:'Trees & fruit',hot:'Loves summer heat',shade:'Shade trees',world:'From around the world'},
+more:n=>`Show more (${n} left)`,noq:'No plant with that name. Try another word, or ask Claude.',noNow:'Nothing new to plant this month in your area. Look at “All” to plan ahead.',
+now:'Plant now',from:m=>`Plant from ${m}`,noz:'Not for your area',nopot:'Too big for a pot',add:'Add',isIn:'✓ Added',addL:'Add to my garden',rem:'Remove from my garden',close:'Close',undo:'Undo',gone:n=>`${n} removed`,clr:'Garden cleared',
+sWhen:'When',sHow:'How',sSpace:'Space',sWater:'Water',sPick:'Harvest',sPot:'Pot size',how:{d:d=>`Put seeds straight in the ground, ${d} cm deep`,t:d=>`Start seeds in a small tray, ${d} cm deep. Move them out when they have four leaves`,c:d=>`Plant a cutting or root piece, ${d} cm deep`,o:()=>'Buy a young tree or offshoot from a nursery'},
+apart:x=>`Leave ${x} between plants`,wat:['','A little. Let the soil dry between waterings','Regularly. Keep the soil slightly damp','A lot. Every day in warm weather'],after:d=>`After about ${d} days`,afterY:y=>`First fruit after about ${y}`,yr1:'1 year',yrs:n=>`${n} years`,mos:n=>`${n} months`,shadeT:'Grown for shade, not fruit',potL:l=>`${l} litres or bigger`,rel:'Picture shows a close relative',askThis:'Ask Claude',
+gH:'My garden',gP:n=>`${n} ${n===1?'plant':'plants'}`,gList:'My plants',gClear:'Remove all',gPlace:'Where I plant',gCal:'Calendar',gCalP:'When to plant and pick each one.',kNow:'This month',kPlant:'Plant',gBed:'My bed',gBedP:'Each circle is one plant, with the room it needs.',gPots:'My pots',gPotsP:'The smallest pot each plant is happy in.',long:n=>`Your plants need a bed ${n} m long.`,fit:n=>`Make my bed ${n} m long`,tooMany:'That is a lot for one bed. Remove some plants or use a second bed.',ideas:'Ideas for your garden',iN:'They grow well next to your plants',iG:m=>`You have nothing to pick in ${m}. These would help`,iB:'Keep these apart, in different rows',bedTrees:'Trees go outside the bed',room:x=>`needs ${x} around it`,
+askp:'Claude knows your area and your plants. Ask in your own words. It can also add or remove plants for you.',askph:'Type your question here…',m:'m',cm:'cm',size:'Bed size',w:'Width (m)',l:'Length (m)',L:'L'},
+ar:{vHome:'هذا الشهر',vPlants:'النباتات',vGarden:'حديقتي',
+s1:'أين حديقتك؟',s1p:'اضغط على منطقتك في الخريطة أو القائمة. موعد الزراعة يعتمد عليها.',s2:'أين ستزرع؟',s2p:'يمكنك تغيير ذلك لاحقاً.',s3:'اختر بعض النباتات للبداية',s3p:'هذه سهلة وموسمها قريب في منطقتك. ثلاثة أو أربعة تكفي لأول حديقة.',
+ty:{bed:'في التربة مباشرة',raised:'صندوق مملوء بتربة جيدة',terrace:'درجات على منحدر',pots:'شرفة أو سطح أو حوش'},
+back:'رجوع',skip:'تخطي الإعداد',done:'اعرض حديقتي',step:(a,b)=>`الخطوة ${a} من ${b}`,
+hMonth:(m)=>`حديقتك في ${m}`,yNow:'جاهزة للزراعة الآن',yWait:'انتظر قليلاً',yNone:'لا توجد نباتات في حديقتك بعد.',yNoneNow:'لا شيء في حديقتك يحتاج زراعة هذا الشهر.',pick1:'اختر نباتات',
+good:'مناسب للزراعة هذا الشهر',goodNext:'موسمها قريب',seeAll:n=>`عرض الكل (${n})`,clim:'الطقس خلال السنة',climp:'متوسط الحرارة العظمى نهاراً، °م',redo:'أعد الإعداد من جديد',
+pH:'اختر النباتات',pP:z=>`المواعيد لمنطقة ${z}. اضغط على الصورة لترى طريقة الزراعة.`,f:{now:'ازرع الآن',all:'الكل',veg:'خضروات',herb:'أعشاب وزهور',fruit:'أشجار وفواكه',hot:'تحب حر الصيف',shade:'أشجار ظل',world:'من حول العالم'},
+more:n=>`عرض المزيد (بقي ${n})`,noq:'لا يوجد نبات بهذا الاسم. جرّب كلمة أخرى أو اسأل Claude.',noNow:'لا جديد للزراعة هذا الشهر في منطقتك. افتح «الكل» لتخطط للأشهر القادمة.',
+now:'ازرع الآن',from:m=>`ازرع من ${m}`,noz:'لا يناسب منطقتك',nopot:'كبير على الأصيص',add:'أضف',isIn:'✓ أُضيف',addL:'أضف إلى حديقتي',rem:'أزل من حديقتي',close:'إغلاق',undo:'تراجع',gone:n=>`أُزيل ${n}`,clr:'أُفرغت الحديقة',
+sWhen:'متى',sHow:'كيف',sSpace:'المسافة',sWater:'الري',sPick:'الحصاد',sPot:'الأصيص',how:{d:d=>`ازرع البذور في مكانها مباشرة بعمق ${d} سم`,t:d=>`ابدأ البذور في صينية صغيرة بعمق ${d} سم، وانقلها عندما تصبح لها أربع أوراق`,c:d=>`ازرع عُقلة أو قطعة جذر بعمق ${d} سم`,o:()=>'اشترِ شتلة أو فسيلة من المشتل'},
+apart:x=>`اترك ${x} بين النباتات`,wat:['','قليل. اترك التربة تجف بين السقيات','منتظم. أبقِ التربة رطبة قليلاً','كثير. كل يوم في الجو الدافئ'],after:d=>`بعد نحو ${arN(d,'يوم','يومين','أيام','يوماً')}`,afterY:y=>`أول ثمر بعد نحو ${y}`,yr1:'سنة',yrs:n=>arN(n,'سنة','سنتين','سنوات','سنة'),mos:n=>arN(n,'شهر','شهرين','أشهر','شهراً'),shadeT:'تُزرع للظل لا للثمر',potL:l=>`${arN(l,'لتر','لترين','لترات','لتراً')} أو أكبر`,rel:'الصورة لنوع قريب منه',askThis:'اسأل Claude',
+gH:'حديقتي',gP:n=>arN(n,'نبات واحد','نباتان','نباتات','نباتاً'),gList:'نباتاتي',gClear:'أزل الكل',gPlace:'مكان الزراعة',gCal:'التقويم',gCalP:'متى تزرع كل نبات ومتى تحصده.',kNow:'هذا الشهر',kPlant:'زراعة',gBed:'حوضي',gBedP:'كل دائرة نبتة واحدة مع المساحة التي تحتاجها.',gPots:'أصصي',gPotsP:'أصغر أصيص يناسب كل نبات.',long:n=>`نباتاتك تحتاج حوضاً بطول ${n} م.`,fit:n=>`اجعل طول الحوض ${n} م`,tooMany:'هذا كثير على حوض واحد. أزل بعض النباتات أو استخدم حوضاً ثانياً.',ideas:'أفكار لحديقتك',iN:'تنمو جيداً بجانب نباتاتك',iG:m=>`لا يوجد ما تحصده في ${m}. هذه تساعد`,iB:'أبعد هذه عن بعض في صفوف مختلفة',bedTrees:'الأشجار تُزرع خارج الحوض',room:x=>`تحتاج ${x} حولها`,
+askp:'يعرف Claude منطقتك ونباتاتك. اسأل بكلماتك. ويمكنه إضافة النباتات أو إزالتها لك.',askph:'اكتب سؤالك هنا…',m:'م',cm:'سم',size:'مقاس الحوض',w:'العرض (م)',l:'الطول (م)',L:'لتر'}};
+// Arabic counting: 1, 2, 3–10, 11–99, hundreds
+function arN(n,one,two,few,many){const r=n%100;return n===1?one:n===2?two:r>=3&&r<=10?`${n} ${few}`:r>=11?`${n} ${many}`:`${n} ${one.split(' ')[0]}`}
+const RELATIVE=['lime','aloe','tithonia','acerola','marigold','pricklypear'];
+const EASY=['radish','rocket','lettuce','coriander','spinach','mint','okra','cowpea','basil','chard','cucumber','beet','molokhia','amaranth','tomato','zucchini','carrot','marigold','greenbean','chili','parsley','aloe','pomegranate','fig','papaya'];
+const SH=['ghaf','sidr','moringa','walnut','mulberry','desertwillow','saltbush','tamarind'];
+const VIEWS=['home','plants','garden','ask'],PAGE=24;
+let saved=null;try{saved=JSON.parse(localStorage.getItem('omanGarden'))}catch(e){}
+// done:false means the short setup is still open. People who used the earlier version keep their garden and skip it.
+const S={lang:/^ar/i.test(navigator.language||'')?'ar':'en',zone:'c',type:'bed',W:1.2,L:3,sel:[],done:false,step:1};
+let view='home',filter='now',query='',shown=PAGE,open=null;
+function load(d){if(!d)return;for(const k in S)if(d[k]!==undefined)S[k]=d[k];if(d.done===undefined)S.done=true;
+ if(!Z.some(z=>z.id===S.zone))S.zone='c';if(!TY.some(y=>y.id===S.type))S.type='bed';S.sel=(Array.isArray(S.sel)?S.sel:[]).filter(i=>byId(i))}
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const byId=id=>P.find(p=>p.id===id),ar=()=>S.lang==='ar';
+const TX={en:{...T.en,...N.en,f:N.en.f},ar:{...T.ar,...N.ar,f:N.ar.f}};
+const tr=()=>TX[S.lang],nm=p=>ar()?p.ar:p.en,zn=z=>ar()?z.ar:z.en,zone=()=>Z.find(z=>z.id===S.zone);
+const win=p=>p.w[S.zone]||[],tree=p=>p.c==='fruit',fits=p=>win(p).length>0&&!(S.type==='pots'&&!p.pot);
+const m12=m=>((m-1)%12+12)%12+1,NOW=()=>new Date().getMonth()+1,sep=()=>ar()?'، ':', ';
+const wait=p=>win(p).length?Math.min(...win(p).map(m=>(m-NOW()+12)%12)):99; // months until it can be planted
+const len=cm=>cm>=100?`${cm/100} ${tr().m}`:`${cm} ${tr().cm}`;
+function save(){try{localStorage.setItem('omanGarden',JSON.stringify(S))}catch(e){}}
+// [9,10,11,1] -> "Sep–Nov, Jan"
+function months(a){const s=new Set(a);if(s.size===12)return `${MO[S.lang][0]}–${MO[S.lang][11]}`;const out=[];
+ for(let m=1;m<=12;m++)if(s.has(m)&&!s.has(m12(m-1))){let e=m;while(s.has(m12(e+1)))e=m12(e+1);out.push(e===m?MO[S.lang][m-1]:`${MO[S.lang][m-1]}–${MO[S.lang][e-1]}`)}
+ return out.join(sep())}
+function yearRow(p){const r=Array(12).fill(''),w=win(p);if(!tree(p)){const g=Math.max(1,Math.round(p.days/30));
+ w.forEach(m=>{for(let k=1;k<g;k++){const x=m12(m+k)-1;if(!r[x])r[x]='grow'}for(let k=0;k<(p.pl||1);k++)r[m12(m+g+k)-1]='pick'})}
+ w.forEach(m=>r[m-1]='sow');return r}
+function status(p){const t=tr();if(!win(p).length)return['no',t.noz];if(S.type==='pots'&&!p.pot)return['no',t.nopot];const w=wait(p);return w===0?['go',t.now]:['',t.from(MF[S.lang][m12(NOW()+w)-1])]}
+const pic=p=>PIC[p.id]?`<img src="pics/${p.id}.webp" alt="" loading="lazy" decoding="async" data-pid="${p.id}">`:art(p);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.pid)i.outerHTML=art(byId(i.dataset.pid))},true);
+const X='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const tile=p=>{const t=tr(),[c,s]=status(p),on=S.sel.includes(p.id);return `<div class="tile${on?' in':''}"><button type="button" data-open="${p.id}"><span class="ph">${pic(p)}</span><span class="tt"><b>${esc(nm(p))}</b><span class="st ${c}">${esc(s)}</span></span></button><button class="add" type="button" data-add="${p.id}" aria-pressed="${on}" aria-label="${esc((on?t.rem:t.addL)+': '+nm(p))}">${on?t.isIn:t.add}</button></div>`};
+const rowOf=(p,x)=>{const[c,s]=status(p);return `<li class="row"><button type="button" data-open="${p.id}"><span class="ph">${pic(p)}</span><span><b>${esc(nm(p))}</b><span class="st ${c}">${esc(s)}</span></span></button>${x?`<button class="x" type="button" data-rem="${p.id}" aria-label="${esc(tr().rem+': '+nm(p))}">${X}</button>`:''}</li>`};
+const ZC={c:'#6cc3c9',i:'#e8cf95',h:'#9fd37a',d:'#4fb08a'};
+let mapN=0;
+function oman(pick){const k='om'+(++mapN),c=z=>!pick||z===S.zone?(pick?'zp sel':'zp'):'zp dim';
+ return `<svg class="omap" viewBox="0 0 ${MAP.W} ${MAP.H}" aria-hidden="true"><path d="${MAP.nb}" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.14)"/><clipPath id="${k}"><path d="${MAP.om}"/></clipPath><path class="${c('i')}" data-z="i" d="${MAP.om}" fill="${ZC.i}"/><g clip-path="url(#${k})">${['c','h','d'].map(z=>`<path class="${c(z)}" data-z="${z}" d="${MAP.Z[z]}" fill="${ZC[z]}"/>`).join('')}</g><path d="${MAP.om}" fill="none" stroke="#fff" stroke-width="2" pointer-events="none"/>${MAP.cities.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="4" fill="#fff" stroke="#1d5a3a" stroke-width="1.5" pointer-events="none"/><text x="${Math.min(c.x,MAP.W-34)}" y="${c.y+21}" text-anchor="middle">${esc(ar()?c.ar:c.en)}</text>`).join('')}</svg>`}
 
-function render(){
- const t=tr(),z=zone(),ar=S.lang==='ar',now=new Date().getMonth()+1,nx=m12(now+1);
- document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
- document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
- document.title=t.title;$('lang').textContent=t.lang;$('q').placeholder=t.search;$('q').setAttribute('aria-label',t.search);
- // zones
- $('zones').innerHTML=Z.map(q=>{const gm=new Set(P.filter(p=>p.c==='veg').flatMap(p=>p.w[q.id]||[]).filter((m,i,a)=>a.filter(x=>x===m).length>=5));
-  return `<button class="zone" type="button" data-z="${q.id}" aria-pressed="${q.id===S.zone}"><b>${esc(zn(q))}</b><span>${esc(ar?q.dar:q.den)}</span><div class="temps" aria-hidden="true">${q.t.map((v,i)=>`<i class="${gm.has(i+1)?'g':''}" style="height:${Math.round((v-8)/37*100)}%" title="${v}°"></i>`).join('')}</div><div class="tl" aria-hidden="true"><span>${MO[S.lang][0]}</span><span>${MO[S.lang][5]}</span><span>${MO[S.lang][11]}</span></div></button>`}).join('');
- // now
- const nowP=P.filter(p=>win(p).includes(now)),nxP=P.filter(p=>win(p).includes(nx)&&!win(p).includes(now));
- $('mname').textContent=MF[S.lang][now-1];$('mname2').textContent=MF[S.lang][nx-1];
- $('nowtxt').textContent=t.nowtxt(nowP.length,zn(z));
- $('nowchips').innerHTML=nowP.map(p=>chip(p)).join('');
- $('nextchips').innerHTML=nxP.length?nxP.map(p=>chip(p)).join(''):`<span class="note">${t.none}</span>`;
- const se=t.season[S.zone];$('season').innerHTML=`<b>${esc(se[0])}</b><div class="note" style="margin-top:4px">${esc(se[1])}</div>`;
- // types & size
- $('types').innerHTML=TY.map(y=>`<button class="type" type="button" data-y="${y.id}" aria-pressed="${y.id===S.type}"><svg viewBox="0 0 40 30" aria-hidden="true">${y.svg}</svg>${esc(t.types[y.id])}</button>`).join('');
- $('sizebox').style.visibility=S.type==='pots'?'hidden':'visible';
- if(document.activeElement!==$('bw'))$('bw').value=S.W;if(document.activeElement!==$('bl'))$('bl').value=S.L;
- // cats & plants
- $('cats').innerHTML=['all','veg','herb','fruit','world'].map(c=>`<button class="tab" type="button" data-c="${c}" aria-pressed="${c===S.cat}">${t[c]}</button>`).join('');
- const q=S.q.trim().toLowerCase();
- const list=P.filter(p=>(S.cat==='all'||p.c===S.cat||(S.cat==='world'&&p.o))&&(!q||p.en.toLowerCase().includes(q)||p.ar.includes(q)));
- $('plants').innerHTML=list.map(p=>chip(p,!fits(p))).join('');
- // calendar
- const sel=P.filter(p=>S.sel.includes(p.id));
- $('calp').textContent=t.calp(zn(z));
- $('cal').innerHTML=sel.length?`<div class="cal"><div class="cgrid"><div></div>${MO[S.lang].map((m,i)=>`<div class="mh${i+1===now?' cur':''}">${m}</div>`).join('')}${sel.map(p=>{const r=row(p);return `<div class="pn" title="${esc(nm(p))}">${esc(nm(p))}</div>${r.map((c,i)=>`<div class="cell ${c}${i+1===now?' cur':''}" title="${MO[S.lang][i]}"></div>`).join('')}`}).join('')}</div></div>`:`<div class="empty">${t.pick}</div>`;
- drawBed(sel,t);
- // cards
- $('cards').innerHTML=sel.length?sel.map(p=>{const w=win(p).slice().sort((a,b)=>a-b);
-  return `<article class="card"><div class="pic">${pic(p)}</div><h3>${esc(nm(p))}<small>${esc(ar?p.en:p.ar)}</small></h3>${p.o?`<div class="note" style="margin-top:4px">${t.from} ${ORG[p.o][ar?1:0]}</div>`:''}
-  <div class="facts"><div>${t.f.m}<b>${t.md[p.m]}</b></div>${tree(p)?`<div>${t.f.h}<b>${p.nf?t.shade:'~'+Math.round(p.days/365*10)/10+' '+t.yr}</b></div>`:`<div>${t.f.h}<b>${p.days} ${t.days}</b></div>`}
-  ${tree(p)?'':`<div>${t.f.d}<b>${p.dep} cm</b></div>`}<div>${t.f.s}<b>${p.sp>=100?p.sp/100+' m':p.sp+' cm'}</b></div>
-  <div>${t.f.w}<b class="drops" aria-label="${p.wa}/3">${'●'.repeat(p.wa)}${'○'.repeat(3-p.wa)}</b></div><div>${t.f.p}<b>${p.pot?p.pot+' '+t.potl:t.nopot}</b></div></div>
-  <div class="when">${w.length?`<b>${t.bestin}:</b> ${esc(w.map(m=>MO[S.lang][m-1]).join(ar?'، ':', '))}`:t.notz}</div><p>${esc(ar?p.tar:p.ten)}</p>${PIC[p.id]?`<div class="credit">${t.illus}: <a href="${esc(PIC[p.id].u)}" target="_blank" rel="noopener">${esc(PIC[p.id][ar?'ar':'en'])} · Wikimedia Commons</a></div>`:''}<button class="addall" type="button" data-ask="${p.id}" style="margin-top:8px">${t.about} →</button></article>`}).join(''):`<div class="empty">${t.pick}</div>`;
- renderRecs(sel,t,now,nx);
- $('qp').innerHTML=t.qp.map(x=>`<button type="button" data-qp="${esc(x)}">${esc(x)}</button>`).join('');
- $('askq').placeholder=t.askph;if(typeof askUI==='function')askUI();
- $('tips').innerHTML=t.tips.map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
- save();
-}
+// ----- setup: one question on each screen -----
+function drawStart(){const t=tr(),n=Math.min(3,Math.max(1,S.step));
+ const starters=P.filter(p=>fits(p)&&EASY.includes(p.id)).sort((a,b)=>wait(a)-wait(b)||EASY.indexOf(a.id)-EASY.indexOf(b.id)).slice(0,8);
+ const body=n===1?`<div class="smap">${oman(false)}</div><div class="big2">${Z.map(z=>`<button class="opt" type="button" data-z="${z.id}"><i style="background:${ZC[z.id]}"></i><b>${esc(zn(z))}</b></button>`).join('')}</div>`
+ :n===2?`<div class="big2 one">${TY.map(y=>`<button class="opt" type="button" data-y="${y.id}"><svg viewBox="0 0 40 30" aria-hidden="true">${y.svg}</svg><span><b>${esc(t.types[y.id])}</b><small>${esc(t.ty[y.id])}</small></span></button>`).join('')}</div>`
+ :`<div class="tiles">${starters.map(tile).join('')}</div>`;
+ $('v-start').innerHTML=`<div class="prog" role="img" aria-label="${t.step(n,3)}">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><h2>${t['s'+n]}</h2><p class="lede">${t['s'+n+'p']}</p>${body}<div class="foot${n===3?' stick':''}">${n>1?`<button class="btn link" type="button" data-do="back">${t.back}</button>`:'<span></span>'}${n===3?`<button class="btn main" type="button" data-do="done">${t.done}</button>`:`<button class="btn link" type="button" data-do="done">${t.skip}</button>`}</div>`}
 
-function drawBed(sel,t){
- const ar=S.lang==='ar',crops=sel.filter(p=>!tree(p)),trees=sel.filter(tree);
- if(!sel.length){$('draw').innerHTML=`<div class="empty">${t.pick}</div>`;$('side').innerHTML='';$('layp').textContent='';return}
- const treeList=trees.length?`<h3 style="font-size:17px;margin:22px 0 6px">${t.trees}</h3><ul class="counts">${trees.map(p=>`<li><span><i class="dot" style="background:${p.col}"></i>${esc(nm(p))}</span><span>${t.space} ${p.sp/100} m</span></li>`).join('')}</ul>`:'';
- if(S.type==='pots'){
-  $('layp').textContent=t.potp;
-  const ps=sel.filter(p=>p.pot);const W=640,pad=14;let x=pad,y=pad,rowH=0,items=[];
-  ps.forEach(p=>{const d=Math.round(Math.cbrt(p.pot)*22);if(x+d>W-pad){x=pad;y+=rowH+34;rowH=0}items.push({p,x,y,d});x+=d+18;rowH=Math.max(rowH,d)});
-  const H=y+rowH+34+pad;
-  $('draw').innerHTML=ps.length?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.pots}">${items.map(o=>`<path d="M${o.x} ${o.y+o.d*.2}h${o.d}l-${o.d*.12} ${o.d*.8}h-${o.d*.76}z" fill="#c4683a"/><rect x="${o.x-3}" y="${o.y+o.d*.14}" width="${o.d+6}" height="${o.d*.12}" rx="3" fill="#a8532c"/><circle cx="${o.x+o.d/2}" cy="${o.y+o.d*.12}" r="${o.d*.3}" fill="${o.p.col}" opacity=".9"/><text x="${o.x+o.d/2}" y="${o.y+o.d+18}" text-anchor="middle" font-size="13" fill="currentColor">${esc(nm(o.p))} · ${o.p.pot}L</text>`).join('')}</svg>`:`<div class="empty">${t.nopot}</div>`;
-  const tot=ps.reduce((a,p)=>a+p.pot,0);
-  $('side').innerHTML=`<div class="big">${ps.length}</div><div class="note" style="margin-top:4px">${t.pots} · ${tot} ${t.potl}</div><ul class="counts" style="margin-top:14px">${sel.filter(p=>!p.pot).map(p=>`<li><span><i class="dot" style="background:${p.col}"></i>${esc(nm(p))}</span><span class="warn" style="margin:0">${t.nopot}</span></li>`).join('')}</ul>`;
-  return;
- }
- const Wc=Math.max(30,S.W*100),Lc=Math.max(30,S.L*100);
- $('layp').textContent=t.layp(S.W,S.L);
- let used=0;const strips=crops.map(p=>{const d=Math.max(p.row,p.sp)*(p.row>=150?1:1);const s={p,y:used,d,n:Math.max(1,Math.floor(Wc/p.sp))};used+=d;return s});
- const sc=Math.min(600/Wc,560/Math.max(Lc,used)),pad=24,w=Wc*sc,h=Math.max(Lc,used)*sc;
- let g=`<rect x="${pad}" y="${pad}" width="${w}" height="${Lc*sc}" rx="6" fill="${S.type==='raised'?'#8a5a3a':'#c9a77a'}" opacity="${S.type==='raised'?.25:.35}" stroke="#8a6a4a" stroke-width="${S.type==='raised'?6:1.5}"/>`;
- if(S.type==='terrace')g+=`<path d="M${pad} ${pad+Lc*sc+6}h${w}" stroke="#8a6a4a" stroke-width="3" stroke-dasharray="6 5"/>`;
- strips.forEach(s=>{const y0=pad+s.y*sc,cy=y0+s.d*sc/2,r=Math.max(2,s.p.sp*sc*.42),step=Wc/s.n*sc,over=s.y+s.d>Lc;
-  g+=`<line x1="${pad}" x2="${pad+w}" y1="${y0}" y2="${y0}" stroke="#8a6a4a" stroke-opacity=".25"/>`;
-  for(let k=0;k<s.n;k++)g+=`<circle cx="${pad+step*(k+.5)}" cy="${cy}" r="${Math.min(r,s.d*sc*.45)}" fill="${s.p.col}" opacity="${over?.35:.9}"/>`;
-  if(s.d*sc>=16)g+=`<text x="${ar?pad+w-6:pad+6}" y="${y0+13}" font-size="12" fill="currentColor" text-anchor="${ar?'end':'start'}" opacity=".8">${esc(nm(s.p))}</text>`});
- if(used>Lc)g+=`<line x1="${pad}" x2="${pad+w}" y1="${pad+Lc*sc}" y2="${pad+Lc*sc}" stroke="#c42f3e" stroke-width="2.5" stroke-dasharray="8 6"/>`;
- g+=`<text x="${pad+w/2}" y="${pad-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${S.W} m</text><text x="${pad-8}" y="${pad+Lc*sc/2}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7" transform="rotate(-90 ${pad-8} ${pad+Lc*sc/2})">${S.L} m</text>`;
- $('draw').innerHTML=crops.length?`<svg viewBox="0 0 ${w+pad*2} ${h+pad*2}" role="img" aria-label="${t.layh}">${g}</svg>`:`<div class="empty">${t.trees}</div>`;
- const total=strips.reduce((a,s)=>a+s.n,0);
- $('side').innerHTML=(crops.length?`<div class="big">${total}</div><div class="note" style="margin-top:4px">${t.fit} · ${t.rows}: ${Math.round(used)} ${t.of} ${Math.round(Lc)} cm</div>${used>Lc?`<div class="warn">${t.over} ${Math.round(used-Lc)} ${t.cm}</div>`:''}<ul class="counts" style="margin-top:14px">${strips.map(s=>`<li><span><i class="dot" style="background:${s.p.col}"></i>${esc(nm(s.p))}</span><b>× ${s.n}</b></li>`).join('')}</ul>`:'')+treeList;
-}
+// ----- this month -----
+function drawHome(){const t=tr(),z=zone(),now=NOW(),mine=S.sel.map(byId),ready=mine.filter(p=>fits(p)&&wait(p)===0),later=mine.filter(p=>!ready.includes(p)).sort((a,b)=>wait(a)-wait(b));
+ const easy=p=>{const i=EASY.indexOf(p.id);return i<0?99:i};
+ const all=P.filter(p=>fits(p)&&!S.sel.includes(p.id)&&wait(p)===0).sort((a,b)=>easy(a)-easy(b)),soon=all.length>3?all:P.filter(p=>fits(p)&&!S.sel.includes(p.id)).sort((a,b)=>wait(a)-wait(b)||easy(a)-easy(b)).slice(0,8);
+ const total=P.filter(p=>fits(p)&&wait(p)===0).length,se=t.season[S.zone],lo=Math.min(...z.t)-6,hi=Math.max(...z.t);
+ const open=[...document.querySelectorAll('#v-home details[open]')].map(d=>d.dataset.k);
+ $('v-home').innerHTML=`<div class="hero"><div class="wrap hg">${oman(true)}<div class="txt"><div class="say"><h2>${esc(MF[S.lang][now-1])}</h2><p><b>${esc(se[0])}.</b> ${esc(se[1])}</p></div><div class="regs">${Z.map(q=>`<button class="reg" type="button" data-z="${q.id}" aria-pressed="${q.id===S.zone}"><i style="background:${ZC[q.id]}"></i>${esc(zn(q))}</button>`).join('')}</div></div></div></div>
+ <div class="wrap"><section class="block"><h2>${t.hMonth(MF[S.lang][now-1])}</h2>${!mine.length?`<div class="empty" style="margin-top:14px">${t.yNone}<a class="btn main" href="#plants">${t.pick1}</a></div>`:`${ready.length?`<h3 style="margin-top:16px">${t.yNow}</h3><ul class="rows two">${ready.map(p=>rowOf(p)).join('')}</ul>`:`<p class="lede" style="margin-bottom:0">${t.yNoneNow}</p>`}${later.length?`<h3 style="margin-top:20px">${t.yWait}</h3><ul class="rows two">${later.map(p=>rowOf(p)).join('')}</ul>`:''}`}</section>
+ <section class="block"><div class="hd" style="margin-bottom:14px"><h2>${all.length>3?t.good:t.goodNext}</h2>${all.length>8?`<button class="btn link" type="button" data-do="seeNow">${t.seeAll(total)}</button>`:''}</div><div class="tiles">${soon.slice(0,8).map(tile).join('')}</div></section>
+ <details class="more" data-k="c"><summary>${t.clim}</summary><div><p class="note" style="margin-bottom:12px">${t.climp}</p><div class="temps">${z.t.map((v,i)=>`<div><b>${v}</b><i style="height:${Math.round((v-lo)/(hi-lo)*84)+4}px"></i>${ar()?i+1:MO.en[i][0]}</div>`).join('')}</div></div></details>
+ <details class="more" data-k="t"><summary>${t.tiph}</summary><div class="tips">${t.tips.map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></details>
+ <div style="padding:6px 0 26px;border-top:1px solid var(--line)"><button class="btn link" type="button" data-do="redo">${t.redo}</button></div></div>`;
+ document.querySelectorAll('#v-home details').forEach(d=>d.open=open.includes(d.dataset.k))}
 
-function renderRecs(sel,t,now,nx){
- const byId=id=>P.find(p=>p.id===id),fitN=p=>p&&fits(p)&&!S.sel.includes(p.id),R=t.r,out=[];
- const card=(h,list,extra='',cls='')=>{if(!list.length&&!extra)return;out.push(`<div class="rec ${cls}"><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p>${extra}${list.length?`<div class="chips">${list.map(p=>chip(p)).join('')}</div><button class="addall" type="button" data-add="${list.map(p=>p.id).join(',')}">+ ${t.addall}</button>`:''}</div>`)};
- card(R.easy,P.filter(p=>!tree(p)&&fitN(p)&&p.days<=70&&(win(p).includes(now)||win(p).includes(nx))).slice(0,10));
- const nb=new Set();GOOD.forEach(([a,b])=>{if(S.sel.includes(a))nb.add(b);if(S.sel.includes(b))nb.add(a)});
- card(R.world,P.filter(p=>p.o&&fitN(p)&&(win(p).includes(now)||win(p).includes(nx))).slice(0,10));
- card(R.nb,[...nb].map(byId).filter(fitN).slice(0,10));
- const bad=BAD.filter(([a,b])=>S.sel.includes(a)&&S.sel.includes(b));
- if(bad.length)card(R.apart,[],bad.map(([a,b])=>`<div class="pair"><span>${esc(nm(byId(a)))}</span><span style="color:var(--acc)">✕</span><span>${esc(nm(byId(b)))}</span></div>`).join(''),'bad');
- if(S.zone==='h')card(R.hsum,P.filter(p=>!tree(p)&&fitN(p)&&win(p).some(m=>m>=4&&m<=6)).slice(0,10));
- else card(R.sum,SUMMER.map(byId).filter(fitN));
- const SH=['ghaf','sidr','moringa','walnut','mulberry','desertwillow','saltbush','tamarind'];
- card(R.tr,P.filter(p=>tree(p)&&fitN(p)&&!SH.includes(p.id)));
- card(R.sh,SH.map(byId).filter(fitN));
- const crops=sel.filter(p=>!tree(p));
- if(crops.length){const has=Array(12).fill(0);crops.forEach(p=>row(p).forEach((c,i)=>{if(c==='pick')has[i]=1}));
-  const gaps=has.map((v,i)=>v?0:i+1).filter(Boolean);
-  if(!gaps.length)card([R.gap[0],t.r.gapn],[],' ');
-  else{const sc=P.filter(p=>!tree(p)&&fitN(p)).map(p=>({p,n:row(p).filter((c,i)=>c==='pick'&&gaps.includes(i+1)).length})).filter(o=>o.n).sort((a,b)=>b.n-a.n).slice(0,8).map(o=>o.p);
-   card([R.gap[0],R.gap[1]+' '+gaps.map(m=>MO[S.lang][m-1]).join(S.lang==='ar'?'، ':', ')],sc)}}
- $('recs').innerHTML=out.join('')||`<div class="empty">${R.none}</div>`;
-}
+// ----- plants -----
+const plain=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const FIL={now:p=>fits(p)&&wait(p)===0,all:()=>true,veg:p=>p.c==='veg',herb:p=>p.c==='herb',fruit:tree,hot:p=>SUMMER.includes(p.id),shade:p=>SH.includes(p.id),world:p=>!!p.o};
+function drawPlants(){const t=tr(),q=plain(query.trim());
+ // a search looks through every plant, whatever filter is on
+ const list=P.filter(p=>q?plain(p.en+' '+p.ar).includes(q):FIL[filter](p)).map((p,i)=>[p,i]).sort((a,b)=>fits(b[0])-fits(a[0])||a[1]-b[1]).map(x=>x[0]);
+ $('pP').textContent=t.pP(zn(zone()));$('q').placeholder=t.search;$('q').setAttribute('aria-label',t.search);
+ const x=$('fil').scrollLeft;$('fil').innerHTML=Object.keys(FIL).map(k=>`<button type="button" data-f="${k}" aria-pressed="${!q&&k===filter}">${t.f[k]}</button>`).join('');$('fil').scrollLeft=x;
+ $('grid').innerHTML=list.slice(0,shown).map(tile).join('')||`<div class="empty" style="grid-column:1/-1">${q?t.noq:t.noNow}</div>`;
+ $('more').hidden=list.length<=shown;$('more').textContent=t.more(list.length-shown)}
+
+// ----- my garden -----
+function drawGarden(){const t=tr(),mine=S.sel.map(byId).sort((a,b)=>wait(a)-wait(b)),now=NOW(),crops=mine.filter(p=>!tree(p)),B=$('v-garden');
+ const place=`<section class="block"><h2>${t.gPlace}</h2><div class="types" style="margin-top:14px">${TY.map(y=>`<button class="type" type="button" data-y="${y.id}" aria-pressed="${y.id===S.type}"><svg viewBox="0 0 40 30" aria-hidden="true">${y.svg}</svg>${esc(t.types[y.id])}</button>`).join('')}</div>${S.type==='pots'?'':`<div class="size"><label>${t.w}<input id="bw" type="number" min="0.3" max="20" step="0.1" inputmode="decimal" value="${S.W}"></label><label>${t.l}<input id="bl" type="number" min="0.3" max="50" step="0.1" inputmode="decimal" value="${S.L}"></label></div>`}</section>`;
+ if(!mine.length){B.innerHTML=`<section class="block"><h2>${t.gH}</h2><div class="empty" style="margin-top:14px">${t.yNone}<a class="btn main" href="#plants">${t.pick1}</a></div></section>${place}`;return}
+ const cal=`<section class="block"><h2>${t.gCal}</h2><p class="lede">${t.gCalP}</p><div class="legend"><span><i class="k sow"></i>${t.kPlant}</span><span><i class="k grow"></i>${t.lgrow}</span><span><i class="k pick"></i>${t.lpick}</span><span><i class="k cur"></i>${t.kNow}</span></div><div class="cgrid"><div class="c0"></div>${MO[S.lang].map((m,i)=>`<div class="mh${i+1===now?' cur':''}"><span class="l">${m}</span><span class="s">${ar()?i+1:m[0]}</span></div>`).join('')}${mine.map(p=>`<div class="pn">${esc(nm(p))}</div>${yearRow(p).map((c,i)=>`<div class="cell ${c}${i+1===now?' cur':''}"${c?` title="${MO[S.lang][i]}: ${{sow:t.kPlant,grow:t.lgrow,pick:t.lpick}[c]}"`:''}></div>`).join('')}`).join('')}</div></section>`;
+ // ideas
+ const free=p=>p&&fits(p)&&!S.sel.includes(p.id),nb=new Set();GOOD.forEach(([a,b])=>{if(S.sel.includes(a))nb.add(b);if(S.sel.includes(b))nb.add(a)});
+ const near=[...nb].map(byId).filter(free).sort((a,b)=>wait(a)-wait(b)).slice(0,4),bad=BAD.filter(([a,b])=>S.sel.includes(a)&&S.sel.includes(b));
+ const has=new Set();crops.forEach(p=>yearRow(p).forEach((c,i)=>c==='pick'&&has.add(i+1)));const gaps=MO.en.map((_,i)=>i+1).filter(m=>!has.has(m));
+ const fill=crops.length&&gaps.length?P.filter(p=>!tree(p)&&p.c==='veg'&&free(p)&&!near.includes(p)).map(p=>[p,yearRow(p).filter((c,i)=>c==='pick'&&gaps.includes(i+1)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
+ const ideas=near.length||fill.length?`<section class="block"><h2>${t.ideas}</h2>${near.length?`<p class="lede">${t.iN}</p><div class="tiles">${near.map(tile).join('')}</div>`:''}${fill.length?`<p class="lede" style="margin-top:20px">${t.iG(months(gaps))}</p><div class="tiles">${fill.map(tile).join('')}</div>`:''}</section>`:'';
+ B.innerHTML=`<section class="block"><div class="hd"><h2>${t.gH}</h2><button class="btn link" type="button" data-do="clear">${t.gClear}</button></div><p class="note">${t.gP(mine.length)} · ${esc(zn(zone()))}</p>${bad.length?`<div class="warn" style="margin:14px 0 0"><b>${t.iB}</b>${bad.map(([a,b])=>`<span>${esc(nm(byId(a)))} ✕ ${esc(nm(byId(b)))}</span>`).join('')}</div>`:''}<ul class="rows two">${mine.map(p=>rowOf(p,1)).join('')}</ul></section>${cal}${place}<div id="bedv"></div>${ideas}`;
+ drawBed()}
+function drawBed(){const el=$('bedv');if(!el)return;const t=tr(),mine=S.sel.map(byId),crops=mine.filter(p=>!tree(p)),trees=mine.filter(tree),dot=p=>`<i class="dot" style="background:${p.col}"></i>${esc(nm(p))}`;
+ if(S.type==='pots'){const ps=mine.filter(p=>p.pot).sort((a,b)=>a.pot-b.pot),no=mine.filter(p=>!p.pot);
+  el.innerHTML=`<section class="block"><h2>${t.gPots}</h2><p class="lede">${t.gPotsP}</p><ul class="counts" style="max-width:460px">${ps.map(p=>`<li><span>${dot(p)}</span><b>${p.pot} ${t.L}</b></li>`).join('')}${no.map(p=>`<li><span>${dot(p)}</span><span class="st no">${t.nopot}</span></li>`).join('')}</ul></section>`;return}
+ const outs=trees.length?`<h3 style="margin:18px 0 4px">${t.bedTrees}</h3><ul class="counts">${trees.map(p=>`<li><span>${dot(p)}</span><span class="note">${t.room(len(p.sp))}</span></li>`).join('')}</ul>`:'';
+ if(!crops.length){el.innerHTML=`<section class="block">${outs.replace('margin:18px 0 4px','margin:0 0 4px')}</section>`;return}
+ const Wc=S.W*100,Lc=S.L*100;let used=0;const strips=crops.map(p=>{const s={p,y:used,d:Math.max(p.row,p.sp),n:Math.max(1,Math.floor(Wc/p.sp))};used+=s.d;return s}),H=Math.max(Lc,used),need=Math.ceil(used/10)/10;
+ const sc=Math.min(520/Wc,560/H),pad=30,w=Wc*sc,x0=pad;
+ let g=`<rect x="${x0}" y="${pad}" width="${w}" height="${Lc*sc}" rx="6" fill="#c9a77a" opacity=".38" stroke="#8a6a4a" stroke-width="${S.type==='raised'?6:1.5}"/>`;
+ strips.forEach(s=>{const y=pad+s.y*sc,cy=y+s.d*sc/2,r=Math.min(s.p.sp*sc*.42,s.d*sc*.44,Wc*sc/2),st=w/s.n;g+=`<path d="M${x0} ${y}h${w}" stroke="#8a6a4a" stroke-opacity=".3"/>`;for(let k=0;k<s.n;k++)g+=`<circle cx="${x0+st*(k+.5)}" cy="${cy}" r="${Math.max(2,r)}" fill="${s.p.col}" opacity="${s.y+s.d>Lc+1?.35:.92}"/>`});
+ if(used>Lc+1)g+=`<path d="M${x0} ${pad+Lc*sc}h${w}" stroke="#c42f3e" stroke-width="3" stroke-dasharray="8 6"/>`;
+ g+=`<g font-size="15" fill="currentColor" text-anchor="middle"><text x="${x0+w/2}" y="${pad-10}">${S.W} ${t.m}</text><text transform="translate(${pad-10} ${pad+Lc*sc/2}) rotate(-90)">${S.L} ${t.m}</text></g>`;
+ el.innerHTML=`<section class="block"><h2>${t.gBed}</h2><p class="lede">${t.gBedP}</p>${used>Lc+1?`<div class="warn"><b>${t.long(need)}</b>${need<=10?`<button class="btn" type="button" data-fit="${need}">${t.fit(need)}</button>`:`<span>${t.tooMany}</span>`}</div>`:''}<div class="layout"><div class="draw"><svg viewBox="0 0 ${w+pad*2} ${H*sc+pad*2}" width="${w+pad*2}" role="img" aria-label="${t.gBed}" direction="ltr">${g}</svg></div><div><ul class="counts">${strips.map(s=>`<li><span>${dot(s.p)}</span><b>× ${s.n}</b></li>`).join('')}</ul>${outs}</div></div></section>`}
+
+// ----- one plant -----
+function drawSheet(){const p=byId(open);if(!p)return;const t=tr(),on=S.sel.includes(p.id),w=win(p),[c,s]=status(p),y=p.days/365,c2=PIC[p.id];
+ const li=(a,b)=>`<li><span>${a}</span><b>${esc(b)}</b></li>`,top=$('sheet').scrollTop;
+ $('sheet').innerHTML=`<div class="shp"><span class="ph">${pic(p)}</span><button class="x" type="button" data-do="close" aria-label="${t.close}">${X}</button></div><div class="shb"><h2 id="sht">${esc(nm(p))}</h2><p class="note">${esc(ar()?p.en:p.ar)}${p.o?` · ${t.from0} ${esc(ORG[p.o][ar()?1:0])}`:''}</p><span class="st ${c}" style="font-size:16px;margin-top:8px">${esc(s)}</span>
+ <ul class="steps">${w.length?li(t.sWhen,months(w)):''}${li(t.sHow,t.how[p.m](p.dep))}${li(t.sSpace,t.apart(len(p.sp)))}${li(t.sWater,t.wat[p.wa])}${li(t.sPick,p.nf?t.shadeT:tree(p)?t.afterY(y<.95?t.mos(Math.round(p.days/30)):Math.round(y)<=1?t.yr1:t.yrs(Math.round(y))):t.after(p.days))}${p.pot?li(t.sPot,t.potL(p.pot)):''}</ul>
+ <p class="tip">${esc(ar()?p.tar:p.ten)}</p>${c2?`<p class="credit">${RELATIVE.includes(p.id)?t.rel+'. ':''}${t.illus}: <a href="${esc(c2.u)}" target="_blank" rel="noopener">${esc(c2[ar()?'ar':'en'])}</a></p>`:''}</div>
+ <div class="sha"><button class="btn" type="button" data-about="${p.id}">${t.askThis}</button><button class="btn${on?'':' main'}" type="button" data-add="${p.id}" aria-pressed="${on}">${on?t.rem:t.addL}</button></div>`;$('sheet').scrollTop=top}
+
+// ----- drawing and moving between screens -----
+function render(){const t=tr(),a=document.activeElement;
+ // remember which button had the keyboard focus, because its screen is drawn again
+ let key='';if(a&&a!==document.body){const h=a.closest('#sheet,[id^=v-]');for(const k of['add','open','z','y','f','rem'])if(a.dataset&&a.dataset[k])key=`${h?'#'+h.id+' ':''}button[data-${k}="${a.dataset[k]}"]`;if(a.id==='bw'||a.id==='bl')key='#'+a.id}
+ document.documentElement.lang=S.lang;document.documentElement.dir=ar()?'rtl':'ltr';document.title=t.title;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=t.lang;$('lang').lang=ar()?'en':'ar';
+ const v=S.done?view:'start';document.body.classList.toggle('setup',!S.done);$('tabs').hidden=!S.done;
+ ['start',...VIEWS].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelector('footer').hidden=!S.done||view==='ask';
+ document.querySelectorAll('#tabs a').forEach(l=>l.hash==='#'+view?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+ $('cnt').hidden=!S.sel.length;$('cnt').textContent=S.sel.length;
+ ({start:drawStart,home:drawHome,plants:drawPlants,garden:drawGarden,ask:drawAsk})[v]();
+ if(open)drawSheet();
+ if(key&&document.activeElement!==a){const e=document.querySelector(key);if(e)e.focus({preventScroll:true})}
+ save()}
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v===view)return;view=v;shut();render();scrollTo(0,0)}
+function go(v){if(location.hash==='#'+v||(v==='home'&&!location.hash)){view=v;render();scrollTo(0,0)}else location.hash=v}
+function shut(){if(open){open=null;$('sheet').close()}}
+let tid=0,undo=null;
+function toast(m,back){undo=back;$('toast').innerHTML=`<span>${esc(m)}</span><button type="button" data-do="undo">${tr().undo}</button>`;$('toast').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('toast').hidden=true,6000)}
+function remove(id){const was=[...S.sel];S.sel=S.sel.filter(i=>i!==id);render();if(S.done)toast(tr().gone(nm(byId(id))),()=>{S.sel=was;render()})}
+const num=(v,lo,hi,d)=>{v=parseFloat(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
 
 // ---- Ask Claude ----
 let resolved=false,sample=null,imgOK=false,img=null,ctrl=null,busy=false;const H=[];
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>');
+function drawAsk(){const t=tr();$('qp').innerHTML=t.qp.map(x=>`<button type="button" data-qp="${esc(x)}">${esc(x)}</button>`).join('');$('askq').placeholder=t.askph;$('askq').setAttribute('aria-label',t.askph);askUI()}
 function askUI(){const t=tr();if(STANDALONE){$('photob').hidden=true;$('asks').disabled=false;$('asknote').textContent=t.outside;return}if(!resolved)return;$('photob').hidden=!imgOK;if(!sample){$('asknote').textContent=t.noask;$('asks').disabled=true}else $('asknote').textContent=''}
 const STANDALONE=!(window.claude&&window.claude.use);
 if(!STANDALONE){try{window.claude.use('sample').then(async s=>{resolved=true;sample=s;if(s){try{imgOK=!!(await s.limits()).images}catch(e){}}askUI()})}catch(e){}}
@@ -658,8 +603,8 @@ function askOutside(q){const t=tr();q=(q||'').trim();if(!q)return;
  const z=zone(),sel=P.filter(p=>S.sel.includes(p.id));
  const txt=`I garden in Oman. Region: ${z.en}. Growing in: ${T.en.types[S.type]}${S.type==='pots'?'':`, bed ${S.W} m × ${S.L} m`}. My plants: ${sel.map(p=>p.en).join(', ')||'none yet'}. Today is ${new Date().toDateString()}.${S.lang==='ar'?' Please answer in Arabic.':''}\n\n${q}`;
  try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
- const w=window.open('https://claude.ai/new?q='+encodeURIComponent(txt),'_blank','noopener');
- bubble('u',esc(q));bubble('a',esc(t.outside2));$('askq').value='';if(!w)$('asknote').textContent=t.outside3}
+ const l=document.createElement('a');l.href='https://claude.ai/new?q='+encodeURIComponent(txt);l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();
+ bubble('u',esc(q));bubble('a',esc(t.outside2));$('askq').value=''}
 $('photob').hidden=true;
 function ctx(){const z=zone(),sel=P.filter(p=>S.sel.includes(p.id)),d=new Date();
  return `Today: ${d.getDate()} ${MF.en[d.getMonth()]} ${d.getFullYear()}.
@@ -667,7 +612,7 @@ Region: ${z.en} (${z.den}). Average daytime highs by month, Jan to Dec, °C: ${z
 Growing in: ${T.en.types[S.type]}${S.type==='pots'?'':`, bed ${S.W} m wide × ${S.L} m long`}.
 Plants in the plan: ${sel.length?sel.map(p=>`${p.en} [${p.id}] (sow/plant months here: ${win(p).map(m=>MO.en[m-1]).join(' ')||'not suited'})`).join('; '):'none yet'}.
 Plants the page knows (id: name): ${P.map(p=>p.id+': '+p.en+(p.o?' ['+ORG[p.o][0]+']':'')).join(', ')}.`}
-const SYS=()=>`You are the garden adviser inside the Oman Garden Planner page. The person gardens in Oman. Give practical advice for Oman's climate, soils (often sandy or salty), water (wells, falaj, drip) and seasons. Use simple, clear words, short paragraphs and short lists; no tables. When they ask you to plan, add, remove or change things, use the tools to change their plan on the page, then say what you did. Only use plant ids from the list. If they send a photo of a plant, say what you can see and what is most likely wrong, with what to do first. Be honest when you are not sure. You may also suggest plants from other hot, dry parts of the world that are not in the list, but say they are not in the page and cannot be added.${S.lang==='ar'?' Reply in Arabic (Modern Standard, simple).':' Reply in English unless they write in another language.'}
+const SYS=()=>`You are the garden adviser inside Bustan Oman, a garden planner page. Many users are beginners. The person gardens in Oman. Give practical advice for Oman's climate, soils (often sandy or salty), water (wells, falaj, drip) and seasons. Use simple, clear words, short paragraphs and short lists; no tables. When they ask you to plan, add, remove or change things, use the tools to change their plan on the page, then say what you did. Only use plant ids from the list. If they send a photo of a plant, say what you can see and what is most likely wrong, with what to do first. Be honest when you are not sure. You may also suggest plants from other hot, dry parts of the world that are not in the list, but say they are not in the page and cannot be added.${S.lang==='ar'?' Reply in Arabic (Modern Standard, simple).':' Reply in English unless they write in another language.'}
 
 Their garden right now:
 ${ctx()}`;
@@ -676,9 +621,9 @@ const tools=did=>[
  {name:'remove_plants',description:'Remove plants from the user\'s plan by id.',inputSchema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']},execute:({ids=[]})=>{const t=tr(),ok=ids.filter(i=>S.sel.includes(i));S.sel=S.sel.filter(i=>!ok.includes(i));render();if(ok.length)did.push(t.removed+' '+ok.map(i=>nm(P.find(p=>p.id===i))).join(S.lang==='ar'?'، ':', '));return{removed:ok}}},
  {name:'set_garden',description:'Change the region, garden type or bed size. region: c coast, i interior, h highlands, d Dhofar. type: bed, raised, terrace, pots. Sizes in metres.',inputSchema:{type:'object',properties:{region:{type:'string',enum:['c','i','h','d']},type:{type:'string',enum:['bed','raised','terrace','pots']},width_m:{type:'number'},length_m:{type:'number'}}},execute:a=>{if(a.region)S.zone=a.region;if(a.type)S.type=a.type;if(a.width_m)S.W=num(a.width_m,.3,20,S.W);if(a.length_m)S.L=num(a.length_m,.3,50,S.L);render();const t=tr();did.push(`${t.bedset} ${t.types[S.type]}${S.type==='pots'?'':` · ${S.W} × ${S.L} m`} · ${zn(zone())}`);return{ok:true,region:S.zone,type:S.type,width_m:S.W,length_m:S.L}}}
 ];
-function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d}
+function bubble(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('log').appendChild(d);$('log').lastElementChild?.scrollIntoView({block:'nearest'});return d}
 async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
-$('askimg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;img=await shrink(f);const u=URL.createObjectURL(img);$('pv').hidden=false;$('pv').innerHTML=`<img src="${u}" alt=""><span>${esc(f.name)}</span><button type="button" id="pvx" aria-label="Remove photo">✕</button>`});
+$('askimg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;img=await shrink(f);const u=URL.createObjectURL(img);$('pv').hidden=false;$('pv').innerHTML=`<img src="${u}" alt=""><span>${esc(f.name)}</span><button class="btn link" type="button" id="pvx" aria-label="Remove photo">✕</button>`});
 $('pv').addEventListener('click',e=>{if(e.target.id==='pvx'){img=null;$('pv').hidden=true;$('pv').innerHTML=''}});
 async function ask(q){
  if(STANDALONE)return askOutside(q);
@@ -691,47 +636,48 @@ async function ask(q){
  const a=bubble('a',esc(t.thinking)),did=[];
  busy=true;ctrl=new AbortController();$('asks').disabled=true;$('askstop').hidden=false;$('asknote').textContent='';
  const msgs=H.map((m,i)=>i===H.length-1?{role:'user',content:SYS()+'\n\nQuestion: '+m.content+(pic?'\n(A photo is attached.)':'')}:m);
- const opts={signal:ctrl.signal,cache:false,modelTier:'default',tools:tools(did),onText:({text})=>{if(text){a.innerHTML=md(text);$('log').scrollTop=$('log').scrollHeight}}};
+ const opts={signal:ctrl.signal,cache:false,modelTier:'default',tools:tools(did),onText:({text})=>{if(text){a.innerHTML=md(text);$('log').lastElementChild?.scrollIntoView({block:'nearest'})}}};
  if(pic&&imgOK)opts.images=[pic];
  let text='';
  try{const r=await sample(msgs,opts);text=r.text||''}
  catch(e){text=e?.text||'';if(e?.name!=='AbortError'&&!ctrl.signal.aborted){$('asknote').textContent=e?.code==='rate_limited'?t.busy:e?.code==='not_granted'?t.noask:t.err}}
  if(text){a.innerHTML=md(text);H.push({role:'assistant',content:text})}else{H.pop();if(!did.length)a.remove()}
  if(did.length)a.insertAdjacentHTML('beforeend',did.map(x=>`<span class="did">✓ ${esc(x)}</span>`).join(''));
- busy=false;ctrl=null;$('asks').disabled=!sample;$('askstop').hidden=true;$('log').scrollTop=$('log').scrollHeight;
+ busy=false;ctrl=null;$('asks').disabled=!sample;$('askstop').hidden=true;$('log').lastElementChild?.scrollIntoView({block:'nearest'});
 }
 $('askf').addEventListener('submit',e=>{e.preventDefault();ask($('askq').value)});
-$('askq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('askq').value)}});
+$('askq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();ask($('askq').value)}});
 $('askstop').addEventListener('click',()=>ctrl?.abort());
 
-// picture on hover (mouse) or keyboard focus over any plant chip
-{const pk=$('peek');let cur=null;
- const show=b=>{const p=P.find(x=>x.id===b.dataset.id);if(!p)return;cur=b;const t=tr(),ar=S.lang==='ar',w=win(p).slice().sort((a,c)=>a-c);
-  pk.innerHTML=pic(p)+`<div><b>${esc(nm(p))}</b>${esc(ar?p.en:p.ar)}${p.o?' · '+t.from+' '+ORG[p.o][ar?1:0]:''}<br>${w.length?t.bestin+': '+esc(w.map(m=>MO[S.lang][m-1]).join(ar?'، ':', ')):t.notz}</div>`;
-  const r=b.getBoundingClientRect(),W=220,H=pk.offsetHeight||240;let x=Math.min(innerWidth-W-8,Math.max(8,r.left+r.width/2-W/2)),y=r.top-H-10;if(y<8)y=r.bottom+10;
-  pk.style.left=x+'px';pk.style.top=y+'px';pk.classList.add('on')};
- const hide=()=>{cur=null;pk.classList.remove('on')};
- if(window.matchMedia&&matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const b=e.target.closest('.chip[data-id]');if(b&&b!==cur)show(b);else if(!b&&cur)hide()})}
- document.addEventListener('focusin',e=>{const b=e.target.closest('.chip[data-id]');if(b&&e.target.matches(':focus-visible'))show(b);else hide()});
- addEventListener('scroll',hide,{passive:true});document.addEventListener('click',hide)}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.add){b.dataset.add.split(',').forEach(i=>{if(!S.sel.includes(i))S.sel.push(i)});render()}
- else if(b.dataset.qp)ask(b.dataset.qp);
- else if(b.dataset.ask){const p=P.find(x=>x.id===b.dataset.ask);$('askq').value=S.lang==='ar'?`كيف أزرع ${p.ar} في حديقتي، وما المشاكل التي يجب أن أنتبه لها؟`:`How should I grow ${p.en} in my garden, and what problems should I watch for?`;$('ask').scrollIntoView({behavior:'smooth'});$('askq').focus({preventScroll:true})}
- else if(b.dataset.id)toggle(b.dataset.id);
- else if(b.dataset.z){S.zone=b.dataset.z;render()}
- else if(b.dataset.y){S.type=b.dataset.y;render()}
- else if(b.dataset.c){S.cat=b.dataset.c;render()}
- else if(b.id==='lang'){S.lang=S.lang==='en'?'ar':'en';render()}
- else if(b.id==='clear'){S.sel=[];render()}});
-$('q').addEventListener('input',e=>{S.q=e.target.value;render()});
-const num=(v,lo,hi,d)=>{v=parseFloat(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
-$('bw').addEventListener('input',e=>{S.W=num(e.target.value,.3,20,1.2);render()});
-$('bl').addEventListener('input',e=>{S.L=num(e.target.value,.3,50,3);render()});
-const h=window.claude?.hot;h?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.sel)Object.assign(S,d);render()};
-h?.ready?h.ready(start):start({});
+const DO={back(){S.step--;render();scrollTo(0,0)},done(){S.done=true;S.step=1;go(S.sel.length?'home':'plants')},redo(){S.done=false;S.step=1;render();scrollTo(0,0)},
+ seeNow(){filter='now';query='';$('q').value='';shown=PAGE;go('plants')},close:shut,undo(){$('toast').hidden=true;if(undo)undo();undo=null},
+ clear(){const was=[...S.sel];S.sel=[];render();toast(tr().clr,()=>{S.sel=was;render()})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button,path[data-z]');if(!b)return;const d=b.dataset;
+ if(d.do)DO[d.do]();
+ else if(d.add){if(S.sel.includes(d.add))remove(d.add);else{S.sel.push(d.add);render()}}
+ else if(d.rem)remove(d.rem);
+ else if(d.open){open=d.open;drawSheet();$('sheet').showModal();$('sheet').scrollTop=0}
+ else if(d.z){S.zone=d.z;if(!S.done)S.step=2;render();if(!S.done)scrollTo(0,0)}
+ else if(d.y){S.type=d.y;if(!S.done)S.step=3;render();if(!S.done)scrollTo(0,0)}
+ else if(d.f){filter=d.f;query='';$('q').value='';shown=PAGE;render()}
+ else if(d.fit){S.L=+d.fit;render()}
+ else if(d.about){const p=byId(d.about);shut();go('ask');$('askq').value=ar()?`كيف أزرع ${p.ar} في حديقتي، وما المشاكل التي يجب أن أنتبه لها؟`:`How should I grow ${p.en} in my garden, and what problems should I watch for?`}
+ else if(d.qp)ask(d.qp);
+ else if(b.id==='more'){shown+=PAGE;render()}
+ else if(b.id==='lang'){S.lang=ar()?'en':'ar';$('toast').hidden=true;render()}});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))shut()});
+$('sheet').addEventListener('close',()=>{open=null});
+$('q').addEventListener('input',e=>{query=e.target.value;shown=PAGE;drawPlants()});
+document.addEventListener('input',e=>{if(e.target.id==='bw')S.W=num(e.target.value,.3,20,S.W);else if(e.target.id==='bl')S.L=num(e.target.value,.3,50,S.L);else return;drawBed();save()});
+document.addEventListener('change',e=>{if(e.target.id==='bw')e.target.value=S.W;if(e.target.id==='bl')e.target.value=S.L});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Plant:nm(p),Months:months(win(p)),'In my garden':S.sel.includes(p.id)?'yes':''}))));
+// start: a new version of the page hands over what was on screen; otherwise this browser's saved garden is used
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,ui:{filter,query,draft:$('askq').value}}));
+const start=d=>{load(saved);if(d&&d.sel){load(d);if(d.ui){filter=FIL[d.ui.filter]?d.ui.filter:filter;query=d.ui.query||'';$('q').value=query;$('askq').value=d.ui.draft||''}}
+ const h=location.hash.slice(1);if(VIEWS.includes(h))view=h;render()};
+hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
